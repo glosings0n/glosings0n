@@ -157,7 +157,14 @@ export function CodelabViewer({ summary }: CodelabViewerProps) {
                   fr={summary.footerRoleFr}
                 />
               </strong>{" "}
-              Georges Byona (<span className="font-mono">@glosings0n</span>)
+              <a
+                href="https://glosings0n.dev"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hub-inline-link"
+              >
+                Georges Byona (<span className="font-mono">@glosings0n</span>)
+              </a>
             </div>
             <div>
               <strong>
@@ -170,7 +177,14 @@ export function CodelabViewer({ summary }: CodelabViewerProps) {
             </div>
             <div className="sidebar-copyright">
               &copy; {summary.copyrightYear}{" "}
-              <span className="font-mono">glosings0n</span>
+              <a
+                href="https://glosings0n.dev"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="font-mono hub-footer-link"
+              >
+                glosings0n
+              </a>
             </div>
           </div>
         </aside>

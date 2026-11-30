@@ -47,11 +47,27 @@ export default function PrivacyPolicyPage() {
               This Privacy Policy explains how <strong>glosings0n</strong>{" "}
               (&quot;we&quot;, &quot;our&quot;, or &quot;us&quot;) collects,
               uses, stores, and protects information when you visit{" "}
-              <code>https://glosings0n.dev</code>, browse interactive developer
-              guides on <code>https://codelab.glosings0n.dev</code>, participate
-              in live warm-up sessions on{" "}
-              <code>https://game.glosings0n.dev</code>, or use administrative
-              event tools operated under the <code>glosings0n.dev</code> domain.
+              <Link href="/">
+                <code>https://glosings0n.dev</code>
+              </Link>
+              , browse interactive developer guides on{" "}
+              <a
+                href="https://codelab.glosings0n.dev"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <code>https://codelab.glosings0n.dev</code>
+              </a>
+              , participate in live warm-up sessions on{" "}
+              <a
+                href="https://game.glosings0n.dev"
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <code>https://game.glosings0n.dev</code>
+              </a>
+              , or use administrative event tools operated under the{" "}
+              <code>glosings0n.dev</code> domain.
             </p>
           </div>
 

@@ -168,13 +168,14 @@ const jsonLd = {
         "https://x.com/glosings0n",
         "https://medium.com/@glosings0n",
         "https://youtube.com/@FlutterFireCamp",
+        "https://codelab.glosings0n.dev",
+        "https://game.glosings0n.dev",
       ],
       founder: [
         {
           "@type": "Organization",
-          "@id": "https://glosings0n.dev/#musantek",
+          "@id": "https://www.musantek.com/#organization",
           name: "MusanTek",
-          alternateName: "LosingTek",
           url: "https://www.musantek.com",
           description:
             "Congolese digital company building software and AI solutions for the DRC and East Africa.",
@@ -182,11 +183,13 @@ const jsonLd = {
             "https://www.linkedin.com/company/musantekk",
             "https://x.com/musantekk",
             "https://github.com/musantekk",
+            "https://www.instagram.com/musantekk",
             "https://www.youtube.com/@musantekk",
           ],
         },
         {
           "@type": "ResearchProject",
+          "@id": "https://sautilm.com/#project",
           name: "SautiLM",
           url: "https://sautilm.com",
           description:
@@ -194,11 +197,23 @@ const jsonLd = {
         },
         {
           "@type": "EducationalOrganization",
+          "@id": "https://flutterfirecamp.dev/#organization",
           name: "FlutterFire Summer Camp",
           alternateName: "FlutterFire Camp",
           url: "https://flutterfirecamp.dev",
           description:
             "An educational initiative and developer training camp for Flutter & Firebase, founded by Georges Byona.",
+        },
+        {
+          "@type": "Organization",
+          "@id": "https://parokia.org/#organization",
+          name: "Parokia",
+          url: "https://parokia.org",
+          description:
+            "Global Catholic parish directory and sovereign pastoral management platform.",
+          sponsor: {
+            "@id": "https://www.musantek.com/#organization",
+          },
         },
       ],
       memberOf: [
@@ -217,6 +232,62 @@ const jsonLd = {
       name: "glosings0n | Portfolio",
       publisher: {
         "@id": "https://glosings0n.dev/#person",
+      },
+      hasPart: [
+        {
+          "@type": "WebSite",
+          "@id": "https://codelab.glosings0n.dev/#website",
+          url: "https://codelab.glosings0n.dev",
+          name: "glosings0n Codelabs",
+        },
+        {
+          "@type": "WebSite",
+          "@id": "https://game.glosings0n.dev/#website",
+          url: "https://game.glosings0n.dev",
+          name: "glosings0n Arcade",
+        },
+      ],
+    },
+    {
+      "@type": "MobileApplication",
+      "@id": "https://hoplavox.com/#app",
+      name: "Hoplavox",
+      url: "https://hoplavox.com",
+      applicationCategory: "EducationalApplication",
+      author: {
+        "@id": "https://glosings0n.dev/#person",
+      },
+      publisher: {
+        "@id": "https://www.musantek.com/#organization",
+      },
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://bibuiz.com/#app",
+      name: "Bibuiz",
+      url: "https://bibuiz.com",
+      applicationCategory: "GameApplication",
+      author: {
+        "@id": "https://glosings0n.dev/#person",
+      },
+      publisher: {
+        "@id": "https://www.musantek.com/#organization",
+      },
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://parokia.org/#application",
+      name: "Parokia",
+      url: "https://parokia.org",
+      applicationCategory: "BusinessApplication",
+      author: {
+        "@id": "https://glosings0n.dev/#person",
+      },
+      publisher: {
+        "@id": "https://parokia.org/#organization",
+      },
+      sponsor: {
+        "@id": "https://www.musantek.com/#organization",
       },
     },
     {

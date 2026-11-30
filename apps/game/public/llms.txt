@@ -13,3 +13,12 @@ Interactive 5s to 15s mobile-first mini-games designed by Georges Byona (@glosin
 - https://game.glosings0n.dev/bit-snap/solo | Bit Snap (15s binary & boolean sprint)
 - https://game.glosings0n.dev/swipe-storm/solo | Swipe Storm (12s directional agility)
 - https://game.glosings0n.dev/true-or-glitch/solo | True or Glitch (15s tech quiz)
+
+## Author & Ecosystem
+- Portfolio: https://glosings0n.dev
+- Codelabs: https://codelab.glosings0n.dev
+- MusanTek: https://www.musantek.com
+- SautiLM: https://sautilm.com
+- FlutterFire Summer Camp: https://flutterfirecamp.dev
+- Privacy Policy: https://glosings0n.dev/privacy
+- GitHub: https://github.com/glosings0n

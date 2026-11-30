@@ -25,10 +25,21 @@ export function Header({
   onNavigateHome,
 }: HeaderProps) {
   const [menuOpen, setMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
   const isLocal = useIsLocalHost();
   const codelabsHref = isLocal
     ? "http://localhost:3001"
     : AppConfig.links.codelabs;
+  const arcadeHref = isLocal
+    ? "http://localhost:3002"
+    : AppConfig.links.arcade;
+
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
   useEffect(() => {
     const onDocClick = (e: MouseEvent) => {
@@ -47,7 +58,7 @@ export function Header({
   }, [menuOpen]);
 
   return (
-    <header className="header" id="main-header">
+    <header className={`header${scrolled ? " scrolled" : ""}`} id="main-header">
       <div className="nav-container">
         <Link
           href="/"
@@ -115,6 +126,14 @@ export function Header({
             onClick={() => setMenuOpen(false)}
           >
             Codelabs
+          </a>
+          <a
+            href={arcadeHref}
+            className="nav-link"
+            id="nav-item-arcade"
+            onClick={() => setMenuOpen(false)}
+          >
+            Arcade
           </a>
           <a
             href="#contact"

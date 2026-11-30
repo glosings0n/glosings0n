@@ -8,7 +8,13 @@ import {
   type AuthUser,
   type GameCategory,
 } from "@repo/arcade";
-import { AppIcon, AppSelect, type AppSelectOption } from "@repo/ui";
+import {
+  AppIcon,
+  AppSelect,
+  MusanTekWordmark,
+  useIsLocalHost,
+  type AppSelectOption,
+} from "@repo/ui";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useState, type FormEvent } from "react";
@@ -39,6 +45,9 @@ export function ArcadeHubClient() {
   const [joinGame, setJoinGame] = useState(ARCADE_GAMES[0]!.slug);
   const [joinCode, setJoinCode] = useState("00001");
   const currentYear = new Date().getFullYear();
+  const isLocal = useIsLocalHost();
+  const portfolioHref = isLocal ? "http://localhost:3000" : "https://glosings0n.dev";
+  const codelabsHref = isLocal ? "http://localhost:3001" : "https://codelab.glosings0n.dev";
 
   const gameSelectOptions = useMemo<AppSelectOption[]>(
     () =>
@@ -250,8 +259,65 @@ export function ArcadeHubClient() {
         </section>
       </main>
 
-      <footer className="border-t border-[var(--border-color)] bg-[var(--bg-secondary)] py-5 px-4 text-center text-sm text-[var(--text-muted)]">
-        &copy; {currentYear} <span className="font-mono">glosings0n</span>
+      <footer className="border-t border-[var(--border-color)] bg-[var(--bg-secondary)] py-5 px-5 text-sm text-[var(--text-muted)]">
+        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center">
+          <p>
+            &copy; {currentYear}{" "}
+            <a
+              href={portfolioHref}
+              className="font-mono text-[var(--text-secondary)] hover:text-[var(--color-cyan)] transition-colors"
+            >
+              glosings0n
+            </a>
+          </p>
+          <nav
+            className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs sm:text-sm"
+            aria-label={lang === "fr" ? "Écosystème" : "Ecosystem"}
+          >
+            <a
+              href={portfolioHref}
+              className="text-[var(--text-secondary)] hover:text-[var(--color-cyan)] transition-colors"
+            >
+              Portfolio
+            </a>
+            <a
+              href={codelabsHref}
+              className="text-[var(--text-secondary)] hover:text-[var(--color-cyan)] transition-colors"
+            >
+              Codelabs
+            </a>
+            <a
+              href="https://www.musantek.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[var(--text-secondary)] hover:text-[var(--color-cyan)] transition-colors"
+            >
+              <MusanTekWordmark />
+            </a>
+            <a
+              href="https://sautilm.com"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[var(--text-secondary)] hover:text-[var(--color-cyan)] transition-colors"
+            >
+              SautiLM
+            </a>
+            <a
+              href="https://flutterfirecamp.dev"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[var(--text-secondary)] hover:text-[var(--color-cyan)] transition-colors"
+            >
+              FlutterFire Camp
+            </a>
+            <a
+              href={`${portfolioHref}/privacy`}
+              className="text-[var(--text-secondary)] hover:text-[var(--color-cyan)] transition-colors"
+            >
+              {lang === "fr" ? "Confidentialité" : "Privacy"}
+            </a>
+          </nav>
+        </div>
       </footer>
     </div>
   );

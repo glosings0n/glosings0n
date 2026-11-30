@@ -9,6 +9,11 @@ Interactive, bilingual (EN/FR) production-grade engineering codelabs by Georges 
 - https://codelab.glosings0n.dev/hybrid-ai-firebase-litert-flutter | Firebase AI Logic vs Genkit Dart vs LiteRT-LM: Hybrid AI Architecture & Smart Routing in Flutter
 - https://codelab.glosings0n.dev/apps-script-workspace-automation | Automation with Google Apps Script Workshop | GDG - Google Workspace Training
 
-## Author
+## Author & Ecosystem
 - Portfolio: https://glosings0n.dev
+- Arcade: https://game.glosings0n.dev
+- MusanTek: https://www.musantek.com
+- SautiLM: https://sautilm.com
+- FlutterFire Summer Camp: https://flutterfirecamp.dev
+- Privacy Policy: https://glosings0n.dev/privacy
 - GitHub: https://github.com/glosings0n

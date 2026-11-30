@@ -6,9 +6,14 @@ Founder & Software Engineer @ MusanTek | Edge-AI Researcher @ SautiLM, small lan
 ## Links
 - Portfolio: https://glosings0n.dev
 - Codelabs: https://codelab.glosings0n.dev
-- MusanTek: https://www.musantek.com (formerly LosingTek)
+- Arcade: https://game.glosings0n.dev
+- MusanTek: https://www.musantek.com
 - SautiLM: https://sautilm.com
 - FlutterFire Summer Camp: https://flutterfirecamp.dev
+- Hoplavox: https://hoplavox.com
+- Bibuiz: https://bibuiz.com
+- Parokia: https://parokia.org
+- Privacy Policy: https://glosings0n.dev/privacy
 - GitHub: https://github.com/glosings0n
 - LinkedIn: https://linkedin.com/in/glosings0n
 - X / Twitter: https://x.com/glosings0n

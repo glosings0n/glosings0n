@@ -25,6 +25,9 @@ export function AchievementsSection({ copy }: AchievementsSectionProps) {
   const codelabsHref = isLocal
     ? "http://localhost:3001"
     : AppConfig.links.codelabs;
+  const arcadeHref = isLocal
+    ? "http://localhost:3002"
+    : AppConfig.links.arcade;
 
   return (
     <section className="achievements-section" id="about">
@@ -58,6 +61,28 @@ export function AchievementsSection({ copy }: AchievementsSectionProps) {
               <MusanTekLogo className="block-heading-logo" />
             </h3>
             <p className="block-text">{copy.block1Text}</p>
+            <div className="creator-platforms">
+              <a
+                href={AppConfig.links.hoplavox}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="platform-btn"
+                id="btn-hoplavox"
+              >
+                <AppIcon name="external" size={16} strokeWidth={1.7} className="platform-icon" />
+                Hoplavox
+              </a>
+              <a
+                href={AppConfig.links.bibuiz}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="platform-btn"
+                id="btn-bibuiz"
+              >
+                <AppIcon name="external" size={16} strokeWidth={1.7} className="platform-icon" />
+                Bibuiz
+              </a>
+            </div>
             <a
               href={AppConfig.links.musanTek}
               className="block-link"
@@ -245,6 +270,16 @@ export function AchievementsSection({ copy }: AchievementsSectionProps) {
               >
                 <AppIcon name="codeFolder" size={20} strokeWidth={1.5} className="platform-icon" />
                 {copy.block4Codelabs}
+              </a>
+              <a
+                href={arcadeHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="platform-btn"
+                id="btn-arcade"
+              >
+                <AppIcon name="game" size={20} strokeWidth={1.5} className="platform-icon" />
+                {copy.block4Arcade}
               </a>
             </div>
             <a

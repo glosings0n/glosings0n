@@ -1,8 +1,9 @@
 "use client";
 
-import { AppIcon } from "@repo/ui";
+import { AppIcon, MusanTekWordmark, useIsLocalHost } from "@repo/ui";
 import { AppConfig } from "@/data/config";
 import type { PortfolioCopy } from "@/data/translations";
+import Link from "next/link";
 
 interface ContactSectionProps {
   copy: PortfolioCopy;
@@ -10,6 +11,14 @@ interface ContactSectionProps {
 }
 
 export function ContactSection({ copy, currentYear }: ContactSectionProps) {
+  const isLocal = useIsLocalHost();
+  const codelabsHref = isLocal
+    ? "http://localhost:3001"
+    : AppConfig.links.codelabs;
+  const arcadeHref = isLocal
+    ? "http://localhost:3002"
+    : AppConfig.links.arcade;
+
   return (
     <section className="contact-section" id="contact">
       <div className="contact-container reveal-on-scroll">
@@ -86,6 +95,66 @@ export function ContactSection({ copy, currentYear }: ContactSectionProps) {
             &copy; <span id="current-year">{currentYear}</span>{" "}
             <span className="footer-username">glosings0n</span>
           </p>
+
+          <nav className="footer-links" aria-label={copy.footerEcosystemLabel}>
+            <a href={codelabsHref} className="footer-link">
+              Codelabs
+            </a>
+            <a href={arcadeHref} className="footer-link">
+              Arcade
+            </a>
+            <a
+              href={AppConfig.links.musanTek}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-link"
+            >
+              <MusanTekWordmark />
+            </a>
+            <a
+              href={AppConfig.links.sautiLM}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-link"
+            >
+              SautiLM
+            </a>
+            <a
+              href={AppConfig.links.flutterFireSummer}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-link"
+            >
+              FlutterFire Camp
+            </a>
+            <a
+              href={AppConfig.links.hoplavox}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-link"
+            >
+              Hoplavox
+            </a>
+            <a
+              href={AppConfig.links.bibuiz}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-link"
+            >
+              Bibuiz
+            </a>
+            <a
+              href={AppConfig.links.parokia}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="footer-link"
+            >
+              Parokia
+            </a>
+            <Link href="/privacy" className="footer-link">
+              {copy.footerPrivacy}
+            </Link>
+          </nav>
         </div>
       </footer>
     </section>

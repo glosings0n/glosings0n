@@ -32,6 +32,9 @@ export const metadata: Metadata = {
   description:
     "10 fast, mobile-first warm-up games (5s to 15s) with live event leaderboards by Georges Byona (@glosings0n) for tech talks, Flutter sessions, student workshops, and DevFests.",
   authors: [{ name: "Georges Byona", url: "https://glosings0n.dev" }],
+  alternates: {
+    canonical: "https://game.glosings0n.dev",
+  },
   robots: {
     index: true,
     follow: true,
@@ -51,6 +54,15 @@ export const metadata: Metadata = {
         alt: "glosings0n Arcade | Tech Session Warm-Up Games",
       },
     ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    site: "@glosings0n",
+    creator: "@glosings0n",
+    title: "glosings0n Arcade | Interactive Tech Session Warm-Up Games",
+    description:
+      "10 fast, mobile-first warm-up games (5s to 15s) with live event leaderboards by Georges Byona (@glosings0n).",
+    images: ["https://glosings0n.dev/assets/hero.png"],
   },
   icons: {
     icon: [

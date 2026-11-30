@@ -108,17 +108,24 @@ const hubJsonLd = {
         "https://x.com/glosings0n",
         "https://medium.com/@glosings0n",
         "https://youtube.com/@FlutterFireCamp",
+        "https://game.glosings0n.dev",
       ],
       founder: [
         {
           "@type": "Organization",
-          "@id": "https://glosings0n.dev/#musantek",
+          "@id": "https://www.musantek.com/#organization",
           name: "MusanTek",
           url: "https://www.musantek.com",
         },
         {
+          "@type": "ResearchProject",
+          "@id": "https://sautilm.com/#project",
+          name: "SautiLM",
+          url: "https://sautilm.com",
+        },
+        {
           "@type": "EducationalOrganization",
-          "@id": "https://glosings0n.dev/#flutterfirecamp",
+          "@id": "https://flutterfirecamp.dev/#organization",
           name: "FlutterFire Summer Camp",
           alternateName: "FlutterFire Camp",
           url: "https://flutterfirecamp.dev",

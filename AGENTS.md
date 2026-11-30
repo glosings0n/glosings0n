@@ -41,7 +41,7 @@ These rules are mandatory across all web, codelab, slide, documentation, and app
   - **UI & Body Text:** `'Figtree'`
   - **Code, Numbers/Digits (`0-9`, `+`), Technical Metrics & `@glosings0n` Handle:** `'JetBrains Mono'` (with `JetBrainsMonoDigits` `unicode-range: U+0030-0039, U+002B` so all numbers render in monospace automatically).
   - **MusanTek Brand Wordmark:** Always use `'Urbanist'` via `<span class="musantek-font"><span class="brand-bold">Musan</span>Tek</span>` (`Musan` in bold `700`, `Tek` in regular `400`).
-  - **MusanTek Logo:** In the MusanTek company card, the heading shows the official logo (`<MusanTekLogo />` from `@repo/ui`, drawn from the brand SVG, letters in `currentColor` so it follows the theme) and the card visual shows the M logomark (`musantek-mark.svg`). MusanTek was formerly named LosingTek; its handle is `@musantekk` (two k).
+  - **MusanTek Logo:** In the MusanTek company card, the heading shows the official logo (`<MusanTekLogo />` from `@repo/ui`, drawn from the brand SVG, letters in `currentColor` so it follows the theme) and the card visual shows the M logomark (`musantek-mark.svg`). Its handle is `@musantekk` (two k).
   - **FlutterFire Summer Camp Brand Wordmark:** In HTML, always write `<span class="ffsc-brand"><span class="brand-bold">FlutterFire Summer</span> <span class="brand-regular">Camp</span></span>` (`FlutterFire Summer` in bold `700`, `Camp` in regular `400`).
 - **Domain & Routing (`codelab.glosings0n.dev`):**
   - `https://codelab.glosings0n.dev/` serves the Codelabs hub directly at `/` (never `/codelabs/`).
@@ -95,3 +95,8 @@ These rules are mandatory across all web, codelab, slide, documentation, and app
   - Every file listed in a codelab's minimal project structure MUST be presented as a complete, self-contained, copy-pasteable file (with all required `import` statements, class declarations, and helper methods included) so a participant can copy the files from Step 1 to the final step and run the project without any missing symbols, missing assets, or SDK version mismatch errors.
   - Provide terminal commands for both **macOS / Linux / Git Bash** and **Windows PowerShell** whenever shell syntax differs (such as creating nested folders or setting environment variables).
   - Always verify codelab code with `flutter analyze` / `dart analyze` before publishing.
+
+## Commits and pull requests
+
+- Never add a `Co-Authored-By` line, signature, link or any mention of Claude, Claude Code or Anthropic to commit messages, PR descriptions, tags or release notes.
+- The repository owner is the only author of commits and PRs.

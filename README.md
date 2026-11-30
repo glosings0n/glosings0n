@@ -3,6 +3,7 @@
 <p align="center">
   <a href="https://glosings0n.dev"><img src="https://img.shields.io/badge/Portfolio-glosings0n.dev-00B0FF?style=for-the-badge&logo=googlechrome&logoColor=white" alt="Portfolio" /></a>
   <a href="https://codelab.glosings0n.dev"><img src="https://img.shields.io/badge/Codelabs-codelab.glosings0n.dev-02569B?style=for-the-badge&logo=google&logoColor=white" alt="Codelabs" /></a>
+  <a href="https://game.glosings0n.dev"><img src="https://img.shields.io/badge/Arcade-game.glosings0n.dev-00B0FF?style=for-the-badge&logo=googleplay&logoColor=white" alt="Arcade" /></a>
   <a href="https://www.musantek.com"><img src="https://img.shields.io/badge/MusanTek-Founder-00B0FF?style=for-the-badge" alt="MusanTek Founder" /></a>
   <a href="https://sautilm.com"><img src="https://img.shields.io/badge/SautiLM-Edge--AI_Researcher-02569B?style=for-the-badge" alt="SautiLM Edge-AI" /></a>
   <a href="https://flutterfirecamp.dev"><img src="https://img.shields.io/badge/FlutterFire_Camp-Founder-00B0FF?style=for-the-badge&logo=firebase&logoColor=black" alt="FlutterFire Camp Founder" /></a>
@@ -61,6 +62,9 @@ Software Engineer and Edge-AI Researcher based in the Democratic Republic of the
   </a>
   <a href="https://codelab.glosings0n.dev" target="_blank" rel="noopener noreferrer">
     <img src="https://img.shields.io/badge/Codelabs-codelab.glosings0n.dev-02569B?style=for-the-badge&logo=google&logoColor=white" alt="Codelabs" />
+  </a>
+  <a href="https://game.glosings0n.dev" target="_blank" rel="noopener noreferrer">
+    <img src="https://img.shields.io/badge/Arcade-game.glosings0n.dev-00B0FF?style=for-the-badge&logo=googleplay&logoColor=white" alt="Arcade" />
   </a>
   <a href="https://linkedin.com/in/glosings0n" target="_blank" rel="noopener noreferrer">
     <img src="https://img.shields.io/badge/LinkedIn-glosings0n-0077B5?style=for-the-badge&logo=linkedin&logoColor=white" alt="LinkedIn" />

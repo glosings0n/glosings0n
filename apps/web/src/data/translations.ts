@@ -33,9 +33,12 @@ export interface PortfolioCopy {
   block4Articles: string;
   block4Videos: string;
   block4Codelabs: string;
+  block4Arcade: string;
   blockLinkMore: string;
   contactTitle: string;
   contactSubtitle: string;
+  footerPrivacy: string;
+  footerEcosystemLabel: string;
 }
 
 export const PORTFOLIO_TRANSLATIONS: Record<PortfolioLang, PortfolioCopy> = {
@@ -86,10 +89,13 @@ export const PORTFOLIO_TRANSLATIONS: Record<PortfolioLang, PortfolioCopy> = {
     block4Articles: "Articles",
     block4Videos: "Videos",
     block4Codelabs: "Codelabs",
+    block4Arcade: "Arcade",
     blockLinkMore: "Learn more",
     contactTitle: "Let's Keep in Touch",
     contactSubtitle:
       "Let's start a project or discuss a speaking engagement at your next tech event.",
+    footerPrivacy: "Privacy",
+    footerEcosystemLabel: "Ecosystem & Projects",
   },
   fr: {
     navHome: "Accueil",
@@ -138,9 +144,12 @@ export const PORTFOLIO_TRANSLATIONS: Record<PortfolioLang, PortfolioCopy> = {
     block4Articles: "Articles",
     block4Videos: "Vidéos",
     block4Codelabs: "Codelabs",
+    block4Arcade: "Arcade",
     blockLinkMore: "En savoir plus",
     contactTitle: "Restons en contact",
     contactSubtitle:
       "Démarrons un projet ou discutons d'une intervention lors de votre prochain événement tech.",
+    footerPrivacy: "Confidentialité",
+    footerEcosystemLabel: "Écosystème & Projets",
   },
 };

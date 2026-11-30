@@ -24,6 +24,26 @@ const nextConfig: NextConfig = {
         destination: "https://codelab.glosings0n.dev/",
         permanent: true,
       },
+      {
+        source: "/game",
+        destination: "https://game.glosings0n.dev/",
+        permanent: true,
+      },
+      {
+        source: "/game/",
+        destination: "https://game.glosings0n.dev/",
+        permanent: true,
+      },
+      {
+        source: "/arcade",
+        destination: "https://game.glosings0n.dev/",
+        permanent: true,
+      },
+      {
+        source: "/arcade/",
+        destination: "https://game.glosings0n.dev/",
+        permanent: true,
+      },
     ];
   },
 };
