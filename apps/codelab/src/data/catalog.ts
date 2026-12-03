@@ -36,19 +36,19 @@ export const CODELAB_CATALOG: CodelabSummary[] = [
     titleEn:
       "On-Device AI with Flutter & Gemma: Building Offline-First AI Mobile Apps for Africa",
     titleFr:
-      "IA Embarquée avec Flutter & Gemma : Concevoir des Applications Mobiles IA 100% Hors Ligne",
+      "IA embarquée avec Flutter & Gemma : concevoir des applications mobiles IA hors ligne",
     summaryEn:
-      "Learn how to run Google's Gemma models and multi-model SLMs (Phi-3, Qwen, DeepSeek) 100% offline using flutter_edge_ai (formerly flutter_gemma), optimize CPU vs. GPU hardware inference, build a zero-RAM SQLite FTS5 RAG engine, prevent native FFI deadlocks, and distill a custom model under 150 MB.",
+      "Learn how to run Google's Gemma 4 E2B and open-weights SLMs offline with flutter_edge_ai 2.8 (LiteRT-LM), manage openSession/openChat lifecycles without native leaks, build a disk-backed SQLite FTS5 BM25 RAG engine, drive real on-device Tool Calling, and export Gemma 3 270M with litert-torch.",
     summaryFr:
-      "Apprenez à exécuter les modèles Google Gemma et multi-modèles SLM (Phi-3, Qwen, DeepSeek) 100% hors ligne avec flutter_edge_ai (anciennement flutter_gemma), optimiser l'inférence matérielle CPU vs GPU, concevoir un moteur RAG SQLite FTS5 à zéro-RAM, éviter les deadlocks FFI et distiller un modèle sous 150 Mo.",
+      "Apprenez à exécuter Gemma 4 E2B et des SLM open-weights hors ligne avec flutter_edge_ai 2.8 (LiteRT-LM), maîtriser le cycle de vie openSession/openChat sans fuite native, concevoir un RAG local SQLite FTS5 BM25, piloter le vrai Tool Calling embarqué et exporter Gemma 3 270M avec litert-torch.",
     metaEn: "48 min | 9 Steps",
-    metaFr: "48 min | 9 Étapes",
+    metaFr: "48 min | 9 étapes",
     datePublished: "2026-10-28",
-    dateModified: "2026-11-04",
+    dateModified: "2026-12-03",
     keywords:
-      "On-Device AI with Flutter and Gemma, flutter_edge_ai, flutter_edge_ai_litertlm, flutter_gemma, Google Gemma, Gemma 4, Phi, Qwen, DeepSeek, SmolLM, LiteRT-LM, MediaPipe LLM Inference, Offline AI Mobile Apps Africa, droidCon Uganda 2026, Kampala, Gemmea, GDG on Campus UCB Build with Gemma 2026, SQLite FTS5 RAG, BM25 Local RAG, Model Distillation under 150MB, INT4 Quantization, ai-edge-torch, Georges Byona, Georges Losingson, Byona Georges, glosings0n, @glosings0n, Losingson, Losings0n, @losingson, g-losingson, MusanTek, Musan Tek, FlutterFire Summer Camp, FlutterFire Camp",
+      "On-Device AI with Flutter and Gemma, flutter_edge_ai, flutter_edge_ai_litertlm, flutter_edge_ai_diagnostics, flutter_gemma, Google Gemma, Gemma 4, Gemma 3 270M, Phi, Qwen, DeepSeek, SmolLM, LiteRT-LM, MediaPipe LLM Inference, Offline AI Mobile Apps Africa, droidCon Uganda 2026, Kampala, Gemmea, GDG on Campus UCB Build with Gemma 2026, SQLite FTS5 RAG, BM25 Local RAG, Gemma 3 Knowledge Distillation, INT4 Quantization, litert-torch, Georges Byona, Georges Losingson, Byona Georges, glosings0n, @glosings0n, Losingson, Losings0n, @losingson, g-losingson, MusanTek, Musan Tek, FlutterFire Summer Camp, FlutterFire Camp",
     headerTitleEn: "On-Device AI with Flutter & Gemma (droidCon Uganda 2026)",
-    headerTitleFr: "IA Embarquée avec Flutter & Gemma (droidCon Uganda 2026)",
+    headerTitleFr: "IA embarquée avec Flutter & Gemma (droidCon Uganda 2026)",
     initialTimeLeft: "45 min left",
     githubUrl: "https://github.com/glosings0n/gemmea",
     footerRoleEn: "Speaker:",
@@ -65,17 +65,17 @@ export const CODELAB_CATALOG: CodelabSummary[] = [
     titleEn:
       "Full-Stack Agentic Dart: Building End-to-End Typed AI Agents with Genkit Dart & Shelf",
     titleFr:
-      "Full-Stack Agentic Dart : Construire des Agents IA Typés de Bout en Bout avec Genkit Dart & Shelf",
+      "Full-Stack Agentic Dart : construire des agents IA typés de bout en bout avec Genkit Dart & Shelf",
     summaryEn:
-      "Architect end-to-end type-safe AI agents in pure Dart. Share strongly-typed schemantic contracts between your Dart Shelf backend and Flutter client, enforce server-side tool calling and human-in-the-loop approval middleware, and stream responses with defineRemoteAction.",
+      "Architect end-to-end type-safe AI agents in pure Dart. Share schemantic contracts between a GenkitRouter Shelf server and Flutter client, enforce two-phase human-in-the-loop toolApproval via interrupt.restart, and stream structured output in a single pass with defineRemoteAction.",
     summaryFr:
-      "Concevez des agents IA typés de bout en bout 100% en Dart. Partagez des schémas schemantic entre votre serveur Dart Shelf et votre client Flutter, sécurisez vos outils côté serveur avec validation humaine (toolApproval) et streamez les réponses via defineRemoteAction.",
+      "Concevez des agents IA typés de bout en bout en Dart. Partagez des schémas schemantic entre un serveur Shelf GenkitRouter et un client Flutter, sécurisez vos outils avec validation humaine en deux phases (toolApproval et interrupt.restart) et streamez des sorties structurées en une seule passe via defineRemoteAction.",
     metaEn: "45 min | 8 Steps",
-    metaFr: "45 min | 8 Étapes",
+    metaFr: "45 min | 8 étapes",
     datePublished: "2026-10-28",
-    dateModified: "2026-11-04",
+    dateModified: "2026-12-03",
     keywords:
-      "Full-Stack Agentic Dart, Genkit Dart, genkit, genkit_google_genai, genkit_shelf, genkit_middleware, schemantic, schemantic_builder, Dart AI Agents, Flutter AI Client, defineRemoteAction, defineFlow, defineTool, toolApproval, Human in the Loop AI, Dart Shelf Server, Gemini 2.5 Flash, Georges Byona, Georges Losingson, Byona Georges, glosings0n, @glosings0n, Losingson, Losings0n, @losingson, g-losingson, MusanTek, Musan Tek, FlutterFire Summer Camp, FlutterFire Camp",
+      "Full-Stack Agentic Dart, Genkit Dart, genkit, genkit_google_genai, genkit_shelf, GenkitRouter, genkit_middleware, schemantic, schemantic_builder, Dart AI Agents, Flutter AI Client, defineRemoteAction, defineFlow, defineTool, toolApproval, interrupt.restart, Human in the Loop AI, Dart Shelf Server, Gemini 2.5 Flash, Georges Byona, Georges Losingson, Byona Georges, glosings0n, @glosings0n, Losingson, Losings0n, @losingson, g-losingson, MusanTek, Musan Tek, FlutterFire Summer Camp, FlutterFire Camp",
     headerTitleEn: "Full-Stack Agentic Dart: Genkit Dart & Shelf",
     headerTitleFr: "Full-Stack Agentic Dart : Genkit Dart & Shelf",
     initialTimeLeft: "45 min left",
@@ -98,21 +98,21 @@ export const CODELAB_CATALOG: CodelabSummary[] = [
     titleEn:
       "Agentic Coding for Flutter: Mastering Dart MCP Server, AGENTS.md & Custom Skills",
     titleFr:
-      "Agentic Coding pour Flutter : Maîtriser Dart MCP Server, AGENTS.md et les Skills Personnalisés",
+      "Agentic Coding pour Flutter : maîtriser Dart MCP Server, AGENTS.md et les skills personnalisés",
     summaryEn:
-      'Eliminate the "Verification Tax" of AI-assisted coding. Connect the official dart mcp-server to live analyzer diagnostics and hot reload, write a zero-drift AGENTS.md constitution, author reusable SKILL.md workflows, and build a custom architecture-guard MCP server in Dart.',
+      'Eliminate the "Verification Tax" of AI-assisted coding. Connect the official dart mcp-server to live analyzer diagnostics, lsp, widget_inspector, and hot reload, write a zero-drift AGENTS.md constitution, author reusable SKILL.md workflows, and build a standalone architecture-guard MCP server in Dart with genkit_mcp.',
     summaryFr:
-      'Éliminez la "Verification Tax" du développement assisté par IA. Connectez le serveur officiel dart mcp-server aux diagnostics de l\'analyseur et au Hot Reload, rédigez une constitution AGENTS.md sans dérive, créez des skills SKILL.md réutilisables et un serveur MCP sur mesure en Dart.',
+      'Éliminez la "Verification Tax" du développement assisté par IA. Connectez le serveur officiel dart mcp-server aux diagnostics de l\'analyseur, lsp, widget_inspector et Hot Reload, rédigez une constitution AGENTS.md sans dérive, créez des skills SKILL.md réutilisables et un serveur MCP autonome en Dart avec genkit_mcp.',
     metaEn: "40 min | 8 Steps",
-    metaFr: "40 min | 8 Étapes",
+    metaFr: "40 min | 8 étapes",
     datePublished: "2026-10-28",
-    dateModified: "2026-11-04",
+    dateModified: "2026-12-03",
     keywords:
       "Agentic Coding for Flutter, Dart MCP Server, dart mcp-server, Model Context Protocol Flutter, AGENTS.md Flutter, SKILL.md Agent Skills, genkit_mcp Dart, Genkit Dart Middleware, Vibe Coding vs Agentic Engineering, AI Verification Tax, Flutter Clean Architecture AI Agent, Georges Byona, Georges Losingson, Byona Georges, glosings0n, @glosings0n, Losingson, Losings0n, @losingson, g-losingson, MusanTek, Musan Tek, FlutterFire Summer Camp, FlutterFire Camp",
     headerTitleEn:
       "Agentic Coding for Flutter: Mastering Dart MCP Server, AGENTS.md & Custom Skills",
     headerTitleFr:
-      "Agentic Coding pour Flutter : Maîtriser Dart MCP Server, AGENTS.md et les Skills Personnalisés",
+      "Agentic Coding pour Flutter : maîtriser Dart MCP Server, AGENTS.md et les skills personnalisés",
     initialTimeLeft: "40 min left",
     footerRoleEn: "Author:",
     footerRoleFr: "Auteur :",
@@ -139,7 +139,7 @@ export const CODELAB_CATALOG: CodelabSummary[] = [
     summaryFr:
       "Concevez une architecture IA hybride à 3 niveaux prête pour la production sur Flutter sans bouchons factices dans lib/. Combinez genkit_hybrid, genkit_flutter_edge_ai, flutter_edge_ai_diagnostics, un GenkitPlugin firebase_ai isolé (App Check) et un serveur Genkit Shelf fail-closed, validés par 6 tests unitaires.",
     metaEn: "50 min | 8 Steps",
-    metaFr: "50 min | 8 Étapes",
+    metaFr: "50 min | 8 étapes",
     datePublished: "2026-10-28",
     dateModified: "2026-12-03",
     keywords:
@@ -168,19 +168,19 @@ export const CODELAB_CATALOG: CodelabSummary[] = [
     titleEn:
       "Automation with Google Apps Script Workshop | GDG - Google Workspace Training",
     titleFr:
-      "Workshop Automatisation avec Google Apps Script | GDG - Formation Google Workspace",
+      "Workshop automatisation avec Google Apps Script | GDG - Formation Google Workspace",
     summaryEn:
-      "Conceived for Day 5 of the intensive Google Workspace masterclass delivered across GDG Afrique Francophone, GDG Pointe-Noire, and GDG on Campus CUEA. Build 8 interconnected automations across Gmail, Forms, Sheets, Slides vector e-certificates, Calendar Meet office hours, Docs, and interactive Web Apps.",
+      "Conceived for Day 5 of the intensive Google Workspace masterclass delivered across GDG Afrique Francophone, GDG Pointe-Noire, and GDG on Campus CUEA. Build 8 interconnected automations across Gmail, Forms, Sheets, People API CRM, Slides vector e-certificates, Calendar API v3 Google Meet office hours, Docs, and XSS-safe Web Apps.",
     summaryFr:
-      "Conçu pour le Jour 5 du parcours intensif Google Workspace dispensé auprès de GDG Afrique Francophone, GDG Pointe-Noire et GDG on Campus CUEA. Réalisez 8 automatisations interconnectées : Gmail, Forms, Sheets, e-certificats vectoriels Slides, créneaux Meet Calendar, Docs et Web Apps interactives.",
+      "Conçu pour le Jour 5 du parcours intensif Google Workspace dispensé auprès de GDG Afrique Francophone, GDG Pointe-Noire et GDG on Campus CUEA. Réalisez 8 automatisations interconnectées : Gmail, Forms, Sheets, CRM People API, e-certificats vectoriels Slides, créneaux Meet via Calendar API v3, Docs et Web Apps sécurisées contre le XSS.",
     metaEn: "60 min | 10 Steps",
-    metaFr: "60 min | 10 Étapes",
+    metaFr: "60 min | 10 étapes",
     datePublished: "2026-10-29",
-    dateModified: "2026-11-04",
+    dateModified: "2026-12-03",
     keywords:
-      "Google Apps Script, Apps Script Automation, Google Workspace Training, GDG, GDG Afrique Francophone, GDG Pointe-Noire, GDG on Campus CUEA, SpreadsheetApp, GmailApp, DriveApp, SlidesApp, DocumentApp, FormApp, ContactsApp, CalendarApp, HtmlService, Web App Apps Script, Google Workspace Automation, Georges Byona, Georges Losingson, Byona Georges, glosings0n, @glosings0n, Losingson, Losings0n, @losingson, g-losingson, MusanTek, Musan Tek, FlutterFire Summer Camp, FlutterFire Camp",
+      "Google Apps Script, Apps Script Automation, Google Workspace Training, GDG, GDG Afrique Francophone, GDG Pointe-Noire, GDG on Campus CUEA, SpreadsheetApp, GmailApp, DriveApp, SlidesApp, DocumentApp, FormApp, People API, Calendar API v3, HtmlService, Web App Apps Script, Google Workspace Automation, Georges Byona, Georges Losingson, Byona Georges, glosings0n, @glosings0n, Losingson, Losings0n, @losingson, g-losingson, MusanTek, Musan Tek, FlutterFire Summer Camp, FlutterFire Camp",
     headerTitleEn: "Automation with Google Apps Script Workshop",
-    headerTitleFr: "Workshop Automatisation avec Google Apps Script",
+    headerTitleFr: "Workshop automatisation avec Google Apps Script",
     initialTimeLeft: "60 min left",
     footerRoleEn: "Author:",
     footerRoleFr: "Auteur :",

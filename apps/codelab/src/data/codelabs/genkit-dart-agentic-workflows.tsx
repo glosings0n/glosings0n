@@ -10,7 +10,7 @@ function Step1() {
         <h3>1. Context & The &quot;Why&quot;: Why Client-Embedded Cloud LLM Calls Fail in Production</h3>        <p>
                             When mobile teams prototype their first cloud-powered AI feature in Flutter, the most common shortcut is calling the Gemini REST SDK directly from the mobile binary. While convenient for a hackathon, shipping direct cloud LLM calls inside a production APK or IPA creates three critical engineering failures:
                         </p>        <ol>
-          <li><strong>Credential Extraction & Billing Abuse:</strong> Any API key compiled into a mobile binary or passed via <code>--dart-define</code> can be extracted via static decompilation (`strings`, `jadx`) or TLS proxy inspection (`mitmproxy`), exposing your cloud billing quota to unlimited abuse.</li>          <li><strong>Prompt Tampering & Bypassed Business Rules:</strong> If the mobile app constructs the system prompt or executes tool callbacks locally, a modified client can spoof tool outputs, bypass regional order quotas, or inject unauthorized discounts.</li>          <li><strong>Schema Drift Between Backend & Mobile:</strong> Historically, moving AI orchestration to the backend forced Flutter teams to maintain a Python or Node.js microservice, duplicating JSON serialization logic and breaking compile-time type safety across the wire.</li>
+          <li><strong>Credential Extraction & Billing Abuse:</strong> Any API key compiled into a mobile binary or passed via <code>--dart-define</code> can be extracted via static decompilation (<code>strings</code>, <code>jadx</code>) or TLS proxy inspection (<code>mitmproxy</code>), exposing your cloud billing quota to unlimited abuse.</li>          <li><strong>Prompt Tampering & Bypassed Business Rules:</strong> If the mobile app constructs the system prompt or executes tool callbacks locally, a modified client can spoof tool outputs, bypass regional order quotas, or inject unauthorized discounts.</li>          <li><strong>Schema Drift Between Backend & Mobile:</strong> Historically, moving AI orchestration to the backend forced Flutter teams to maintain a Python or Node.js microservice, duplicating JSON serialization logic and breaking compile-time type safety across the wire.</li>
         </ol>        <p><strong>Genkit Dart</strong> eliminates this trade-off. You write your AI flows, server-side tools, human-in-the-loop guardrails, and HTTP endpoints in <strong>100% pure Dart</strong> on the server, and share the exact same <code>schemantic</code> data contracts with your Flutter client.
                         </p>
       </div>
@@ -18,22 +18,16 @@ function Step1() {
         <h3>1. Contexte & Pourquoi : L&apos;échec des appels LLM Cloud embarqués côté client</h3>        <p>
                             Lorsqu&apos;une équipe mobile prototype sa première fonctionnalité IA Cloud dans Flutter, le raccourci le plus fréquent consiste à appeler l&apos;API Gemini directement depuis le binaire mobile. Bien que pratique pour une démonstration rapide, embarquer des appels LLM Cloud directement dans un APK ou IPA de production entraîne trois failles majeures :
                         </p>        <ol>
-          <li><strong>Extraction de clés API & Abus de facturation :</strong> Toute clé API compilée dans un binaire mobile ou injectée via <code>--dart-define</code> peut être extraite par décompilation statique (`strings`, `jadx`) ou interception réseau (`mitmproxy`), exposant votre quota Cloud à des abus illimités.</li>          <li><strong>Altération des Prompts & Contournement des règles métier :</strong> Si l&apos;application mobile construit le prompt système ou exécute les outils localement, un client modifié peut falsifier les réponses d&apos;outils, contourner les quotas régionaux ou s&apos;attribuer des remises non autorisées.</li>          <li><strong>Divergence de schémas entre Backend et Mobile :</strong> Historiquement, déporter l&apos;orchestration IA côté serveur obligeait les équipes Flutter à maintenir un microservice Python ou Node.js, dupliquant la sérialisation JSON et brisant le typage fort de bout en bout.</li>
+          <li><strong>Extraction de clés API & Abus de facturation :</strong> Toute clé API compilée dans un binaire mobile ou injectée via <code>--dart-define</code> peut être extraite par décompilation statique (<code>strings</code>, <code>jadx</code>) ou interception réseau (<code>mitmproxy</code>), exposant votre quota Cloud à des abus illimités.</li>          <li><strong>Altération des Prompts & Contournement des règles métier :</strong> Si l&apos;application mobile construit le prompt système ou exécute les outils localement, un client modifié peut falsifier les réponses d&apos;outils, contourner les quotas régionaux ou s&apos;attribuer des remises non autorisées.</li>          <li><strong>Divergence de schémas entre Backend et Mobile :</strong> Historiquement, déporter l&apos;orchestration IA côté serveur obligeait les équipes Flutter à maintenir un microservice Python ou Node.js, dupliquant la sérialisation JSON et brisant le typage fort de bout en bout.</li>
         </ol>        <p><strong>Genkit Dart</strong> résout définitivement ce dilemme. Vous développez vos flows IA, vos outils serveur, vos garde-fous avec validation humaine et vos endpoints HTTP en <strong>100% pur Dart</strong> côté serveur, tout en partageant exactement les mêmes contrats <code>schemantic</code> avec votre client Flutter.
                         </p>
       </div>
-      <Callout variant={"info"} iconName={"info"} titleEn={"One Language, Shared Schemas, Zero Drift"} titleFr={"One Language, Shared Schemas, Zero Drift"}>
-        <div className={"lang-en"}>
-          <div className={"callout-title"}>
-One Language, Shared Schemas, Zero Drift
-          </div>          <p>
+      <Callout variant={"info"} iconName={"info"} titleEn={"One language, shared schemas, zero drift"} titleFr={"Un seul langage, des schémas partagés, zéro divergence"}>
+        <div className={"lang-en"}>          <p>
                                     With <code>schemantic</code> + <code>genkit</code> + <code>genkit_shelf</code> on the backend and <code>package:genkit/client.dart</code> in Flutter, a single <code>@Schema()</code> definition validates LLM structured outputs on the server and deserializes streaming responses on the phone.
                                 </p>
         </div>
-        <div className={"lang-fr"}>
-          <div className={"callout-title"}>
-Un seul langage, des schémas partagés, zéro divergence
-          </div>          <p>
+        <div className={"lang-fr"}>          <p>
                                     Avec <code>schemantic</code> + <code>genkit</code> + <code>genkit_shelf</code> côté serveur et <code>package:genkit/client.dart</code> dans Flutter, une seule définition <code>@Schema()</code> valide la sortie structurée du LLM sur le serveur et désérialise les flux en temps réel sur le téléphone.
                                 </p>
         </div>
@@ -133,16 +127,16 @@ function Step2() {
       <CodeWindow
         filename={"packages/shared_contracts/pubspec.yaml"}
         lang={"YAML"}
-        code={"name: shared_contracts\r\ndescription: Shared Schemantic data contracts for Genkit server and Flutter client.\r\nversion: 1.0.0\r\npublish_to: 'none'\r\n\r\nenvironment:\r\n  sdk: ^3.12.0\r\n\r\ndependencies:\r\n  # Note: Use the current latest versions from pub.dev at the time you follow this codelab\r\n  schemantic:\r\n\r\ndev_dependencies:\r\n  build_runner:\r\n  lints:\r\n  schemantic_builder:"}
+        code={"name: shared_contracts\ndescription: Shared Schemantic data contracts for Genkit server and Flutter client.\nversion: 1.0.0\npublish_to: 'none'\n\nenvironment:\n  sdk: ^3.12.0\n\ndependencies:\n  schemantic: ^1.0.0\n\ndev_dependencies:\n  build_runner: ^2.4.15\n  lints: ^6.0.0\n  schemantic_builder: ^1.0.0"}
       />
       <div className={"lang-en"}>
         <h3>3. Complete File: <code>packages/shared_contracts/lib/agent_contracts.dart</code></h3>        <p>
-                            In <code>schemantic</code>, you annotate abstract schema blueprints with <code>@Schema()</code> and prefix the abstract class name with <code>$</code> (for example, <code>$OrderAuditInput</code>). Field annotations like <code>@IntegerField</code> and <code>@StringField</code> embed validation boundaries (`minimum`, `maximum`, `enumValues`, `description`) directly into the JSON Schema sent to Gemini:
+                            In <code>schemantic</code>, you annotate abstract schema blueprints with <code>@Schema()</code> and prefix the abstract class name with <code>$</code> (for example, <code>$OrderAuditInput</code>). Field annotations like <code>@IntegerField</code> and <code>@StringField</code> embed validation boundaries (<code>minimum</code>, <code>maximum</code>, <code>enumValues</code>, <code>description</code>) directly into the JSON Schema sent to Gemini:
                         </p>
       </div>
       <div className={"lang-fr"}>
         <h3>3. Fichier complet : <code>packages/shared_contracts/lib/agent_contracts.dart</code></h3>        <p>
-                            Avec <code>schemantic</code>, vous annotez vos classes abstraites avec <code>@Schema()</code> en préfixant leur nom par <code>$</code> (par exemple <code>$OrderAuditInput</code>). Les annotations de champs telles que <code>@IntegerField</code> et <code>@StringField</code> intègrent directement les contraintes de validation (`minimum`, `maximum`, `enumValues`, `description`) dans le schéma JSON transmis à Gemini :
+                            Avec <code>schemantic</code>, vous annotez vos classes abstraites avec <code>@Schema()</code> en préfixant leur nom par <code>$</code> (par exemple <code>$OrderAuditInput</code>). Les annotations de champs telles que <code>@IntegerField</code> et <code>@StringField</code> intègrent directement les contraintes de validation (<code>minimum</code>, <code>maximum</code>, <code>enumValues</code>, <code>description</code>) dans le schéma JSON transmis à Gemini :
                         </p>
       </div>
       <CodeWindow
@@ -189,7 +183,7 @@ function Step3() {
       <CodeWindow
         filename={"packages/agent_server/pubspec.yaml"}
         lang={"YAML"}
-        code={"name: agent_server\r\ndescription: Genkit Dart + Shelf Agentic Backend Server.\r\nversion: 1.0.0\r\npublish_to: 'none'\r\n\r\nenvironment:\r\n  sdk: ^3.12.0\r\n\r\ndependencies:\r\n  # Note: Use the current latest versions from pub.dev at the time you follow this codelab\r\n  genkit:\r\n  genkit_google_genai:\r\n  genkit_middleware:\r\n  genkit_shelf:\r\n  schemantic:\r\n  shared_contracts:\r\n    path: ../shared_contracts\r\n  shelf:\r\n  shelf_router:\r\n\r\ndev_dependencies:\r\n  lints:"}
+        code={"name: agent_server\ndescription: Genkit Dart + Shelf Agentic Backend Server.\nversion: 1.0.0\npublish_to: 'none'\n\nenvironment:\n  sdk: ^3.12.0\n\ndependencies:\n  genkit: ^1.0.3\n  genkit_google_genai: ^1.2.0\n  genkit_middleware: ^1.0.3\n  genkit_shelf: ^1.0.3\n  schemantic: ^1.0.0\n  shared_contracts:\n    path: ../shared_contracts\n  shelf: ^1.4.3\n  shelf_router: ^1.1.5\n\ndev_dependencies:\n  lints: ^6.0.0"}
       />
       <div className={"lang-en"}>
         <h3>2. Complete File: <code>packages/agent_server/lib/flows/audit_flow.dart</code></h3>        <p>
@@ -206,18 +200,12 @@ function Step3() {
         lang={"DART"}
         code={"import 'package:genkit/genkit.dart';\r\nimport 'package:genkit_google_genai/genkit_google_genai.dart';\r\nimport 'package:shared_contracts/agent_contracts.dart';\r\n\r\n/// Defines a strictly typed order audit flow returning [OrderAuditResult].\r\nFlow<OrderAuditInput, OrderAuditResult, void, void> defineAuditOrderFlow(\r\n  Genkit ai,\r\n) {\r\n  return ai.defineFlow(\r\n    name: 'auditOrder',\r\n    inputSchema: OrderAuditInput.$schema,\r\n    outputSchema: OrderAuditResult.$schema,\r\n    fn: (OrderAuditInput input, _) async {\r\n      final response = await ai.generate(\r\n        model: googleAI.gemini('gemini-2.5-flash'),\r\n        prompt: '''\r\nYou are a principal wholesale order compliance auditor.\r\nAudit the following order request using the authoritative server tool `verifyInventoryAndQuota`:\r\n- Order ID: ${input.orderId}\r\n- SKU: ${input.sku}\r\n- Requested Quantity: ${input.quantity}\r\n- Target Corridor: ${input.region}\r\n- Partner Code: ${input.partnerCode ?? 'NONE'}\r\n\r\nRules:\r\n1. Always call `verifyInventoryAndQuota` first to obtain the authoritative stock, quota, and unit price.\r\n2. If the SKU is out of stock (availableUnits < requestedUnits), set approved=false, status='REJECTED_OUT_OF_STOCK', allocatedQuantity=0, finalTotalUsd=0.\r\n3. If requested quantity exceeds maxOrderQuota, set approved=false, status='HOLD_QUOTA_EXCEEDED', allocatedQuantity=maxOrderQuota, and compute finalTotalUsd for the capped allocation.\r\n4. Otherwise set approved=true, status='APPROVED', allocatedQuantity=quantity, and compute finalTotalUsd = quantity * unitPriceUsd.\r\n''',\r\n        toolNames: ['verifyInventoryAndQuota'],\r\n        outputSchema: OrderAuditResult.$schema,\r\n      );\r\n\r\n      final structuredOutput = response.output;\r\n      if (structuredOutput == null) {\r\n        throw StateError(\r\n          'Model failed to produce a valid OrderAuditResult schema payload.',\r\n        );\r\n      }\r\n      return structuredOutput;\r\n    },\r\n  );\r\n}"}
       />
-      <Callout variant={"success"} iconName={"success"} titleEn={"Why Wrap Logic in ai.defineFlow?"} titleFr={"Why Wrap Logic in ai.defineFlow?"}>
-        <div className={"lang-en"}>
-          <div className={"callout-title"}>
-Why Wrap Logic in <code>ai.defineFlow</code>?
-          </div>          <p>
+      <Callout variant={"success"} iconName={"success"} titleEn={"Why wrap logic in ai.defineFlow?"} titleFr={"Pourquoi encapsuler la logique dans ai.defineFlow ?"}>
+        <div className={"lang-en"}>          <p>
                                     Every Genkit Flow automatically registers with the local reflection server for interactive testing in the Genkit Developer UI, emits OpenTelemetry trace spans, validates incoming JSON against <code>inputSchema</code>, and exposes a clean handler for <code>genkit_shelf</code>.
                                 </p>
         </div>
-        <div className={"lang-fr"}>
-          <div className={"callout-title"}>
-Pourquoi encapsuler la logique dans <code>ai.defineFlow</code> ?
-          </div>          <p>
+        <div className={"lang-fr"}>          <p>
                                     Chaque Flow Genkit s&apos;enregistre automatiquement auprès du serveur de réflexion local pour être testé dans Genkit Developer UI, émet des traces télémétriques, valide le JSON entrant via <code>inputSchema</code> et s&apos;expose directement sur HTTP via <code>genkit_shelf</code>.
                                 </p>
         </div>
@@ -239,17 +227,11 @@ function Step4() {
                             Lors de la conception d&apos;agents IA de production pour le commerce, la fintech ou la logistique, vous devez appliquer une règle architecturale absolue :
                         </p>
       </div>
-      <Callout variant={"warning"} iconName={"warning"} titleEn={"The Server-Side Security Invariant"} titleFr={"The Server-Side Security Invariant"}>
-        <div className={"lang-en"}>
-          <div className={"callout-title"}>
-The Server-Side Security Invariant
-          </div>          <p><strong>Never trust the client for prices, quotas, or verification statuses.</strong> Notice that <code>OrderAuditInput</code> only accepts <code>orderId</code>, <code>sku</code>, <code>quantity</code>, and <code>region</code>. The mobile client cannot pass a unit price or override a regional quota limit; our server-side Genkit tool resolves those figures directly from the authoritative server ledger before returning context to the model via <code>ToolResult.response(...)</code>.
+      <Callout variant={"warning"} iconName={"warning"} titleEn={"The server-side security invariant"} titleFr={"L'invariant de sécurité côté serveur"}>
+        <div className={"lang-en"}>          <p><strong>Never trust the client for prices, quotas, or verification statuses.</strong> Notice that <code>OrderAuditInput</code> only accepts <code>orderId</code>, <code>sku</code>, <code>quantity</code>, and <code>region</code>. The mobile client cannot pass a unit price or override a regional quota limit; our server-side Genkit tool resolves those figures directly from the authoritative server ledger before returning context to the model via <code>ToolResult.response(...)</code>.
                                 </p>
         </div>
-        <div className={"lang-fr"}>
-          <div className={"callout-title"}>
-L&apos;Invariant de Sécurité Côté Serveur
-          </div>          <p><strong>Ne faites jamais confiance au client pour les prix, les quotas ou les statuts de vérification.</strong> Remarquez que <code>OrderAuditInput</code> n&apos;accepte que <code>orderId</code>, <code>sku</code>, <code>quantity</code> et <code>region</code>. Le client mobile ne peut ni imposer un prix unitaire ni contourner un quota régional ; notre outil Genkit côté serveur interroge directement le registre serveur autoritatif avant de renvoyer le résultat au modèle via <code>ToolResult.response(...)</code>.
+        <div className={"lang-fr"}>          <p><strong>Ne faites jamais confiance au client pour les prix, les quotas ou les statuts de vérification.</strong> Remarquez que <code>OrderAuditInput</code> n&apos;accepte que <code>orderId</code>, <code>sku</code>, <code>quantity</code> et <code>region</code>. Le client mobile ne peut ni imposer un prix unitaire ni contourner un quota régional ; notre outil Genkit côté serveur interroge directement le registre serveur autoritatif avant de renvoyer le résultat au modèle via <code>ToolResult.response(...)</code>.
                                 </p>
         </div>
       </Callout>
@@ -281,7 +263,7 @@ function Step5() {
                         </p>        <ul>
           <li><code>FilesystemPlugin()</code> + <code>filesystem(rootDirectory: &apos;...&apos;)</code>: Sandboxes file reading, writing, and search-and-replace strictly inside an allowed workspace directory.</li>          <li><code>SkillsPlugin()</code> + <code>skills(skillPaths: [&apos;...&apos;])</code>: Dynamically loads specialized <code>SKILL.md</code> domain instructions on demand.</li>          <li><code>ToolApprovalPlugin()</code> + <code>toolApproval(approved: [...])</code>: Intercepts any tool call NOT listed in <code>approved</code>, halts the LLM generation loop before the tool body runs, and returns <code>FinishReason.interrupted</code>.</li>
         </ul>        <h3>Complete File: <code>packages/agent_server/lib/flows/guarded_action_flow.dart</code></h3>        <p>
-                            When <code>response.finishReason == FinishReason.interrupted</code>, you inspect <code>response.interrupts.first</code>, request supervisor confirmation, and resume the conversation by passing <code>messages: response.messages</code> and setting <code>&apos;tool-approved&apos;: true</code> inside <code>interruptRestart</code>:
+                            When <code>response.finishReason == FinishReason.interrupted</code>, you inspect <code>response.interrupts.first</code>, request supervisor confirmation, and resume the conversation by passing <code>messages: response.messages</code> and calling <code>{"ticket.interrupt.restart({'tool-approved': true})"}</code> inside <code>interruptRestart</code> while keeping the same <code>toolNames</code> and <code>toolApproval</code> middleware:
                         </p>
       </div>
       <div className={"lang-fr"}>
@@ -290,13 +272,13 @@ function Step5() {
                         </p>        <ul>
           <li><code>FilesystemPlugin()</code> + <code>filesystem(rootDirectory: &apos;...&apos;)</code> : Restreint la lecture, l&apos;écriture et la recherche de fichiers à un répertoire racine sécurisé (sandbox).</li>          <li><code>SkillsPlugin()</code> + <code>skills(skillPaths: [&apos;...&apos;])</code> : Injecte dynamiquement des instructions métier spécialisées depuis des fichiers <code>SKILL.md</code>.</li>          <li><code>ToolApprovalPlugin()</code> + <code>toolApproval(approved: [...])</code> : Intercepte tout appel d&apos;outil non listé dans <code>approved</code>, met en pause la boucle du modèle avant l&apos;exécution de l&apos;outil et retourne <code>FinishReason.interrupted</code>.</li>
         </ul>        <h3>Fichier complet : <code>packages/agent_server/lib/flows/guarded_action_flow.dart</code></h3>        <p>
-                            Lorsque <code>response.finishReason == FinishReason.interrupted</code>, vous inspectez <code>response.interrupts.first</code>, sollicitez la validation d&apos;un superviseur, puis reprenez la génération en passant <code>messages: response.messages</code> et <code>&apos;tool-approved&apos;: true</code> dans <code>interruptRestart</code> :
+                            Lorsque <code>response.finishReason == FinishReason.interrupted</code>, vous inspectez <code>response.interrupts.first</code>, sollicitez la validation d&apos;un superviseur, puis reprenez la génération en passant <code>messages: response.messages</code> et <code>{"ticket.interrupt.restart({'tool-approved': true})"}</code> dans <code>interruptRestart</code> tout en conservant les mêmes <code>toolNames</code> et middleware <code>toolApproval</code> :
                         </p>
       </div>
       <CodeWindow
         filename={"packages/agent_server/lib/flows/guarded_action_flow.dart"}
         lang={"DART"}
-        code={"import 'package:genkit/genkit.dart';\r\nimport 'package:genkit_google_genai/genkit_google_genai.dart';\r\nimport 'package:genkit_middleware/genkit_middleware.dart';\r\nimport 'package:schemantic/schemantic.dart';\r\nimport 'package:shared_contracts/agent_contracts.dart';\r\n\r\n/// Defines a flow guarded by `toolApproval` middleware.\r\n/// Read-only `verifyInventoryAndQuota` runs automatically, while\r\n/// `applyPartnerDiscount` triggers `FinishReason.interrupted` for supervisor review.\r\nFlow<OrderAuditInput, String, void, void> defineGuardedDiscountFlow(\r\n  Genkit ai, {\r\n  required Future<bool> Function(ToolRequestPart interrupt) onSupervisorReview,\r\n}) {\r\n  return ai.defineFlow(\r\n    name: 'guardedDiscountAudit',\r\n    inputSchema: OrderAuditInput.$schema,\r\n    outputSchema: SchemanticType.string(),\r\n    fn: (OrderAuditInput input, _) async {\r\n      final response = await ai.generate(\r\n        model: googleAI.gemini('gemini-2.5-flash'),\r\n        prompt: '''\r\nVerify inventory for Order ${input.orderId} (SKU: ${input.sku}, qty: ${input.quantity}, region: ${input.region}).\r\nIf partnerCode (${input.partnerCode ?? 'NONE'}) is present, call `applyPartnerDiscount` with a 15% partner discount.\r\n''',\r\n        toolNames: ['verifyInventoryAndQuota', 'applyPartnerDiscount'],\r\n        use: [\r\n          // Read-only lookup is pre-approved; state-mutating discount requires approval\r\n          toolApproval(approved: ['verifyInventoryAndQuota']),\r\n        ],\r\n      );\r\n\r\n      if (response.finishReason == FinishReason.interrupted) {\r\n        final interrupt = response.interrupts.first;\r\n        final isApproved = await onSupervisorReview(interrupt);\r\n\r\n        if (!isApproved) {\r\n          return 'Order ${input.orderId}: Partner discount tool call '\r\n              '(${interrupt.toolRequest.name}) rejected by supervisor.';\r\n        }\r\n\r\n        final resumedResponse = await ai.generate(\r\n          model: googleAI.gemini('gemini-2.5-flash'),\r\n          messages: response.messages,\r\n          toolChoice: ToolChoice.none,\r\n          interruptRestart: [\r\n            ToolRequestPart(\r\n              toolRequest: interrupt.toolRequest,\r\n              metadata: {\r\n                ...?interrupt.metadata,\r\n                'tool-approved': true,\r\n              },\r\n            ),\r\n          ],\r\n        );\r\n\r\n        return resumedResponse.text;\r\n      }\r\n\r\n      return response.text;\r\n    },\r\n  );\r\n}"}
+        code={"// packages/agent_server/lib/flows/guarded_action_flow.dart\nimport 'package:genkit/genkit.dart';\nimport 'package:genkit_google_genai/genkit_google_genai.dart';\nimport 'package:genkit_middleware/genkit_middleware.dart';\nimport 'package:schemantic/schemantic.dart';\nimport 'package:shared_contracts/agent_contracts.dart';\n\n/// Holds a paused generation waiting for an explicit supervisor decision.\nfinal class PendingApprovalTicket {\n  const PendingApprovalTicket({\n    required this.ticketId,\n    required this.orderId,\n    required this.messages,\n    required this.interrupt,\n  });\n\n  final String ticketId;\n  final String orderId;\n  final List<Message> messages;\n  final ToolRequestPart interrupt;\n}\n\n/// Defines a two-phase Human-in-the-Loop flow guarded by `toolApproval`:\n/// 1. `guardedDiscountAudit` runs `verifyInventoryAndQuota` automatically and\n///    pauses on `applyPartnerDiscount` (`FinishReason.interrupted`), storing a\n///    [PendingApprovalTicket] instead of auto-approving.\n/// 2. `resolveDiscountApproval` resumes the exact paused turn via\n///    `interrupt.restart({'tool-approved': true})` only after an authenticated\n///    supervisor approves the ticket.\n({\n  Flow<OrderAuditInput, String, void, void> requestFlow,\n  Flow<Map<String, dynamic>, String, void, void> resolveFlow,\n}) defineGuardedDiscountFlows(Genkit ai) {\n  // In production, persist tickets in Redis / Postgres with a short TTL.\n  final pendingTickets = <String, PendingApprovalTicket>{};\n\n  final requestFlow = ai.defineFlow(\n    name: 'guardedDiscountAudit',\n    inputSchema: OrderAuditInput.$schema,\n    outputSchema: SchemanticType.string(),\n    fn: (OrderAuditInput input, _) async {\n      final response = await ai.generate(\n        model: googleAI.gemini('gemini-2.5-flash'),\n        prompt: '''\nVerify inventory for Order ${input.orderId} (SKU: ${input.sku}, qty: ${input.quantity}, region: ${input.region}).\nIf partnerCode (${input.partnerCode ?? 'NONE'}) is present, call `applyPartnerDiscount` with a 15% partner discount.\n''',\n        toolNames: ['verifyInventoryAndQuota', 'applyPartnerDiscount'],\n        use: [\n          // Read-only lookup is pre-approved; state-mutating discount pauses for review.\n          toolApproval(approved: ['verifyInventoryAndQuota']),\n        ],\n      );\n\n      if (response.finishReason == FinishReason.interrupted) {\n        final interrupt = response.interrupts.first;\n        final ticketId =\n            'APR-${input.orderId}-${DateTime.now().millisecondsSinceEpoch % 100000}';\n        pendingTickets[ticketId] = PendingApprovalTicket(\n          ticketId: ticketId,\n          orderId: input.orderId,\n          messages: response.messages,\n          interrupt: interrupt,\n        );\n        return 'PENDING_APPROVAL | Ticket: $ticketId | '\n            'Tool: ${interrupt.toolRequest.name} | '\n            'Input: ${interrupt.toolRequest.input}';\n      }\n\n      return response.text;\n    },\n  );\n\n  final resolveFlow = ai.defineFlow(\n    name: 'resolveDiscountApproval',\n    inputSchema: SchemanticType.map(\n      SchemanticType.string(),\n      SchemanticType.dynamicSchema(),\n    ),\n    outputSchema: SchemanticType.string(),\n    fn: (Map<String, dynamic> input, context) async {\n      final supervisorId = context.context?['supervisorId'] as String?;\n      if (supervisorId == null || supervisorId.isEmpty) {\n        throw GenkitException(\n          'Supervisor authentication required to resolve approval tickets.',\n          status: StatusCode.unauthenticated,\n        );\n      }\n\n      final ticketId = input['ticketId'] as String? ?? '';\n      final approved = input['approved'] == true;\n      final ticket = pendingTickets.remove(ticketId);\n      if (ticket == null) {\n        throw GenkitException(\n          'Approval ticket \"$ticketId\" not found or already resolved.',\n          status: StatusCode.notFound,\n        );\n      }\n\n      if (!approved) {\n        return 'Order ${ticket.orderId}: ${ticket.interrupt.toolRequest.name} '\n            'rejected by supervisor $supervisorId.';\n      }\n\n      // Resume with the exact same tools and middleware, using `.restart(...)`\n      // so `ToolApprovalMiddleware` sees `metadata[\"resumed\"][\"tool-approved\"] == true`.\n      final resumedResponse = await ai.generate(\n        model: googleAI.gemini('gemini-2.5-flash'),\n        messages: ticket.messages,\n        toolNames: ['verifyInventoryAndQuota', 'applyPartnerDiscount'],\n        use: [\n          toolApproval(approved: ['verifyInventoryAndQuota']),\n        ],\n        interruptRestart: [\n          ticket.interrupt.restart({'tool-approved': true}),\n        ],\n      );\n\n      return resumedResponse.text;\n    },\n  );\n\n  return (requestFlow: requestFlow, resolveFlow: resolveFlow);\n}"}
       />
     </>
   );
@@ -313,7 +295,7 @@ function Step6() {
         </ul>        <p>
                             To expose flows over HTTP, <code>genkit_shelf</code> provides two patterns:
                         </p>        <ol>
-          <li><strong>Custom Shelf Router (<code>shelfHandler(flow)</code>):</strong> Mount flows onto specific routes alongside your existing authentication middleware, health checks, or REST endpoints.</li>          <li><strong>Standalone Server (<code>startFlowServer</code>):</strong> Boot a dedicated HTTP flow server in one function call.</li>
+          <li><strong>Custom Shelf Router (<code>shelfHandler(flow)</code>):</strong> Mount flows onto specific routes alongside your existing authentication middleware, health checks, or REST endpoints.</li>          <li><strong>Grouped Router (<code>GenkitRouter().asShelfHandler()</code>):</strong> Mount multiple actions under a single Shelf prefix with per-action <code>contextProvider</code> authentication.</li>
         </ol>        <h3>Complete File: <code>packages/agent_server/bin/server.dart</code></h3>        <p>
                             Copy this complete, runnable server entrypoint into <code>packages/agent_server/bin/server.dart</code>:
                         </p>
@@ -326,7 +308,7 @@ function Step6() {
         </ul>        <p>
                             Pour exposer vos flows sur HTTP, <code>genkit_shelf</code> propose deux approches :
                         </p>        <ol>
-          <li><strong>Routeur Shelf personnalisé (<code>shelfHandler(flow)</code>) :</strong> Montez vos flows sur des routes dédiées aux côtés de vos middlewares d&apos;authentification ou de vos sondes de santé (health checks).</li>          <li><strong>Serveur autonome (<code>startFlowServer</code>) :</strong> Démarrez un serveur HTTP dédié aux flows en un seul appel de fonction.</li>
+          <li><strong>Routeur Shelf personnalisé (<code>shelfHandler(flow)</code>) :</strong> Montez vos flows sur des routes dédiées aux côtés de vos middlewares d&apos;authentification ou de vos sondes de santé (health checks).</li>          <li><strong>Routeur groupé (<code>GenkitRouter().asShelfHandler()</code>) :</strong> Montez plusieurs actions sous un préfixe Shelf unique avec authentification <code>contextProvider</code> par action.</li>
         </ol>        <h3>Fichier complet : <code>packages/agent_server/bin/server.dart</code></h3>        <p>
                             Copiez ce point d&apos;entrée serveur complet dans <code>packages/agent_server/bin/server.dart</code> :
                         </p>
@@ -334,7 +316,7 @@ function Step6() {
       <CodeWindow
         filename={"packages/agent_server/bin/server.dart"}
         lang={"DART"}
-        code={"import 'dart:io';\r\nimport 'package:genkit/genkit.dart';\r\nimport 'package:genkit_google_genai/genkit_google_genai.dart';\r\nimport 'package:genkit_middleware/genkit_middleware.dart';\r\nimport 'package:genkit_shelf/genkit_shelf.dart';\r\nimport 'package:schemantic/schemantic.dart';\r\nimport 'package:shared_contracts/agent_contracts.dart';\r\nimport 'package:shelf/shelf.dart';\r\nimport 'package:shelf/shelf_io.dart' as io;\r\nimport 'package:shelf_router/shelf_router.dart';\r\n\r\nimport 'package:agent_server/flows/audit_flow.dart';\r\nimport 'package:agent_server/flows/guarded_action_flow.dart';\r\nimport 'package:agent_server/tools/inventory_tools.dart';\r\n\r\nFuture<void> main() async {\r\n  final apiKey = Platform.environment['GEMINI_API_KEY'];\r\n  if (apiKey == null || apiKey.isEmpty) {\r\n    stderr.writeln('ERROR: GEMINI_API_KEY environment variable is not set.');\r\n    exit(1);\r\n  }\r\n\r\n  // 1. Initialize Genkit with Google AI and Middleware plugins\r\n  final ai = Genkit(\r\n    plugins: [\r\n      googleAI(),\r\n      FilesystemPlugin(),\r\n      SkillsPlugin(),\r\n      ToolApprovalPlugin(),\r\n    ],\r\n  );\r\n\r\n  // 2. Register authoritative server-side tools\r\n  registerInventoryTools(ai);\r\n\r\n  // 3. Register typed and guarded flows\r\n  final auditOrderFlow = defineAuditOrderFlow(ai);\r\n  final guardedDiscountFlow = defineGuardedDiscountFlow(\r\n    ai,\r\n    onSupervisorReview: (interrupt) async {\r\n      stdout.writeln(\r\n        '[HITL Supervisor] Intercepted tool: ${interrupt.toolRequest.name} '\r\n        'with input: ${interrupt.toolRequest.input}',\r\n      );\r\n      return true;\r\n    },\r\n  );\r\n\r\n  // 4. Define a real-time streaming flow with chunked narration + final typed output\r\n  final streamOrderAuditFlow = ai.defineFlow(\r\n    name: 'streamOrderAudit',\r\n    inputSchema: OrderAuditInput.$schema,\r\n    outputSchema: OrderAuditResult.$schema,\r\n    streamSchema: SchemanticType.string(),\r\n    fn: (OrderAuditInput input, context) async {\r\n      final stream = ai.generateStream(\r\n        model: googleAI.gemini('gemini-2.5-flash'),\r\n        prompt: '''\r\nStream a concise, real-time compliance log while auditing Order ${input.orderId}\r\n(SKU: ${input.sku}, quantity: ${input.quantity}, corridor: ${input.region}).\r\nCall `verifyInventoryAndQuota` to inspect stock and quota constraints.\r\n''',\r\n        toolNames: ['verifyInventoryAndQuota'],\r\n      );\r\n\r\n      await for (final chunk in stream) {\r\n        if (chunk.text.isNotEmpty) {\r\n          context.sendChunk(chunk.text);\r\n        }\r\n      }\r\n\r\n      return auditOrderFlow(input);\r\n    },\r\n  );\r\n\r\n  // 5. Mount Genkit flows onto a custom Shelf Router alongside health probes\r\n  // (Alternatively, call `await startFlowServer(flows: [...], port: 3400);`)\r\n  final router = Router()\r\n    ..get('/healthz', (Request req) => Response.ok('{\"status\":\"ok\"}'))\r\n    ..post('/auditOrder', shelfHandler(auditOrderFlow))\r\n    ..post('/streamOrderAudit', shelfHandler(streamOrderAuditFlow))\r\n    ..post('/guardedDiscountAudit', shelfHandler(guardedDiscountFlow));\r\n\r\n  final handler = const Pipeline()\r\n      .addMiddleware(logRequests())\r\n      .addHandler(router.call);\r\n\r\n  final port = int.parse(Platform.environment['PORT'] ?? '3400');\r\n  final server = await io.serve(handler, InternetAddress.anyIPv4, port);\r\n  stdout.writeln(\r\n    'Genkit Shelf Agent Server listening on http://${server.address.host}:${server.port}',\r\n  );\r\n}"}
+        code={"// packages/agent_server/bin/server.dart\nimport 'dart:io';\nimport 'package:genkit/genkit.dart';\nimport 'package:genkit/io.dart';\nimport 'package:genkit_google_genai/genkit_google_genai.dart';\nimport 'package:genkit_middleware/genkit_middleware.dart';\nimport 'package:genkit_shelf/genkit_shelf.dart';\nimport 'package:schemantic/schemantic.dart';\nimport 'package:shared_contracts/agent_contracts.dart';\nimport 'package:shelf/shelf.dart';\nimport 'package:shelf/shelf_io.dart' as io;\nimport 'package:shelf_router/shelf_router.dart';\n\nimport 'package:agent_server/flows/audit_flow.dart';\nimport 'package:agent_server/flows/guarded_action_flow.dart';\nimport 'package:agent_server/tools/inventory_tools.dart';\n\nFuture<void> main() async {\n  final apiKey = Platform.environment['GEMINI_API_KEY'];\n  if (apiKey == null || apiKey.isEmpty) {\n    stderr.writeln('ERROR: GEMINI_API_KEY environment variable is not set.');\n    exit(1);\n  }\n\n  // 1. Initialize Genkit with Google AI and Middleware plugins.\n  final ai = Genkit(\n    plugins: [\n      googleAI(),\n      FilesystemPlugin(),\n      SkillsPlugin(),\n      ToolApprovalPlugin(),\n    ],\n  );\n\n  // 2. Register authoritative server-side tools.\n  registerInventoryTools(ai);\n\n  // 3. Register typed and two-phase HITL guarded flows.\n  final auditOrderFlow = defineAuditOrderFlow(ai);\n  final guardedFlows = defineGuardedDiscountFlows(ai);\n\n  // 4. Single-pass streaming flow: streams chunks AND resolves the final\n  //    typed `OrderAuditResult` from the exact same `ai.generateStream` call.\n  final streamOrderAuditFlow = ai.defineFlow(\n    name: 'streamOrderAudit',\n    inputSchema: OrderAuditInput.$schema,\n    outputSchema: OrderAuditResult.$schema,\n    streamSchema: SchemanticType.string(),\n    fn: (OrderAuditInput input, context) async {\n      final stream = ai.generateStream(\n        model: googleAI.gemini('gemini-2.5-flash'),\n        prompt: '''\nYou are a principal wholesale order compliance auditor.\nAudit Order ${input.orderId} (SKU: ${input.sku}, qty: ${input.quantity}, corridor: ${input.region}, partner: ${input.partnerCode ?? 'NONE'}).\n1. Always call `verifyInventoryAndQuota` first.\n2. Return the authoritative `OrderAuditResult` JSON payload.\n''',\n        toolNames: ['verifyInventoryAndQuota'],\n        outputSchema: OrderAuditResult.$schema,\n      );\n\n      await for (final chunk in stream) {\n        if (chunk.text.isNotEmpty) {\n          context.sendChunk(chunk.text);\n        }\n      }\n\n      final response = await stream.onResult;\n      final structured = response.output;\n      if (structured == null) {\n        throw StateError(\n          'Model failed to produce a valid OrderAuditResult payload.',\n        );\n      }\n      return structured;\n    },\n  );\n\n  // 5. Mount flows onto a Shelf Router (or group via `GenkitRouter().asShelfHandler()`).\n  final genkitRouter = GenkitRouter()\n    ..addAction(auditOrderFlow)\n    ..addAction(streamOrderAuditFlow)\n    ..addAction(guardedFlows.requestFlow)\n    ..addAction(\n      guardedFlows.resolveFlow,\n      contextProvider: (requestData) async {\n        final authHeader = requestData.headers['authorization'] ?? '';\n        if (!authHeader.startsWith('Bearer ')) {\n          throw GenkitException(\n            'Supervisor Bearer token required.',\n            status: StatusCode.unauthenticated,\n          );\n        }\n        // In production, verify the JWT signature and supervisor role claim.\n        return {'supervisorId': 'verified-supervisor'};\n      },\n    );\n\n  final router = Router()\n    ..get('/healthz', (Request _) => Response.ok('{\"status\":\"ok\"}'))\n    ..mount('/', genkitRouter.asShelfHandler());\n\n  // Basic CORS middleware so Flutter Web and mobile clients can connect cleanly.\n  Middleware corsHeaders() {\n    const headers = {\n      'Access-Control-Allow-Origin': '*',\n      'Access-Control-Allow-Methods': 'GET, POST, OPTIONS',\n      'Access-Control-Allow-Headers': 'Origin, Content-Type, Authorization',\n    };\n    return (Handler inner) => (Request req) async {\n          if (req.method == 'OPTIONS') {\n            return Response.ok('', headers: headers);\n          }\n          final res = await inner(req);\n          return res.change(headers: headers);\n        };\n  }\n\n  final handler = const Pipeline()\n      .addMiddleware(logRequests())\n      .addMiddleware(corsHeaders())\n      .addHandler(router.call);\n\n  final port = int.parse(Platform.environment['PORT'] ?? '3400');\n  final server = await io.serve(handler, InternetAddress.anyIPv4, port);\n  stdout.writeln(\n    'Genkit Shelf Agent Server listening on http://${server.address.host}:${server.port}',\n  );\n}"}
       />
     </>
   );
@@ -368,7 +350,7 @@ function Step7() {
       <CodeWindow
         filename={"apps/flutter_client/pubspec.yaml"}
         lang={"YAML"}
-        code={"name: flutter_client\r\ndescription: Flutter streaming client for Genkit Dart Shelf server.\r\nversion: 1.0.0\r\npublish_to: 'none'\r\n\r\nenvironment:\r\n  sdk: ^3.12.0\r\n\r\ndependencies:\r\n  flutter:\r\n    sdk: flutter\r\n  # Note: Use the current latest versions from pub.dev at the time you follow this codelab\r\n  genkit:\r\n  schemantic:\r\n  shared_contracts:\r\n    path: ../../packages/shared_contracts\r\n\r\ndev_dependencies:\r\n  flutter_lints:\r\n  flutter_test:\r\n    sdk: flutter"}
+        code={"name: flutter_client\ndescription: Flutter streaming client for Genkit Dart Shelf server.\nversion: 1.0.0\npublish_to: 'none'\n\nenvironment:\n  sdk: ^3.12.0\n\ndependencies:\n  flutter:\n    sdk: flutter\n  genkit: ^1.0.3\n  schemantic: ^1.0.0\n  shared_contracts:\n    path: ../../packages/shared_contracts\n\ndev_dependencies:\n  flutter_lints: ^6.0.0\n  flutter_test:\n    sdk: flutter"}
       />
       <div className={"lang-en"}>
         <h3>2. Complete File: <code>apps/flutter_client/lib/main.dart</code></h3>        <p>
@@ -423,26 +405,20 @@ function Step8() {
       </div>
       <div className={"lang-en"}>
         <h3>3. Official Documentation & Further Resources</h3>        <ul>
-          <li><a href={"https://pub.dev/packages/genkit"} target={"_blank"} rel={"noopener"}><code>package:genkit</code> on pub.dev</a>: Core Genkit Dart SDK (`Genkit`, `defineFlow`, `defineTool`, `package:genkit/client.dart`).</li>          <li><a href={"https://pub.dev/packages/schemantic"} target={"_blank"} rel={"noopener"}><code>package:schemantic</code> on pub.dev</a>: Compile-time and runtime JSON Schema generation (`@Schema()`, `schemantic_builder`).</li>          <li><a href={"https://pub.dev/packages/genkit_google_genai"} target={"_blank"} rel={"noopener"}><code>package:genkit_google_genai</code> on pub.dev</a>: Official Google AI Gemini plugin for Genkit Dart.</li>          <li><a href={"https://pub.dev/packages/genkit_shelf"} target={"_blank"} rel={"noopener"}><code>package:genkit_shelf</code> on pub.dev</a>: Shelf HTTP server integration (`shelfHandler`, `startFlowServer`).</li>          <li><a href={"https://pub.dev/packages/genkit_middleware"} target={"_blank"} rel={"noopener"}><code>package:genkit_middleware</code> on pub.dev</a>: `ToolApprovalPlugin`, `FilesystemPlugin`, and `SkillsPlugin` guardrails.</li>          <li><a href={"https://github.com/genkit-ai/genkit-dart"} target={"_blank"} rel={"noopener"}>Official <code>genkit-ai/genkit-dart</code> GitHub Repository</a>: Upstream source code and samples.</li>
+          <li><a href={"https://pub.dev/packages/genkit"} target={"_blank"} rel={"noopener"}><code>package:genkit</code> on pub.dev</a>: Core Genkit Dart SDK (<code>Genkit</code>, <code>defineFlow</code>, <code>defineTool</code>, <code>package:genkit/client.dart</code>).</li>          <li><a href={"https://pub.dev/packages/schemantic"} target={"_blank"} rel={"noopener"}><code>package:schemantic</code> on pub.dev</a>: Compile-time and runtime JSON Schema generation (<code>@Schema()</code>, <code>schemantic_builder</code>).</li>          <li><a href={"https://pub.dev/packages/genkit_google_genai"} target={"_blank"} rel={"noopener"}><code>package:genkit_google_genai</code> on pub.dev</a>: Official Google AI Gemini plugin for Genkit Dart.</li>          <li><a href={"https://pub.dev/packages/genkit_shelf"} target={"_blank"} rel={"noopener"}><code>package:genkit_shelf</code> on pub.dev</a>: Shelf HTTP server integration (<code>shelfHandler</code>, <code>GenkitRouter.asShelfHandler()</code>).</li>          <li><a href={"https://pub.dev/packages/genkit_middleware"} target={"_blank"} rel={"noopener"}><code>package:genkit_middleware</code> on pub.dev</a>: <code>ToolApprovalPlugin</code>, <code>FilesystemPlugin</code>, and <code>SkillsPlugin</code> guardrails.</li>          <li><a href={"https://github.com/genkit-ai/genkit-dart"} target={"_blank"} rel={"noopener"}>Official <code>genkit-ai/genkit-dart</code> GitHub Repository</a>: Upstream source code and samples.</li>
         </ul>
       </div>
       <div className={"lang-fr"}>
         <h3>3. Ressources officielles & Pour aller plus loin</h3>        <ul>
-          <li><a href={"https://pub.dev/packages/genkit"} target={"_blank"} rel={"noopener"}><code>package:genkit</code> sur pub.dev</a> : SDK principal Genkit Dart (`Genkit`, `defineFlow`, `defineTool`, `package:genkit/client.dart`).</li>          <li><a href={"https://pub.dev/packages/schemantic"} target={"_blank"} rel={"noopener"}><code>package:schemantic</code> sur pub.dev</a> : Génération de schémas JSON (`@Schema()`, `schemantic_builder`).</li>          <li><a href={"https://pub.dev/packages/genkit_google_genai"} target={"_blank"} rel={"noopener"}><code>package:genkit_google_genai</code> sur pub.dev</a> : Plugin officiel Google AI Gemini pour Genkit Dart.</li>          <li><a href={"https://pub.dev/packages/genkit_shelf"} target={"_blank"} rel={"noopener"}><code>package:genkit_shelf</code> sur pub.dev</a> : Intégration serveur HTTP Shelf (`shelfHandler`, `startFlowServer`).</li>          <li><a href={"https://pub.dev/packages/genkit_middleware"} target={"_blank"} rel={"noopener"}><code>package:genkit_middleware</code> sur pub.dev</a> : Plugins `ToolApprovalPlugin`, `FilesystemPlugin` et `SkillsPlugin`.</li>          <li><a href={"https://github.com/genkit-ai/genkit-dart"} target={"_blank"} rel={"noopener"}>Dépôt GitHub officiel <code>genkit-ai/genkit-dart</code></a> : Code source amont et exemples officiels.</li>
+          <li><a href={"https://pub.dev/packages/genkit"} target={"_blank"} rel={"noopener"}><code>package:genkit</code> sur pub.dev</a> : SDK principal Genkit Dart (<code>Genkit</code>, <code>defineFlow</code>, <code>defineTool</code>, <code>package:genkit/client.dart</code>).</li>          <li><a href={"https://pub.dev/packages/schemantic"} target={"_blank"} rel={"noopener"}><code>package:schemantic</code> sur pub.dev</a> : Génération de schémas JSON (<code>@Schema()</code>, <code>schemantic_builder</code>).</li>          <li><a href={"https://pub.dev/packages/genkit_google_genai"} target={"_blank"} rel={"noopener"}><code>package:genkit_google_genai</code> sur pub.dev</a> : Plugin officiel Google AI Gemini pour Genkit Dart.</li>          <li><a href={"https://pub.dev/packages/genkit_shelf"} target={"_blank"} rel={"noopener"}><code>package:genkit_shelf</code> sur pub.dev</a> : Intégration serveur HTTP Shelf (<code>shelfHandler</code>, <code>GenkitRouter.asShelfHandler()</code>).</li>          <li><a href={"https://pub.dev/packages/genkit_middleware"} target={"_blank"} rel={"noopener"}><code>package:genkit_middleware</code> sur pub.dev</a> : Plugins <code>ToolApprovalPlugin</code>, <code>FilesystemPlugin</code> et <code>SkillsPlugin</code>.</li>          <li><a href={"https://github.com/genkit-ai/genkit-dart"} target={"_blank"} rel={"noopener"}>Dépôt GitHub officiel <code>genkit-ai/genkit-dart</code></a> : Code source amont et exemples officiels.</li>
         </ul>
       </div>
-      <Callout variant={"info"} iconName={"users"} titleEn={"Built for the Dart & Flutter Engineering Community"} titleFr={"Built for the Dart & Flutter Engineering Community"}>
-        <div className={"lang-en"}>
-          <div className={"callout-title"}>
-Built for the Dart & Flutter Engineering Community
-          </div>          <p>
+      <Callout variant={"info"} iconName={"users"} titleEn={"Built for the Dart & Flutter engineering community"} titleFr={"Conçu pour la communauté d'ingénierie Dart et Flutter"}>
+        <div className={"lang-en"}>          <p>
                                     Authored by <strong>Georges Byona</strong> (<a href={"https://glosings0n.dev"} target={"_blank"} rel={"noopener"}>@glosings0n</a>), Founder @ <MusanTekWordmark /> & Founder of the <a href={"https://flutterfirecamp.dev"} target="_blank" rel="noopener noreferrer" className="ffsc-brand"><FlutterFireCampWordmark /></a>.
                                 </p>
         </div>
-        <div className={"lang-fr"}>
-          <div className={"callout-title"}>
-Conçu pour la communauté d&apos;ingénierie Dart & Flutter
-          </div>          <p>
+        <div className={"lang-fr"}>          <p>
                                     Rédigé par <strong>Georges Byona</strong> (<a href={"https://glosings0n.dev"} target={"_blank"} rel={"noopener"}>@glosings0n</a>), Fondateur @ <MusanTekWordmark /> & Fondateur du <a href={"https://flutterfirecamp.dev"} target="_blank" rel="noopener noreferrer" className="ffsc-brand"><FlutterFireCampWordmark /></a>.
                                 </p>
         </div>
@@ -511,9 +487,9 @@ export const codelabData: CodelabDefinition = {
     eyebrowFr: "Étape 1 sur 8 | Contexte, Architecture & Prérequis",
     titleEn: "Full-Stack Agentic Dart: Building End-to-End Typed AI Agents with Genkit Dart & Shelf",
     titleFr: "Full-Stack Agentic Dart : Construire des Agents IA Typés de Bout en Bout avec Genkit Dart & Shelf",
-    lastUpdatedIso: "2026-11-04",
-    lastUpdatedEn: "November 04, 2026",
-    lastUpdatedFr: "04 novembre 2026",
+    lastUpdatedIso: "2026-12-03",
+    lastUpdatedEn: "December 03, 2026",
+    lastUpdatedFr: "03 décembre 2026",
     finalCtaHref: "",
     finalCtaEn: "",
     finalCtaFr: "",
@@ -522,8 +498,8 @@ export const codelabData: CodelabDefinition = {
   {
     index: 1,
     duration: 5,
-    eyebrowEn: "",
-    eyebrowFr: "",
+    eyebrowEn: "Step 2 of 8 | Shared Typed Contracts",
+    eyebrowFr: "Étape 2 sur 8 | Contrats typés partagés",
     titleEn: "Workspace Setup & Shared Typed Contracts with Schemantic",
     titleFr: "Configuration du Workspace & Contrats Typés Partagés avec Schemantic",
     lastUpdatedIso: "",
@@ -537,8 +513,8 @@ export const codelabData: CodelabDefinition = {
   {
     index: 2,
     duration: 6,
-    eyebrowEn: "",
-    eyebrowFr: "",
+    eyebrowEn: "Step 3 of 8 | Structured Output Flows",
+    eyebrowFr: "Étape 3 sur 8 | Flows à sortie structurée",
     titleEn: "Initializing the Genkit Dart Server & Structured Output Flows",
     titleFr: "Initialisation du Serveur Genkit Dart & Flows à Sortie Structurée",
     lastUpdatedIso: "",
@@ -552,8 +528,8 @@ export const codelabData: CodelabDefinition = {
   {
     index: 3,
     duration: 6,
-    eyebrowEn: "",
-    eyebrowFr: "",
+    eyebrowEn: "Step 4 of 8 | Authoritative Server Tools",
+    eyebrowFr: "Étape 4 sur 8 | Outils serveur autoritatifs",
     titleEn: "Server-Side Tool Calling & Strict Security Invariants",
     titleFr: "Appel d'Outils Côté Serveur & Invariants de Sécurité Stricts",
     lastUpdatedIso: "",
@@ -567,8 +543,8 @@ export const codelabData: CodelabDefinition = {
   {
     index: 4,
     duration: 6,
-    eyebrowEn: "",
-    eyebrowFr: "",
+    eyebrowEn: "Step 5 of 8 | Two-Phase HITL Approval",
+    eyebrowFr: "Étape 5 sur 8 | Validation humaine en deux phases",
     titleEn: "Agent Guardrails & Human-in-the-Loop toolApproval Middleware",
     titleFr: "Garde-fous d'Agent & Middleware Human-in-the-Loop toolApproval",
     lastUpdatedIso: "",
@@ -582,8 +558,8 @@ export const codelabData: CodelabDefinition = {
   {
     index: 5,
     duration: 6,
-    eyebrowEn: "",
-    eyebrowFr: "",
+    eyebrowEn: "Step 6 of 8 | Single-Pass Streaming & Shelf",
+    eyebrowFr: "Étape 6 sur 8 | Streaming en une passe et Shelf",
     titleEn: "Streaming Flows & HTTP Server with genkit_shelf",
     titleFr: "Flows en Streaming & Serveur HTTP avec genkit_shelf",
     lastUpdatedIso: "",
@@ -597,8 +573,8 @@ export const codelabData: CodelabDefinition = {
   {
     index: 6,
     duration: 6,
-    eyebrowEn: "",
-    eyebrowFr: "",
+    eyebrowEn: "Step 7 of 8 | Flutter Remote Action Client",
+    eyebrowFr: "Étape 7 sur 8 | Client Flutter Remote Action",
     titleEn: "Consuming Remote Typed & Streaming Flows in Flutter",
     titleFr: "Consommation des Flows Typés & Streaming dans Flutter",
     lastUpdatedIso: "",
@@ -612,16 +588,16 @@ export const codelabData: CodelabDefinition = {
   {
     index: 7,
     duration: 5,
-    eyebrowEn: "",
-    eyebrowFr: "",
+    eyebrowEn: "Step 8 of 8 | Verification & Resources",
+    eyebrowFr: "Étape 8 sur 8 | Vérification et ressources",
     titleEn: "Genkit Developer UI Tracing, Verification Checklist & Official Resources",
     titleFr: "Traçage Genkit Developer UI, Checklist de Vérification & Ressources Officielles",
     lastUpdatedIso: "",
     lastUpdatedEn: "",
     lastUpdatedFr: "",
     finalCtaHref: "/",
-    finalCtaEn: "Back to Codelabs Hub →",
-    finalCtaFr: "Retour au Hub Codelabs →",
+    finalCtaEn: "Back to Codelabs Hub",
+    finalCtaFr: "Retour au hub Codelabs",
     render: Step8,
   }
   ],
