@@ -50,17 +50,31 @@ function Step1() {
         <table className={"codelab-table"}>
           <thead>
             <tr>
-              <th>Architectural Layer</th>              <th>Client-Direct LLM Anti-Pattern</th>              <th>Full-Stack Genkit Dart + Shelf</th>
+              <th>Architectural Layer</th>
+              <th>Client-Direct LLM Anti-Pattern</th>
+              <th>Full-Stack Genkit Dart + Shelf</th>
             </tr>
-          </thead>          <tbody>
+          </thead>
+              <tbody>
             <tr>
-              <td><strong>API Key Custody</strong></td>              <td>Exposed inside APK/IPA binary</td>              <td><strong>100% isolated in server environment</strong></td>
-            </tr>            <tr>
-              <td><strong>Contract Type Safety</strong></td>              <td>Unverified raw JSON maps</td>              <td><strong>Shared Schemantic classes (Server + Flutter)</strong></td>
-            </tr>            <tr>
-              <td><strong>Tool Execution Trust</strong></td>              <td>Untrusted client-side callbacks</td>              <td><strong>Authoritative server tools + HITL middleware</strong></td>
-            </tr>            <tr>
-              <td><strong>Observability & Tracing</strong></td>              <td>Blind console logs on user devices</td>              <td><strong>Full step-by-step spans in Genkit Dev UI</strong></td>
+              <td><strong>API Key Custody</strong></td>
+              <td>Exposed inside APK/IPA binary</td>
+              <td><strong>100% isolated in server environment</strong></td>
+            </tr>
+              <tr>
+              <td><strong>Contract Type Safety</strong></td>
+              <td>Unverified raw JSON maps</td>
+              <td><strong>Shared Schemantic classes (Server + Flutter)</strong></td>
+            </tr>
+              <tr>
+              <td><strong>Tool Execution Trust</strong></td>
+              <td>Untrusted client-side callbacks</td>
+              <td><strong>Authoritative server tools + HITL middleware</strong></td>
+            </tr>
+              <tr>
+              <td><strong>Observability & Tracing</strong></td>
+              <td>Blind console logs on user devices</td>
+              <td><strong>Full step-by-step spans in Genkit Dev UI</strong></td>
             </tr>
           </tbody>
         </table>

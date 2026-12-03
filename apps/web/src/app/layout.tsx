@@ -310,7 +310,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className={`${figtree.variable} ${jetbrainsMono.variable} ${urbanist.variable}`}
       suppressHydrationWarning
     >
-      <body>
+      <body suppressHydrationWarning>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

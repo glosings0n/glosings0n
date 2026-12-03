@@ -307,27 +307,27 @@ export function SessionPlayerClient({
       <main
         className={
           isActivePlay
-            ? "flex-1 min-h-0 w-full px-3 sm:px-6 py-2 sm:py-4 flex flex-col justify-center overflow-hidden"
-            : "flex-1 w-full px-5 sm:px-8 py-6 flex flex-col gap-5"
+            ? "flex-1 min-h-0 max-w-[900px] mx-auto w-full px-4 sm:px-6 py-3 sm:py-4 flex flex-col justify-center overflow-hidden"
+            : "flex-1 max-w-[900px] mx-auto w-full px-6 py-8 flex flex-col gap-5"
         }
       >
         {/* Session Header (hidden during active play so game stays zero-scroll) */}
         {!isActivePlay ? (
-          <section className="arcade-surface p-5 flex flex-col gap-3">
+          <section className="arcade-surface p-5 sm:p-6 flex flex-col gap-3">
             <div className="flex items-center justify-between gap-2 flex-wrap">
-              <div className="flex items-center gap-2.5">
+              <div className="flex items-center gap-3">
                 <div className="w-10 h-10 rounded-xl bg-[var(--bg-tertiary)] border border-[var(--border-color)] flex items-center justify-center text-[var(--color-cyan)]">
                   <AppIcon name={game.icon} size={20} strokeWidth={1.8} />
                 </div>
                 <div>
-                  <h1 className="text-xl font-bold leading-tight">
+                  <h1 className="text-[1.25rem] font-semibold leading-tight">
                     {lang === "fr" ? game.titleFr : game.titleEn}
                   </h1>
                   <p className="font-mono text-xs text-[var(--color-cyan)]">
                     {isSolo
                       ? lang === "fr"
-                        ? "MODE ENTRAÎNEMENT SOLO"
-                        : "SOLO PRACTICE MODE"
+                        ? "Mode entraînement solo"
+                        : "Solo practice mode"
                       : session
                         ? `${session.eventName} | #${session.sessionCode}`
                         : `Session #${sessionCode}`}
@@ -338,7 +338,7 @@ export function SessionPlayerClient({
               {!isSolo ? (
                 <Link
                   href={`/${game.slug}/${sessionCode}/leaderboard`}
-                  className="arcade-btn h-9 px-3 text-xs font-mono"
+                  className="arcade-btn h-9 px-3.5 text-xs font-mono"
                 >
                   <AppIcon name="trophy" size={15} strokeWidth={2} />
                   {lang === "fr" ? "Classement" : "Leaderboard"}
@@ -346,7 +346,7 @@ export function SessionPlayerClient({
               ) : null}
             </div>
 
-            <p className="text-sm text-[var(--text-secondary)]">
+            <p className="text-[0.96rem] text-[var(--text-secondary)] leading-[1.65]">
               {lang === "fr" ? game.instructionsFr : game.instructionsEn}
             </p>
           </section>
@@ -356,8 +356,8 @@ export function SessionPlayerClient({
         <section
           className={
             isActivePlay
-              ? "arcade-surface p-3.5 sm:p-5 w-full max-h-full overflow-hidden flex flex-col justify-center"
-              : "arcade-surface p-5 sm:p-6"
+              ? "arcade-surface p-4 sm:p-5 w-full max-h-full overflow-hidden flex flex-col justify-center"
+              : "arcade-surface p-6"
           }
         >
           {isActivePlay ? (
@@ -372,14 +372,14 @@ export function SessionPlayerClient({
                 <span className="font-semibold text-sm truncate">
                   {lang === "fr" ? game.titleFr : game.titleEn}
                 </span>
-                <span className="font-mono text-[11px] px-2 py-0.5 rounded-full bg-[var(--bg-tertiary)] border border-[var(--border-color)] text-[var(--color-cyan)] shrink-0">
-                  {isSolo ? "SOLO" : `#${sessionCode}`}
+                <span className="font-mono text-xs px-2 py-0.5 rounded-full bg-[var(--bg-tertiary)] border border-[var(--border-color)] text-[var(--color-cyan)] shrink-0">
+                  {isSolo ? "Solo" : `#${sessionCode}`}
                 </span>
               </div>
               <button
                 type="button"
                 onClick={() => setStage("lobby")}
-                className="arcade-btn h-8 px-2.5 text-xs font-mono shrink-0"
+                className="arcade-btn h-8 px-3 text-xs font-mono shrink-0"
               >
                 {lang === "fr" ? "Quitter" : "Exit"}
               </button>
@@ -395,16 +395,16 @@ export function SessionPlayerClient({
             <div className="py-6 text-center flex flex-col items-center gap-4">
               <AppIcon
                 name="warning"
-                size={36}
+                size={34}
                 className="text-[var(--color-amber)]"
               />
               <div>
-                <h2 className="text-lg font-bold">
+                <h2 className="text-lg font-semibold">
                   {lang === "fr"
                     ? `Session #${sessionCode} introuvable`
                     : `Session #${sessionCode} not found`}
                 </h2>
-                <p className="text-sm text-[var(--text-secondary)] mt-1">
+                <p className="text-[0.94rem] text-[var(--text-secondary)] mt-1">
                   {lang === "fr"
                     ? "Vérifie le code ou demande à l'intervenant d'ouvrir la session depuis la console admin."
                     : "Double-check the code or wait for the speaker to launch this session from the admin console."}
@@ -415,7 +415,7 @@ export function SessionPlayerClient({
                 className="arcade-btn arcade-btn-primary h-11 px-5 text-sm"
               >
                 <AppIcon name="play" size={16} strokeWidth={2} />
-                {lang === "fr" ? "Jouer en Solo" : "Play Solo Instead"}
+                {lang === "fr" ? "Jouer en solo" : "Play solo instead"}
               </Link>
             </div>
           ) : stage === "lobby" ? (
@@ -424,25 +424,25 @@ export function SessionPlayerClient({
                 <div className="flex flex-col gap-4 items-center text-center py-4">
                   {soloBest !== null ? (
                     <div className="arcade-card px-4 py-2 font-mono text-sm text-[var(--color-cyan)]">
-                      {lang === "fr" ? "Record local :" : "Local Best:"}{" "}
+                      {lang === "fr" ? "Record local :" : "Local best:"}{" "}
                       {formatScoreMetric(game, soloBest)}
                     </div>
                   ) : null}
                   <button
                     type="button"
                     onClick={startCountdown}
-                    className="arcade-btn arcade-btn-primary h-12 px-8 text-base"
+                    className="arcade-btn arcade-btn-primary h-11 px-7 text-[0.95rem]"
                   >
-                    <AppIcon name="play" size={18} strokeWidth={2} />
-                    {lang === "fr" ? "Lancer le défi" : "Start Challenge"}
+                    <AppIcon name="play" size={17} strokeWidth={2} />
+                    {lang === "fr" ? "Lancer le défi" : "Start challenge"}
                   </button>
                 </div>
               ) : session && session.status !== "active" ? (
                 <div className="py-6 text-center flex flex-col items-center gap-4">
-                  <span className="font-mono text-xs font-bold uppercase px-3 py-1 rounded-full bg-[var(--color-amber-bg)] border border-[var(--color-amber)] text-[var(--color-amber)]">
+                  <span className="font-mono text-xs font-semibold px-3 py-1 rounded-full bg-[var(--color-amber-bg)] border border-[var(--color-amber)] text-[var(--color-amber)]">
                     {session.status}
                   </span>
-                  <p className="text-sm text-[var(--text-secondary)]">
+                  <p className="text-[0.94rem] text-[var(--text-secondary)]">
                     {session.status === "paused"
                       ? lang === "fr"
                         ? "Cette session est actuellement en pause."
@@ -458,7 +458,7 @@ export function SessionPlayerClient({
                     <AppIcon name="trophy" size={16} strokeWidth={2} />
                     {lang === "fr"
                       ? "Voir le classement final"
-                      : "View Leaderboard"}
+                      : "View leaderboard"}
                   </Link>
                 </div>
               ) : (
@@ -488,11 +488,11 @@ export function SessionPlayerClient({
                   <div className="flex flex-col gap-1.5">
                     <label
                       htmlFor="player-nickname"
-                      className="font-mono text-xs font-semibold uppercase text-[var(--text-secondary)]"
+                      className="font-mono text-xs font-medium text-[var(--text-secondary)]"
                     >
                       {lang === "fr"
-                        ? "Ton username sur le classement"
-                        : "Your Leaderboard Username"}
+                        ? "Ton pseudo sur le classement"
+                        : "Your leaderboard username"}
                     </label>
                     <input
                       id="player-nickname"
@@ -504,17 +504,17 @@ export function SessionPlayerClient({
                         setDraftName(val);
                         localStorage.setItem("glosings0n_player_name", val);
                       }}
-                      className="arcade-input font-medium"
-                      placeholder={lang === "fr" ? "Ex: dev_alice" : "e.g. dev_alice"}
+                      className="arcade-input font-medium h-11 text-sm"
+                      placeholder={lang === "fr" ? "Ex : dev_alice" : "e.g. dev_alice"}
                     />
                   </div>
 
                   {/* 10 Tech Mascot Selector */}
                   <div className="flex flex-col gap-2">
-                    <span className="font-mono text-xs font-semibold uppercase text-[var(--text-secondary)]">
+                    <span className="font-mono text-xs font-medium text-[var(--text-secondary)]">
                       {lang === "fr"
                         ? "Choisis ta mascotte tech (10)"
-                        : "Pick Your Tech Mascot (10)"}
+                        : "Pick your tech mascot (10)"}
                     </span>
                     <div className="grid grid-cols-2 sm:grid-cols-5 gap-2">
                       {TECH_MASCOTS.map((mascot) => {
@@ -554,7 +554,7 @@ export function SessionPlayerClient({
                   {myEntry ? (
                     <div className="arcade-card p-3.5 flex items-center justify-between text-sm">
                       <span>
-                        {lang === "fr" ? "Ton meilleur :" : "Your Best:"}{" "}
+                        {lang === "fr" ? "Ton meilleur :" : "Your best:"}{" "}
                         <strong className="font-mono text-[var(--color-cyan)]">
                           {myEntry.metricLabel}
                         </strong>
@@ -577,9 +577,9 @@ export function SessionPlayerClient({
                       startingSession || !canPlaySession || !activeName.trim()
                     }
                     onClick={() => void handleStartSessionRun()}
-                    className="arcade-btn arcade-btn-primary h-12 px-6 text-base w-full"
+                    className="arcade-btn arcade-btn-primary h-11 px-6 text-[0.95rem] w-full"
                   >
-                    <AppIcon name="play" size={18} strokeWidth={2} />
+                    <AppIcon name="play" size={17} strokeWidth={2} />
                     {startingSession
                       ? lang === "fr"
                         ? "Préparation..."
@@ -587,7 +587,7 @@ export function SessionPlayerClient({
                       : attemptsUsed >= maxAttempts
                         ? lang === "fr"
                           ? "Nombre max d'essais atteint"
-                          : "Maximum Attempts Reached"
+                          : "Maximum attempts reached"
                         : lang === "fr"
                           ? `Démarrer (${game.durationLabel})`
                           : `Start (${game.durationLabel})`}
@@ -596,12 +596,12 @@ export function SessionPlayerClient({
               )}
             </div>
           ) : stage === "countdown" ? (
-            <div className="py-16 flex flex-col items-center justify-center gap-3">
-              <span className="font-mono text-xs uppercase tracking-widest text-[var(--text-muted)]">
-                {lang === "fr" ? "Prépare-toi..." : "Get Ready..."}
+            <div className="py-14 flex flex-col items-center justify-center gap-3">
+              <span className="font-mono text-xs text-[var(--text-muted)]">
+                {lang === "fr" ? "Prépare-toi..." : "Get ready..."}
               </span>
-              <div className="font-mono text-7xl font-extrabold text-[var(--color-cyan)]">
-                {countdown > 0 ? countdown : "GO!"}
+              <div className="font-mono text-6xl font-extrabold text-[var(--color-cyan)]">
+                {countdown > 0 ? countdown : "Go!"}
               </div>
             </div>
           ) : stage === "playing" ? (
@@ -612,8 +612,8 @@ export function SessionPlayerClient({
             />
           ) : (
             <div className="py-4 flex flex-col items-center gap-5 text-center">
-              <div className="w-14 h-14 rounded-2xl bg-[var(--color-cyan-tint)] border border-[var(--color-cyan)] flex items-center justify-center text-[var(--color-cyan)]">
-                <AppIcon name="trophy" size={28} strokeWidth={1.8} />
+              <div className="w-13 h-13 rounded-2xl bg-[var(--color-cyan-tint)] border border-[var(--color-cyan)] flex items-center justify-center text-[var(--color-cyan)]">
+                <AppIcon name="trophy" size={26} strokeWidth={1.8} />
               </div>
 
               <div>
@@ -622,7 +622,7 @@ export function SessionPlayerClient({
                     ? formatScoreMetric(game, lastResult.score)
                     : "-"}
                 </div>
-                <p className="text-sm text-[var(--text-secondary)] mt-1">
+                <p className="text-[0.94rem] text-[var(--text-secondary)] mt-1">
                   {lastResult
                     ? lang === "fr"
                       ? lastResult.summaryFr
@@ -660,7 +660,7 @@ export function SessionPlayerClient({
                     className="arcade-btn arcade-btn-primary h-11 px-5 text-sm"
                   >
                     <AppIcon name="refresh" size={16} strokeWidth={2} />
-                    {lang === "fr" ? "Rejouer" : "Play Again"}
+                    {lang === "fr" ? "Rejouer" : "Play again"}
                   </button>
                 ) : null}
 
@@ -672,7 +672,7 @@ export function SessionPlayerClient({
                     <AppIcon name="trophy" size={16} strokeWidth={2} />
                     {lang === "fr"
                       ? "Classement en direct"
-                      : "Live Leaderboard"}
+                      : "Live leaderboard"}
                   </Link>
                 ) : null}
               </div>
@@ -684,16 +684,16 @@ export function SessionPlayerClient({
         {!isActivePlay && !isSolo && leaderboard.length > 0 ? (
           <section className="arcade-surface p-5 flex flex-col gap-3">
             <div className="flex items-center justify-between">
-              <h2 className="font-mono text-xs font-bold uppercase tracking-wider text-[var(--color-cyan)]">
+              <h2 className="font-mono text-xs font-semibold text-[var(--color-cyan)]">
                 {lang === "fr"
                   ? `Top 5 en direct (${leaderboard.length} joueurs)`
-                  : `Live Top 5 (${leaderboard.length} players)`}
+                  : `Live top 5 (${leaderboard.length} players)`}
               </h2>
               <Link
                 href={`/${game.slug}/${sessionCode}/leaderboard`}
                 className="font-mono text-xs text-[var(--color-cyan)] hover:underline"
               >
-                {lang === "fr" ? "Vue complète →" : "Full board →"}
+                {lang === "fr" ? "Vue complète" : "Full board"}
               </Link>
             </div>
             <div className="flex flex-col gap-2">

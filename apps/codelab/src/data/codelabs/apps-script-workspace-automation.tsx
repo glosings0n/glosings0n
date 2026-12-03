@@ -1059,19 +1059,36 @@ function Step10() {
         <table className={"codelab-table"}>
           <thead>
             <tr>
-              <th>Feature / Service Quota</th>              <th>Consumer (@gmail.com)</th>              <th>Google Workspace (Business / Edu)</th>
+              <th>Feature / Service Quota</th>
+              <th>Consumer (@gmail.com)</th>
+              <th>Google Workspace (Business / Edu)</th>
             </tr>
-          </thead>          <tbody>
+          </thead>
+              <tbody>
             <tr>
-              <td><strong>Email Recipients per Day</strong></td>              <td>100 recipients / day</td>              <td><strong>1,500 recipients / day</strong></td>
-            </tr>            <tr>
-              <td><strong>Script Execution Maximum Time</strong></td>              <td>6 minutes / execution</td>              <td>6 minutes / execution</td>
-            </tr>            <tr>
-              <td><strong>Simultaneous Triggers per User</strong></td>              <td>20 triggers / user / script</td>              <td>20 triggers / user / script</td>
-            </tr>            <tr>
-              <td><strong>UrlFetch External Calls</strong></td>              <td>20,000 calls / day</td>              <td><strong>100,000 calls / day</strong></td>
-            </tr>            <tr>
-              <td><strong>Drive File Creation Rate</strong></td>              <td>Standard daily limits</td>              <td>High-throughput cloud storage</td>
+              <td><strong>Email Recipients per Day</strong></td>
+              <td>100 recipients / day</td>
+              <td><strong>1,500 recipients / day</strong></td>
+            </tr>
+              <tr>
+              <td><strong>Script Execution Maximum Time</strong></td>
+              <td>6 minutes / execution</td>
+              <td>6 minutes / execution</td>
+            </tr>
+              <tr>
+              <td><strong>Simultaneous Triggers per User</strong></td>
+              <td>20 triggers / user / script</td>
+              <td>20 triggers / user / script</td>
+            </tr>
+              <tr>
+              <td><strong>UrlFetch External Calls</strong></td>
+              <td>20,000 calls / day</td>
+              <td><strong>100,000 calls / day</strong></td>
+            </tr>
+              <tr>
+              <td><strong>Drive File Creation Rate</strong></td>
+              <td>Standard daily limits</td>
+              <td>High-throughput cloud storage</td>
             </tr>
           </tbody>
         </table>

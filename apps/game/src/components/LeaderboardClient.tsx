@@ -106,20 +106,20 @@ export function LeaderboardClient({
         backHref={`/${game.slug}/${sessionCode}`}
       />
 
-      <main className="flex-1 w-full px-5 sm:px-8 py-6 flex flex-col gap-6">
+      <main className="flex-1 max-w-[1200px] mx-auto w-full px-6 py-8 flex flex-col gap-6">
         {/* Projector Header */}
         <section className="arcade-surface p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-4">
-            <div className="w-12 h-12 rounded-2xl bg-[var(--bg-tertiary)] border border-[var(--border-color)] flex items-center justify-center text-[var(--color-cyan)] shrink-0">
-              <AppIcon name={game.icon} size={24} strokeWidth={1.8} />
+            <div className="w-11 h-11 rounded-xl bg-[var(--bg-tertiary)] border border-[var(--border-color)] flex items-center justify-center text-[var(--color-cyan)] shrink-0">
+              <AppIcon name={game.icon} size={22} strokeWidth={1.8} />
             </div>
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="font-mono text-xs font-bold uppercase px-2.5 py-0.5 rounded-full bg-[var(--bg-tertiary)] border border-[var(--border-color)] text-[var(--color-cyan)]">
+                <span className="font-mono text-xs font-semibold px-2.5 py-0.5 rounded-full bg-[var(--bg-tertiary)] border border-[var(--border-color)] text-[var(--color-cyan)]">
                   {lang === "fr" ? game.titleFr : game.titleEn}
                 </span>
                 <span
-                  className={`font-mono text-xs font-bold uppercase px-2.5 py-0.5 rounded-full border ${
+                  className={`font-mono text-xs font-semibold px-2.5 py-0.5 rounded-full border ${
                     session?.status === "active"
                       ? "bg-[var(--color-green-bg)] border-[var(--color-green)] text-[var(--color-green)]"
                       : session?.status === "ended"
@@ -129,16 +129,16 @@ export function LeaderboardClient({
                 >
                   {session?.status === "ended"
                     ? lang === "fr"
-                      ? "TERMINÉE | ARCHIVÉE"
-                      : "ENDED | ARCHIVED"
-                    : session?.status || "OFFLINE"}
+                      ? "Terminée | Archivée"
+                      : "Ended | Archived"
+                    : session?.status || "Offline"}
                 </span>
                 <span className="font-mono text-xs text-[var(--text-muted)]">
                   {entries.length}{" "}
                   {lang === "fr" ? "joueurs" : "players"}
                 </span>
               </div>
-              <h1 className="text-2xl sm:text-3xl font-bold mt-1">
+              <h1 className="text-[1.6rem] sm:text-[1.9rem] font-semibold mt-1 leading-tight">
                 {session?.eventName || `Session #${sessionCode}`}
               </h1>
             </div>
@@ -158,10 +158,10 @@ export function LeaderboardClient({
               {copied
                 ? lang === "fr"
                   ? "Lien copié"
-                  : "Link Copied"
+                  : "Link copied"
                 : lang === "fr"
                   ? "Lien permanent"
-                  : "Copy Board URL"}
+                  : "Copy board URL"}
             </button>
             <button
               type="button"
@@ -196,8 +196,8 @@ export function LeaderboardClient({
               <AppIcon name="play" size={15} strokeWidth={2} />
               {session?.status === "ended"
                 ? lang === "fr"
-                  ? "Jouer Solo"
-                  : "Play Solo"
+                  ? "Jouer solo"
+                  : "Play solo"
                 : lang === "fr"
                   ? "Jouer"
                   : "Join"}
@@ -211,15 +211,15 @@ export function LeaderboardClient({
             <img
               src={qrUrl}
               alt={`QR code for ${joinLink}`}
-              width={200}
-              height={200}
+              width={190}
+              height={190}
               className="rounded-xl border border-[var(--border-color)] bg-white p-2"
             />
             <div className="flex flex-col gap-3 max-w-md text-center sm:text-left">
-              <h2 className="text-lg font-bold">
+              <h2 className="text-lg font-semibold">
                 {lang === "fr"
                   ? "Scannez pour rejoindre en direct"
-                  : "Scan to Join Live"}
+                  : "Scan to join live"}
               </h2>
               <p className="font-mono text-xs text-[var(--color-cyan)] break-all">
                 {joinLink}
@@ -237,11 +237,11 @@ export function LeaderboardClient({
                   />
                   {copied
                     ? lang === "fr"
-                      ? "Copié !"
-                      : "Copied!"
+                      ? "Copié"
+                      : "Copied"
                     : lang === "fr"
                       ? "Copier le lien"
-                      : "Copy Link"}
+                      : "Copy link"}
                 </button>
               </div>
             </div>
@@ -266,16 +266,16 @@ export function LeaderboardClient({
                   className={`arcade-surface p-5 border-2 ${borderStyle} flex items-center justify-between gap-4`}
                 >
                   <div className="flex items-center gap-3 min-w-0">
-                    <span className="font-mono text-2xl font-extrabold text-[var(--color-cyan)]">
+                    <span className="font-mono text-xl font-extrabold text-[var(--color-cyan)]">
                       {rankBadge}
                     </span>
-                    <TechMascotAvatar mascotId={entry.mascot} size={42} />
+                    <TechMascotAvatar mascotId={entry.mascot} size={40} />
                     <div className="min-w-0">
-                      <div className="font-bold text-lg truncate">
+                      <div className="font-semibold text-[1.05rem] truncate">
                         {entry.displayName}
                       </div>
                       <div className="font-mono text-xs text-[var(--text-muted)]">
-                        {getTechMascot(entry.mascot).name} · {entry.attempts}{" "}
+                        {getTechMascot(entry.mascot).name} | {entry.attempts}{" "}
                         {entry.attempts > 1
                           ? lang === "fr"
                             ? "essais"
@@ -286,7 +286,7 @@ export function LeaderboardClient({
                       </div>
                     </div>
                   </div>
-                  <div className="font-mono text-2xl font-extrabold text-[var(--text-primary)] shrink-0">
+                  <div className="font-mono text-xl font-extrabold text-[var(--text-primary)] shrink-0">
                     {entry.metricLabel}
                   </div>
                 </div>
@@ -301,10 +301,10 @@ export function LeaderboardClient({
             <div className="p-12 text-center flex flex-col items-center gap-3">
               <AppIcon
                 name="users"
-                size={32}
+                size={30}
                 className="text-[var(--text-muted)]"
               />
-              <p className="text-sm text-[var(--text-secondary)]">
+              <p className="text-[0.94rem] text-[var(--text-secondary)]">
                 {lang === "fr"
                   ? "En attente du premier joueur... Le classement se met à jour en temps réel."
                   : "Waiting for the first player... Scores appear here in real time."}
@@ -312,9 +312,9 @@ export function LeaderboardClient({
             </div>
           ) : (
             <div className="overflow-x-auto">
-              <table className="w-full text-left border-collapse">
+              <table className="w-full text-left border-collapse text-[0.92rem]">
                 <thead>
-                  <tr className="bg-[var(--bg-tertiary)] border-b border-[var(--border-color)] font-mono text-xs uppercase text-[var(--text-muted)]">
+                  <tr className="bg-[var(--bg-tertiary)] border-b border-[var(--border-color)] font-mono text-xs text-[var(--text-muted)]">
                     <th className="py-3 px-4 w-16">#</th>
                     <th className="py-3 px-4">
                       {lang === "fr" ? "Participant" : "Player"}

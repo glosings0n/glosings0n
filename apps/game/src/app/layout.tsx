@@ -87,7 +87,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: initPrefsScript }} />
       </head>
-      <body>
+      <body suppressHydrationWarning>
         <ArcadeSettingsProvider>{children}</ArcadeSettingsProvider>
         <Analytics />
       </body>

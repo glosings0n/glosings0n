@@ -62,7 +62,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       <head>
         <script dangerouslySetInnerHTML={{ __html: initPreferencesScript }} />
       </head>
-      <body>
+      <body suppressHydrationWarning>
         <CodelabSettingsProvider>{children}</CodelabSettingsProvider>
         <Analytics />
       </body>

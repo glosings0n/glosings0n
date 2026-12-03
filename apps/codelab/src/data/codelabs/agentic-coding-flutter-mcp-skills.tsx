@@ -19,19 +19,36 @@ function Step1() {
           <table className={"codelab-table"}>
             <thead>
               <tr>
-                <th>Engineering Dimension</th>                <th>Unconstrained Vibe-Coding</th>                <th>Deterministic Agentic Engineering</th>
+                <th>Engineering Dimension</th>
+              <th>Unconstrained Vibe-Coding</th>
+              <th>Deterministic Agentic Engineering</th>
               </tr>
-            </thead>            <tbody>
+            </thead>
+              <tbody>
               <tr>
-                <td><strong>Compiler & Runtime Awareness</strong></td>                <td>Blind text prediction; guesses method signatures</td>                <td>Live AST & VM introspection via <code>dart mcp-server</code></td>
-              </tr>              <tr>
-                <td><strong>Architectural Boundaries</strong></td>                <td>Imports data/network classes directly inside Widgets</td>                <td>Governed by a root <code>AGENTS.md</code> constitution</td>
-              </tr>              <tr>
-                <td><strong>Context Window Hygiene</strong></td>                <td>Bloated prompts that degrade model reasoning</td>                <td>Modular on-demand <code>SKILL.md</code> procedural files</td>
-              </tr>              <tr>
-                <td><strong>Domain Guardrails</strong></td>                <td>Manual human code review after every prompt</td>                <td>Custom project MCP tools built with <code>genkit_mcp</code></td>
-              </tr>              <tr>
-                <td><strong>Definition of Done</strong></td>                <td>&quot;It looks plausible in the chat window&quot;</td>                <td><code>flutter analyze --fatal-infos</code> & <code>flutter test</code> pass</td>
+                <td><strong>Compiler & Runtime Awareness</strong></td>
+              <td>Blind text prediction; guesses method signatures</td>
+              <td>Live AST & VM introspection via <code>dart mcp-server</code></td>
+              </tr>
+              <tr>
+                <td><strong>Architectural Boundaries</strong></td>
+              <td>Imports data/network classes directly inside Widgets</td>
+              <td>Governed by a root <code>AGENTS.md</code> constitution</td>
+              </tr>
+              <tr>
+                <td><strong>Context Window Hygiene</strong></td>
+              <td>Bloated prompts that degrade model reasoning</td>
+              <td>Modular on-demand <code>SKILL.md</code> procedural files</td>
+              </tr>
+              <tr>
+                <td><strong>Domain Guardrails</strong></td>
+              <td>Manual human code review after every prompt</td>
+              <td>Custom project MCP tools built with <code>genkit_mcp</code></td>
+              </tr>
+              <tr>
+                <td><strong>Definition of Done</strong></td>
+              <td>&quot;It looks plausible in the chat window&quot;</td>
+              <td><code>flutter analyze --fatal-infos</code> & <code>flutter test</code> pass</td>
               </tr>
             </tbody>
           </table>
@@ -58,19 +75,36 @@ function Step1() {
           <table className={"codelab-table"}>
             <thead>
               <tr>
-                <th>Dimension d&apos;Ingénierie</th>                <th>Vibe-Coding Non Contraint</th>                <th>Agentic Engineering Déterministe</th>
+                <th>Dimension d&apos;Ingénierie</th>
+              <th>Vibe-Coding Non Contraint</th>
+              <th>Agentic Engineering Déterministe</th>
               </tr>
-            </thead>            <tbody>
+            </thead>
+              <tbody>
               <tr>
-                <td><strong>Conscience du Compilateur & VM</strong></td>                <td>Prédiction textuelle à l&apos;aveugle ; devine les signatures</td>                <td>Introspection AST & VM en direct via <code>dart mcp-server</code></td>
-              </tr>              <tr>
-                <td><strong>Frontières Architecturales</strong></td>                <td>Importe les classes réseau/données directement dans les Widgets</td>                <td>Gouverné par une constitution racine <code>AGENTS.md</code></td>
-              </tr>              <tr>
-                <td><strong>Hygiène de la Fenêtre de Contexte</strong></td>                <td>Prompts surchargés qui dégradent le raisonnement</td>                <td>Fichiers procéduraux modulaires <code>SKILL.md</code> chargés à la demande</td>
-              </tr>              <tr>
-                <td><strong>Garde-fous Métier</strong></td>                <td>Revue manuelle humaine après chaque prompt</td>                <td>Outils MCP personnalisés construits avec <code>genkit_mcp</code></td>
-              </tr>              <tr>
-                <td><strong>Définition de &quot;Terminé&quot;</strong></td>                <td>&quot;Le code a l&apos;air plausible dans le chat&quot;</td>                <td><code>flutter analyze --fatal-infos</code> & <code>flutter test</code> passent à 100 %</td>
+                <td><strong>Conscience du Compilateur & VM</strong></td>
+              <td>Prédiction textuelle à l&apos;aveugle ; devine les signatures</td>
+              <td>Introspection AST & VM en direct via <code>dart mcp-server</code></td>
+              </tr>
+              <tr>
+                <td><strong>Frontières Architecturales</strong></td>
+              <td>Importe les classes réseau/données directement dans les Widgets</td>
+              <td>Gouverné par une constitution racine <code>AGENTS.md</code></td>
+              </tr>
+              <tr>
+                <td><strong>Hygiène de la Fenêtre de Contexte</strong></td>
+              <td>Prompts surchargés qui dégradent le raisonnement</td>
+              <td>Fichiers procéduraux modulaires <code>SKILL.md</code> chargés à la demande</td>
+              </tr>
+              <tr>
+                <td><strong>Garde-fous Métier</strong></td>
+              <td>Revue manuelle humaine après chaque prompt</td>
+              <td>Outils MCP personnalisés construits avec <code>genkit_mcp</code></td>
+              </tr>
+              <tr>
+                <td><strong>Définition de &quot;Terminé&quot;</strong></td>
+              <td>&quot;Le code a l&apos;air plausible dans le chat&quot;</td>
+              <td><code>flutter analyze --fatal-infos</code> & <code>flutter test</code> passent à 100 %</td>
               </tr>
             </tbody>
           </table>
@@ -105,19 +139,36 @@ function Step2() {
           <table className={"codelab-table"}>
             <thead>
               <tr>
-                <th>MCP Tool Category</th>                <th>Exposed MCP Tool Name</th>                <th>What It Replaces in Agent Workflows</th>
+                <th>MCP Tool Category</th>
+              <th>Exposed MCP Tool Name</th>
+              <th>What It Replaces in Agent Workflows</th>
               </tr>
-            </thead>            <tbody>
+            </thead>
+              <tbody>
               <tr>
-                <td><strong>Static Analysis</strong></td>                <td><code>analyze_files</code></td>                <td>Eliminates hallucinated imports, type mismatches, and unused variables before you even read the diff.</td>
-              </tr>              <tr>
-                <td><strong>AST Symbol Lookup</strong></td>                <td><code>lsp</code> (signature help, hover, definitions)</td>                <td>Lets the agent inspect exact constructor parameters and doc comments from your local <code>.pub-cache</code>.</td>
-              </tr>              <tr>
-                <td><strong>Package Management</strong></td>                <td><code>pub</code> / <code>pub_dev_search</code></td>                <td>Searches <code>pub.dev</code> for current package versions and executes <code>flutter pub add</code> safely.</td>
-              </tr>              <tr>
-                <td><strong>Runtime Inspection</strong></td>                <td><code>widget_inspector</code> / <code>get_runtime_errors</code></td>                <td>Reads live <code>RenderFlex</code> overflow trees and active stack traces directly from the running Flutter app.</td>
-              </tr>              <tr>
-                <td><strong>Stateful Iteration</strong></td>                <td><code>hot_reload</code> / <code>hot_restart</code></td>                <td>Applies edits to the running VM in sub-second cycles and verifies that runtime errors disappear.</td>
+                <td><strong>Static Analysis</strong></td>
+              <td><code>analyze_files</code></td>
+              <td>Eliminates hallucinated imports, type mismatches, and unused variables before you even read the diff.</td>
+              </tr>
+              <tr>
+                <td><strong>AST Symbol Lookup</strong></td>
+              <td><code>lsp</code> (signature help, hover, definitions)</td>
+              <td>Lets the agent inspect exact constructor parameters and doc comments from your local <code>.pub-cache</code>.</td>
+              </tr>
+              <tr>
+                <td><strong>Package Management</strong></td>
+              <td><code>pub</code> / <code>pub_dev_search</code></td>
+              <td>Searches <code>pub.dev</code> for current package versions and executes <code>flutter pub add</code> safely.</td>
+              </tr>
+              <tr>
+                <td><strong>Runtime Inspection</strong></td>
+              <td><code>widget_inspector</code> / <code>get_runtime_errors</code></td>
+              <td>Reads live <code>RenderFlex</code> overflow trees and active stack traces directly from the running Flutter app.</td>
+              </tr>
+              <tr>
+                <td><strong>Stateful Iteration</strong></td>
+              <td><code>hot_reload</code> / <code>hot_restart</code></td>
+              <td>Applies edits to the running VM in sub-second cycles and verifies that runtime errors disappear.</td>
               </tr>
             </tbody>
           </table>
@@ -134,19 +185,36 @@ function Step2() {
           <table className={"codelab-table"}>
             <thead>
               <tr>
-                <th>Catégorie d&apos;Outil MCP</th>                <th>Outil MCP Exposé</th>                <th>Ce qu&apos;il remplace dans le flux de l&apos;agent</th>
+                <th>Catégorie d&apos;Outil MCP</th>
+              <th>Outil MCP Exposé</th>
+              <th>Ce qu&apos;il remplace dans le flux de l&apos;agent</th>
               </tr>
-            </thead>            <tbody>
+            </thead>
+              <tbody>
               <tr>
-                <td><strong>Analyse Statique</strong></td>                <td><code>analyze_files</code></td>                <td>Élimine les imports hallucinés, erreurs de typage et variables inutilisées avant même la lecture du diff.</td>
-              </tr>              <tr>
-                <td><strong>Résolution AST</strong></td>                <td><code>lsp</code> (signature help, hover, definitions)</td>                <td>Permet à l&apos;agent d&apos;inspecter les constructeurs exacts et la documentation depuis votre <code>.pub-cache</code> local.</td>
-              </tr>              <tr>
-                <td><strong>Gestion de Paquets</strong></td>                <td><code>pub</code> / <code>pub_dev_search</code></td>                <td>Recherche les versions actuelles sur <code>pub.dev</code> et exécute <code>flutter pub add</code> proprement.</td>
-              </tr>              <tr>
-                <td><strong>Inspection Runtime</strong></td>                <td><code>widget_inspector</code> / <code>get_runtime_errors</code></td>                <td>Lit l&apos;arbre des widgets et les erreurs <code>RenderFlex</code> directement depuis l&apos;application Flutter active.</td>
-              </tr>              <tr>
-                <td><strong>Itération Stateful</strong></td>                <td><code>hot_reload</code> / <code>hot_restart</code></td>                <td>Applique les modifications à la VM active en moins d&apos;une seconde et vérifie la disparition des erreurs.</td>
+                <td><strong>Analyse Statique</strong></td>
+              <td><code>analyze_files</code></td>
+              <td>Élimine les imports hallucinés, erreurs de typage et variables inutilisées avant même la lecture du diff.</td>
+              </tr>
+              <tr>
+                <td><strong>Résolution AST</strong></td>
+              <td><code>lsp</code> (signature help, hover, definitions)</td>
+              <td>Permet à l&apos;agent d&apos;inspecter les constructeurs exacts et la documentation depuis votre <code>.pub-cache</code> local.</td>
+              </tr>
+              <tr>
+                <td><strong>Gestion de Paquets</strong></td>
+              <td><code>pub</code> / <code>pub_dev_search</code></td>
+              <td>Recherche les versions actuelles sur <code>pub.dev</code> et exécute <code>flutter pub add</code> proprement.</td>
+              </tr>
+              <tr>
+                <td><strong>Inspection Runtime</strong></td>
+              <td><code>widget_inspector</code> / <code>get_runtime_errors</code></td>
+              <td>Lit l&apos;arbre des widgets et les erreurs <code>RenderFlex</code> directement depuis l&apos;application Flutter active.</td>
+              </tr>
+              <tr>
+                <td><strong>Itération Stateful</strong></td>
+              <td><code>hot_reload</code> / <code>hot_restart</code></td>
+              <td>Applique les modifications à la VM active en moins d&apos;une seconde et vérifie la disparition des erreurs.</td>
               </tr>
             </tbody>
           </table>
@@ -427,17 +495,36 @@ function Step8() {
           <table className={"codelab-table"}>
             <thead>
               <tr>
-                <th>Agentic Primitive</th>                <th>File / Command</th>                <th>When It Loads</th>                <th>Primary Engineering Responsibility</th>
+                <th>Agentic Primitive</th>
+              <th>File / Command</th>
+              <th>When It Loads</th>
+              <th>Primary Engineering Responsibility</th>
               </tr>
-            </thead>            <tbody>
+            </thead>
+              <tbody>
               <tr>
-                <td><strong>1. Constitution</strong></td>                <td><code>AGENTS.md</code></td>                <td>Every session turn</td>                <td>Global invariants, layer dependency rules, design tokens, and definition of done.</td>
-              </tr>              <tr>
-                <td><strong>2. Procedural Skill</strong></td>                <td><code>.agents/skills/*/SKILL.md</code></td>                <td>On-demand when matched</td>                <td>Step-by-step scaffolding, testing, or migration playbooks without bloating context.</td>
-              </tr>              <tr>
-                <td><strong>3. Live Tooling (MCP)</strong></td>                <td><code>dart mcp-server</code> & <code>genkit_mcp</code></td>                <td>Invoked via tool calls</td>                <td>Compiler diagnostics, pub search, DTD Widget Inspector, Hot Reload, and custom audits.</td>
-              </tr>              <tr>
-                <td><strong>4. Verification Gate</strong></td>                <td><code>flutter analyze</code> + <code>flutter test</code></td>                <td>Before task completion</td>                <td>Deterministic proof that generated code compiles cleanly and satisfies behavioral contracts.</td>
+                <td><strong>1. Constitution</strong></td>
+              <td><code>AGENTS.md</code></td>
+              <td>Every session turn</td>
+              <td>Global invariants, layer dependency rules, design tokens, and definition of done.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Procedural Skill</strong></td>
+              <td><code>.agents/skills/*/SKILL.md</code></td>
+              <td>On-demand when matched</td>
+              <td>Step-by-step scaffolding, testing, or migration playbooks without bloating context.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Live Tooling (MCP)</strong></td>
+              <td><code>dart mcp-server</code> & <code>genkit_mcp</code></td>
+              <td>Invoked via tool calls</td>
+              <td>Compiler diagnostics, pub search, DTD Widget Inspector, Hot Reload, and custom audits.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Verification Gate</strong></td>
+              <td><code>flutter analyze</code> + <code>flutter test</code></td>
+              <td>Before task completion</td>
+              <td>Deterministic proof that generated code compiles cleanly and satisfies behavioral contracts.</td>
               </tr>
             </tbody>
           </table>
@@ -458,17 +545,36 @@ function Step8() {
           <table className={"codelab-table"}>
             <thead>
               <tr>
-                <th>Primitive Agentique</th>                <th>Fichier / Commande</th>                <th>Moment de Chargement</th>                <th>Responsabilité d&apos;Ingénierie Principale</th>
+                <th>Primitive Agentique</th>
+              <th>Fichier / Commande</th>
+              <th>Moment de Chargement</th>
+              <th>Responsabilité d&apos;Ingénierie Principale</th>
               </tr>
-            </thead>            <tbody>
+            </thead>
+              <tbody>
               <tr>
-                <td><strong>1. Constitution</strong></td>                <td><code>AGENTS.md</code></td>                <td>À chaque tour de session</td>                <td>Invariants globaux, règles de dépendances entre couches, jetons UI et critères de validation.</td>
-              </tr>              <tr>
-                <td><strong>2. Skill Procédural</strong></td>                <td><code>.agents/skills/*/SKILL.md</code></td>                <td>À la demande selon la tâche</td>                <td>Guides étape par étape de création de feature ou de test sans saturer la fenêtre de contexte.</td>
-              </tr>              <tr>
-                <td><strong>3. Outillage Live (MCP)</strong></td>                <td><code>dart mcp-server</code> & <code>genkit_mcp</code></td>                <td>Invoqué par appel d&apos;outil</td>                <td>Diagnostics du compilateur, recherche pub, Widget Inspector DTD, Hot Reload et audits métier.</td>
-              </tr>              <tr>
-                <td><strong>4. Porte de Vérification</strong></td>                <td><code>flutter analyze</code> + <code>flutter test</code></td>                <td>Avant de clore la tâche</td>                <td>Preuve déterministe que le code généré compile proprement et respecte les contrats.</td>
+                <td><strong>1. Constitution</strong></td>
+              <td><code>AGENTS.md</code></td>
+              <td>À chaque tour de session</td>
+              <td>Invariants globaux, règles de dépendances entre couches, jetons UI et critères de validation.</td>
+              </tr>
+              <tr>
+                <td><strong>2. Skill Procédural</strong></td>
+              <td><code>.agents/skills/*/SKILL.md</code></td>
+              <td>À la demande selon la tâche</td>
+              <td>Guides étape par étape de création de feature ou de test sans saturer la fenêtre de contexte.</td>
+              </tr>
+              <tr>
+                <td><strong>3. Outillage Live (MCP)</strong></td>
+              <td><code>dart mcp-server</code> & <code>genkit_mcp</code></td>
+              <td>Invoqué par appel d&apos;outil</td>
+              <td>Diagnostics du compilateur, recherche pub, Widget Inspector DTD, Hot Reload et audits métier.</td>
+              </tr>
+              <tr>
+                <td><strong>4. Porte de Vérification</strong></td>
+              <td><code>flutter analyze</code> + <code>flutter test</code></td>
+              <td>Avant de clore la tâche</td>
+              <td>Preuve déterministe que le code généré compile proprement et respecte les contrats.</td>
               </tr>
             </tbody>
           </table>

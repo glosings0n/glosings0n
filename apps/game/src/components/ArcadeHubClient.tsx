@@ -95,30 +95,30 @@ export function ArcadeHubClient() {
     <div className="min-h-screen flex flex-col">
       <ArcadeTopbar user={user} />
 
-      <main className="flex-1 w-full px-5 sm:px-8 py-8 flex flex-col gap-8">
-        <section className="text-center max-w-4xl mx-auto flex flex-col gap-3">
-          <div className="inline-flex items-center gap-2 self-center px-3 py-1 rounded-full bg-[var(--bg-tertiary)] border border-[var(--border-color)] font-mono text-xs font-semibold text-[var(--color-cyan)]">
+      <main className="flex-1 w-full max-w-[1200px] mx-auto px-6 py-12 flex flex-col gap-9">
+        <section className="text-center max-w-[680px] mx-auto flex flex-col gap-3">
+          <div className="inline-flex items-center gap-2 self-center px-3 py-1 rounded-full bg-[var(--bg-tertiary)] border border-[var(--border-color)] font-mono text-[0.78rem] font-semibold text-[var(--color-cyan)]">
             <AppIcon name="game" size={15} strokeWidth={2} />
             <span>
               {lang === "fr"
-                ? "10 Mini-Jeux Échauffement | 5s à 15s"
-                : "10 Warm-Up Mini-Games | 5s to 15s"}
+                ? "10 mini-jeux échauffement | 5 s à 15 s"
+                : "10 warm-up mini-games | 5s to 15s"}
             </span>
           </div>
-          <h1 className="text-3xl sm:text-5xl font-bold tracking-tight">
+          <h1 className="text-[clamp(1.8rem,3.2vw,2.3rem)] font-semibold tracking-[-0.5px] leading-[1.2]">
             {lang === "fr"
               ? "Réveille la salle avant la session"
-              : "Wake Up the Room Before Your Talk"}
+              : "Wake up the room before your talk"}
           </h1>
-          <p className="text-sm sm:text-base text-[var(--text-secondary)]">
+          <p className="text-[1.04rem] text-[var(--text-secondary)] leading-[1.65]">
             {lang === "fr"
-              ? "Scannez le QR code d'événement, connectez-vous avec Google en un clic et grimpez sur le classement projeté en temps réel."
-              : "Scan an event QR code, sign in with Google in one tap, and climb the live projected leaderboard."}
+              ? "Scannez le QR code d'événement, choisissez un pseudo et grimpez sur le classement projeté en temps réel."
+              : "Scan an event QR code, pick a username, and climb the live projected leaderboard."}
           </p>
         </section>
 
         {/* Join an Event Session */}
-        <section className="arcade-surface p-5 sm:p-6">
+        <section className="arcade-surface p-5 sm:p-6 max-w-[900px] w-full mx-auto">
           <form
             onSubmit={(e) => handleJoin(e, false)}
             className="grid grid-cols-1 md:grid-cols-12 gap-3 items-end"
@@ -126,7 +126,7 @@ export function ArcadeHubClient() {
             <div className="md:col-span-5 flex flex-col gap-1.5">
               <label
                 htmlFor="join-game"
-                className="font-mono text-xs font-semibold text-[var(--text-secondary)] uppercase"
+                className="font-mono text-xs font-medium text-[var(--text-secondary)]"
               >
                 {lang === "fr" ? "Jeu" : "Game"}
               </label>
@@ -141,9 +141,9 @@ export function ArcadeHubClient() {
             <div className="md:col-span-3 flex flex-col gap-1.5">
               <label
                 htmlFor="join-code"
-                className="font-mono text-xs font-semibold text-[var(--text-secondary)] uppercase"
+                className="font-mono text-xs font-medium text-[var(--text-secondary)]"
               >
-                {lang === "fr" ? "Code Événement" : "Event Code"}
+                {lang === "fr" ? "Code événement" : "Event code"}
               </label>
               <input
                 id="join-code"
@@ -151,7 +151,7 @@ export function ArcadeHubClient() {
                 value={joinCode}
                 onChange={(e) => setJoinCode(e.target.value)}
                 placeholder="00001 / devfest-kg-2026"
-                className="arcade-input font-mono h-11"
+                className="arcade-input font-mono h-11 text-sm"
               />
             </div>
 
@@ -161,14 +161,14 @@ export function ArcadeHubClient() {
                 className="arcade-btn arcade-btn-primary h-11 px-4 flex-1 text-sm"
               >
                 <AppIcon name="play" size={16} strokeWidth={2} />
-                {lang === "fr" ? "Rejoindre" : "Join Session"}
+                {lang === "fr" ? "Rejoindre" : "Join session"}
               </button>
               <button
                 type="button"
                 onClick={(e) => handleJoin(e, true)}
                 className="arcade-btn h-11 px-4 text-sm"
                 title={
-                  lang === "fr" ? "Voir le classement live" : "Open Live Leaderboard"
+                  lang === "fr" ? "Voir le classement live" : "Open live leaderboard"
                 }
               >
                 <AppIcon name="trophy" size={16} strokeWidth={2} />
@@ -189,7 +189,7 @@ export function ArcadeHubClient() {
                 key={cat.key}
                 type="button"
                 onClick={() => setSelectedCategory(cat.key)}
-                className={`px-4 py-2 rounded-full font-mono text-xs font-semibold border transition-colors ${
+                className={`px-4 py-1.5 rounded-full font-mono text-xs font-semibold border transition-colors ${
                   active
                     ? "bg-[var(--color-cyan)] border-[var(--color-cyan)] text-[var(--text-on-accent)]"
                     : "bg-[var(--bg-secondary)] border-[var(--border-color)] text-[var(--text-secondary)] hover:border-[var(--color-cyan)]"
@@ -201,32 +201,32 @@ export function ArcadeHubClient() {
           })}
         </div>
 
-        {/* Games Grid (1 compact, 2 md, 3 lg, 4 xl, centered rows) */}
+        {/* Games Grid (aligned to Home 1200px container, 3-column centered rows) */}
         <section className="flex flex-wrap justify-center gap-5">
           {visibleGames.map((game) => (
             <article
               key={game.slug}
-              className="w-full md:w-[calc(50%-10px)] lg:w-[calc((100%-40px)/3)] xl:w-[calc((100%-60px)/4)] arcade-surface p-6 flex flex-col gap-4 hover:border-[var(--color-cyan)] transition-colors"
+              className="w-full sm:w-[calc(50%-10px)] lg:w-[calc((100%-40px)/3)] max-w-[372px] arcade-surface p-6 flex flex-col gap-3.5 hover:border-[var(--color-cyan)] transition-colors"
             >
               <div className="flex items-center justify-between gap-2">
                 <div className="w-10 h-10 rounded-xl bg-[var(--bg-tertiary)] border border-[var(--border-color)] flex items-center justify-center text-[var(--color-cyan)]">
                   <AppIcon name={game.icon} size={20} strokeWidth={1.8} />
                 </div>
-                <div className="flex items-center gap-2">
-                  <span className="font-mono text-xs font-semibold px-2.5 py-1 rounded-full bg-[var(--bg-tertiary)] border border-[var(--border-color)] text-[var(--color-cyan)]">
+                <div className="flex items-center gap-1.5">
+                  <span className="font-mono text-[0.72rem] font-semibold px-2.5 py-0.5 rounded-full bg-[var(--bg-tertiary)] border border-[var(--border-color)] text-[var(--color-cyan)]">
                     {game.durationLabel}
                   </span>
-                  <span className="font-mono text-xs px-2.5 py-1 rounded-full bg-[var(--bg-tertiary)] border border-[var(--border-color)] text-[var(--text-secondary)]">
+                  <span className="font-mono text-[0.72rem] px-2.5 py-0.5 rounded-full bg-[var(--bg-tertiary)] border border-[var(--border-color)] text-[var(--text-secondary)]">
                     {lang === "fr" ? game.categoryLabelFr : game.categoryLabelEn}
                   </span>
                 </div>
               </div>
 
               <div className="flex flex-col gap-1.5 flex-1">
-                <h2 className="text-xl font-bold text-[var(--text-primary)]">
+                <h2 className="text-[1.18rem] font-semibold text-[var(--text-primary)] leading-[1.32]">
                   {lang === "fr" ? game.titleFr : game.titleEn}
                 </h2>
-                <p className="text-sm text-[var(--text-secondary)]">
+                <p className="text-[0.94rem] text-[var(--text-secondary)] leading-[1.6]">
                   {lang === "fr" ? game.taglineFr : game.taglineEn}
                 </p>
                 <p className="font-mono text-xs text-[var(--text-muted)] pt-1">
@@ -240,7 +240,7 @@ export function ArcadeHubClient() {
                   className="arcade-btn arcade-btn-primary h-10 px-4 flex-1 text-sm"
                 >
                   <AppIcon name="play" size={15} strokeWidth={2} />
-                  {lang === "fr" ? "Jouer (Solo)" : "Play Solo"}
+                  {lang === "fr" ? "Jouer (solo)" : "Play solo"}
                 </Link>
                 <Link
                   href={`/${game.slug}/${normalizeSessionCode(joinCode) || "00001"}`}
@@ -259,8 +259,8 @@ export function ArcadeHubClient() {
         </section>
       </main>
 
-      <footer className="border-t border-[var(--border-color)] bg-[var(--bg-secondary)] py-5 px-5 text-sm text-[var(--text-muted)]">
-        <div className="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-3 text-center">
+      <footer className="border-t border-[var(--border-color)] bg-[var(--bg-primary)] py-5 px-6 text-[0.95rem] text-[var(--text-muted)]">
+        <div className="max-w-[1200px] mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-center">
           <p>
             &copy; {currentYear}{" "}
             <a
@@ -271,7 +271,7 @@ export function ArcadeHubClient() {
             </a>
           </p>
           <nav
-            className="flex flex-wrap items-center justify-center gap-x-4 gap-y-1.5 text-xs sm:text-sm"
+            className="flex flex-wrap items-center justify-center gap-x-[18px] gap-y-2.5 text-[0.88rem] font-medium"
             aria-label={lang === "fr" ? "Écosystème" : "Ecosystem"}
           >
             <a
