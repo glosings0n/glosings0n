@@ -157,7 +157,7 @@ function Step2() {
       <CodeWindow
         filename={".gemini/settings.json | Workspace MCP Server Configuration"}
         lang={"JSON"}
-        code={"{\r\n  \"mcpServers\": {\r\n    \"dart\": {\r\n      \"command\": \"dart\",\r\n      \"args\": [\r\n        \"mcp-server\",\r\n        \"--force-roots-fallback\"\r\n      ],\r\n      \"env\": {}\r\n    }\r\n  }\r\n}"}
+        code={"{\n  \"mcpServers\": {\n    \"dart\": {\n      \"command\": \"dart\",\n      \"args\": [\"mcp-server\"],\n      \"env\": {}\n    }\n  }\n}"}
       />
       <div className={"lang-en"}>
         <Callout variant={"warning"} iconName={"warning"} titleEn={"Controlling exposed tools with --enable / --disable"} titleFr={"Contrôler les outils exposés avec --enable / --disable"}>
@@ -333,7 +333,7 @@ function Step6() {
                             What if you want your coding agent to verify custom domain rules automatically, such as scanning <code>lib/domain/</code> to prove that zero Flutter UI or data-layer imports slipped in, or querying your canonical design system tokens as an MCP resource?
                         </p>        <p>
                             With <code>genkit</code> and <code>genkit_mcp</code> in Dart, you can build and expose a custom Model Context Protocol server in ~60 lines of Dart code using <code>createMcpServer</code>, <code>ai.defineTool</code>, and <code>ai.defineResource</code>!
-                        </p>        <h3>1. Write the Custom Dart MCP Server (<code>tools/architecture_mcp_server.dart</code>)</h3>        <p>
+                        </p>        <h3>1. Write the Custom Dart MCP Server (<code>tools/arch_guard_mcp/bin/architecture_mcp_server.dart</code>)</h3>        <p>
                             This standalone Dart script exposes two MCP primitives over standard I/O (<code>stdio</code>):
                         </p>        <ul>
           <li><strong>Tool <code>checkLayerImports</code>:</strong> Recursively scans every <code>.dart</code> file in <code>lib/domain</code> and reports any forbidden <code>package:flutter/</code>, <code>package:flutter_bloc/</code>, or <code>/data/</code> imports.</li>          <li><strong>Resource <code>project://design-tokens</code>:</strong> Serves the canonical JSON design tokens so any connected agent can read exact hex codes on demand.</li>
@@ -344,7 +344,7 @@ function Step6() {
                             Que faire si vous souhaitez que votre agent vérifie automatiquement des règles métier personnalisées, comme scanner <code>lib/domain/</code> pour prouver qu&apos;aucun import Flutter UI ou couche de données ne s&apos;y est glissé, ou interroger vos jetons de design sous forme de ressource MCP ?
                         </p>        <p>
                             Grâce aux paquets <code>genkit</code> et <code>genkit_mcp</code> en Dart, vous pouvez créer et exposer votre propre serveur Model Context Protocol en une soixantaine de lignes de Dart avec <code>createMcpServer</code>, <code>ai.defineTool</code> et <code>ai.defineResource</code> !
-                        </p>        <h3>1. Écrire le Serveur MCP Dart Personnalisé (<code>tools/architecture_mcp_server.dart</code>)</h3>        <p>
+                        </p>        <h3>1. Écrire le serveur MCP Dart personnalisé (<code>tools/arch_guard_mcp/bin/architecture_mcp_server.dart</code>)</h3>        <p>
                             Ce script Dart autonome expose deux primitives MCP sur l&apos;entrée/sortie standard (<code>stdio</code>) :
                         </p>        <ul>
           <li><strong>Outil <code>checkLayerImports</code> :</strong> Parcourt récursivement chaque fichier <code>.dart</code> dans <code>lib/domain</code> et signale tout import interdit vers <code>package:flutter/</code>, <code>package:flutter_bloc/</code> ou <code>/data/</code>.</li>          <li><strong>Ressource <code>project://design-tokens</code> :</strong> Sert les jetons de design JSON canoniques afin que tout agent connecté puisse lire les codes hexadécimaux exacts à la demande.</li>
@@ -368,7 +368,7 @@ function Step6() {
       <CodeWindow
         filename={".gemini/settings.json | Combined Official + Custom Dart MCP Configuration"}
         lang={"JSON"}
-        code={"{\r\n  \"mcpServers\": {\r\n    \"dart\": {\r\n      \"command\": \"dart\",\r\n      \"args\": [\"mcp-server\", \"--force-roots-fallback\"]\r\n    },\r\n    \"flutter-arch-guard\": {\r\n      \"command\": \"dart\",\r\n      \"args\": [\"run\", \"tools/architecture_mcp_server.dart\"]\r\n    }\r\n  }\r\n}"}
+        code={"{\n  \"mcpServers\": {\n    \"dart\": {\n      \"command\": \"dart\",\n      \"args\": [\"mcp-server\"]\n    },\n    \"flutter-arch-guard\": {\n      \"command\": \"dart\",\n      \"args\": [\"run\", \"tools/arch_guard_mcp/bin/architecture_mcp_server.dart\"]\n    }\n  }\n}"}
       />
     </>
   );

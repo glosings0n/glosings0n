@@ -11,6 +11,7 @@ import {
   useSyncExternalStore,
 } from "react";
 import { Bilingual } from "./Bilingual";
+import { Callout } from "./Callout";
 import { CodelabTopbar } from "./CodelabTopbar";
 
 interface CodelabViewerProps {
@@ -175,6 +176,19 @@ export function CodelabViewer({ summary }: CodelabViewerProps) {
               </strong>{" "}
               {summary.footerTrackValue}
             </div>
+            <div>
+              <strong>
+                <Bilingual en="Need help:" fr="Un souci :" />
+              </strong>{" "}
+              <a
+                href="https://glosings0n.dev/#contact"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="hub-inline-link"
+              >
+                <Bilingual en="Contact us" fr="Nous contacter" />
+              </a>
+            </div>
             <div className="sidebar-copyright">
               &copy; {summary.copyrightYear}{" "}
               <a
@@ -234,6 +248,67 @@ export function CodelabViewer({ summary }: CodelabViewerProps) {
                       <Bilingual en={step.titleEn} fr={step.titleFr} />
                     </h1>
                   </div>
+
+                  {step.index === 0 ? (
+                    <Callout
+                      variant="info"
+                      iconName="info"
+                      titleEn="Package versions, up-to-date docs & support"
+                      titleFr="Versions des packages, documentation du jour et contact"
+                    >
+                      <p className="lang-en">
+                        Third-party packages, SDKs, models, and platform APIs
+                        are maintained by their respective authors and may
+                        evolve after this guide&apos;s last update. Always check
+                        the official documentation of the packages you install
+                        on the day you follow this codelab to verify whether any
+                        API or setup step changed. If you run into an issue or
+                        spot a breaking change, feel free to{" "}
+                        <a
+                          href="https://glosings0n.dev/#contact"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="codelab-url-link"
+                        >
+                          contact us
+                        </a>{" "}
+                        or write to{" "}
+                        <a
+                          href="mailto:glosings0n.dev@gmail.com"
+                          className="codelab-url-link font-mono"
+                        >
+                          glosings0n.dev@gmail.com
+                        </a>
+                        .
+                      </p>
+                      <p className="lang-fr">
+                        Les packages, SDK, modèles et API tiers dépendent de
+                        leurs auteurs respectifs et peuvent évoluer après la
+                        dernière mise à jour de ce guide. Pensez toujours à
+                        consulter la documentation officielle du jour où vous
+                        suivez ce codelab pour vérifier si une signature ou une
+                        étape de configuration a changé. Si vous rencontrez un
+                        blocage ou un changement d&apos;API, vous pouvez
+                        toujours{" "}
+                        <a
+                          href="https://glosings0n.dev/#contact"
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="codelab-url-link"
+                        >
+                          nous contacter
+                        </a>{" "}
+                        ou écrire à{" "}
+                        <a
+                          href="mailto:glosings0n.dev@gmail.com"
+                          className="codelab-url-link font-mono"
+                        >
+                          glosings0n.dev@gmail.com
+                        </a>
+                        .
+                      </p>
+                    </Callout>
+                  ) : null}
 
                   <StepBody />
 

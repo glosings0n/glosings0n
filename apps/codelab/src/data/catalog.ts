@@ -49,7 +49,7 @@ export const CODELAB_CATALOG: CodelabSummary[] = [
       "On-Device AI with Flutter and Gemma, flutter_edge_ai, flutter_edge_ai_litertlm, flutter_edge_ai_diagnostics, flutter_gemma, Google Gemma, Gemma 4, Gemma 3 270M, Phi, Qwen, DeepSeek, SmolLM, LiteRT-LM, MediaPipe LLM Inference, Offline AI Mobile Apps Africa, droidCon Uganda 2026, Kampala, Gemmea, GDG on Campus UCB Build with Gemma 2026, SQLite FTS5 RAG, BM25 Local RAG, Gemma 3 Knowledge Distillation, INT4 Quantization, litert-torch, Georges Byona, Georges Losingson, Byona Georges, glosings0n, @glosings0n, Losingson, Losings0n, @losingson, g-losingson, MusanTek, Musan Tek, FlutterFire Summer Camp, FlutterFire Camp",
     headerTitleEn: "On-Device AI with Flutter & Gemma (droidCon Uganda 2026)",
     headerTitleFr: "IA embarquée avec Flutter & Gemma (droidCon Uganda 2026)",
-    initialTimeLeft: "45 min left",
+    initialTimeLeft: "48 min left",
     githubUrl: "https://github.com/glosings0n/gemmea",
     footerRoleEn: "Speaker:",
     footerRoleFr: "Intervenant :",
