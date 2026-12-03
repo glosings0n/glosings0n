@@ -125,29 +125,29 @@ export const CODELAB_CATALOG: CodelabSummary[] = [
     slug: "hybrid-ai-firebase-litert-flutter",
     id: "card-hybrid-ai-flutter",
     tags: [
-      "Hybrid AI",
+      "genkit_hybrid",
       "Firebase AI Logic",
       "Genkit Dart",
       "flutter_edge_ai",
     ],
     titleEn:
-      "Firebase AI Logic vs Genkit Dart vs LiteRT-LM: Hybrid AI Architecture & Smart Routing in Flutter",
+      "Hybrid AI in Flutter with genkit_hybrid, Firebase AI Logic & LiteRT-LM",
     titleFr:
-      "Firebase AI Logic vs Genkit Dart vs LiteRT-LM : Architecture IA Hybride et Routage Intelligent sur Flutter",
+      "IA hybride sur Flutter avec genkit_hybrid, Firebase AI Logic et LiteRT-LM",
     summaryEn:
-      "Navigate the 2026 Flutter AI landscape with a complete decision matrix, cost model, and security boundary guide. Combine client-side firebase_ai (protected by App Check), server-side Genkit Dart invariants, and offline flutter_edge_ai (formerly flutter_gemma) behind a single SmartHybridAiRouter.",
+      "Architect production 3-tier hybrid AI in Flutter with zero mock stubs in lib/. Combine genkit_hybrid, genkit_flutter_edge_ai, flutter_edge_ai_diagnostics, an isolated firebase_ai GenkitPlugin (App Check), and a fail-closed Genkit Shelf server, backed by 6 unit tests.",
     summaryFr:
-      "Maîtrisez les 3 architectures IA sur Flutter en 2026 grâce à une matrice de décision complète (coûts, latence, sécurité). Unifiez firebase_ai (avec App Check), vos flux serveur Genkit Dart et l'inférence locale hors ligne flutter_edge_ai (anciennement flutter_gemma) derrière un routeur intelligent SmartHybridAiRouter.",
+      "Concevez une architecture IA hybride à 3 niveaux prête pour la production sur Flutter sans bouchons factices dans lib/. Combinez genkit_hybrid, genkit_flutter_edge_ai, flutter_edge_ai_diagnostics, un GenkitPlugin firebase_ai isolé (App Check) et un serveur Genkit Shelf fail-closed, validés par 6 tests unitaires.",
     metaEn: "50 min | 8 Steps",
     metaFr: "50 min | 8 Étapes",
     datePublished: "2026-10-28",
-    dateModified: "2026-11-04",
+    dateModified: "2026-12-03",
     keywords:
-      "Firebase AI Logic, firebase_ai, Genkit Dart, genkit, LiteRT-LM, flutter_edge_ai, flutter_edge_ai_litertlm, flutter_gemma, Hybrid AI Architecture Flutter, Smart AI Router Flutter, Firebase App Check AI, Gemini Flash Latest, gemini-flash-latest, Server-Side Security Invariants, Edge AI vs Cloud AI Flutter, Georges Byona, Georges Losingson, Byona Georges, glosings0n, @glosings0n, Losingson, Losings0n, @losingson, g-losingson, MusanTek, Musan Tek, FlutterFire Summer Camp, FlutterFire Camp",
+      "genkit_hybrid, genkit_flutter_edge_ai, flutter_edge_ai_diagnostics, Firebase AI Logic, firebase_ai, Genkit Dart, genkit, genkit_shelf, LiteRT-LM, flutter_edge_ai, flutter_edge_ai_litertlm, Hybrid AI Architecture Flutter, defineHybridRouter, Firebase App Check AI, gemini-flash-latest, Server-Side Security Invariants, Edge AI vs Cloud AI Flutter, Georges Byona, Georges Losingson, Byona Georges, glosings0n, @glosings0n, Losingson, Losings0n, @losingson, g-losingson, MusanTek, Musan Tek, FlutterFire Summer Camp, FlutterFire Camp",
     headerTitleEn:
-      "Firebase AI Logic vs Genkit Dart vs LiteRT-LM: Hybrid AI in Flutter",
+      "Hybrid AI in Flutter: genkit_hybrid, Firebase AI Logic & LiteRT-LM",
     headerTitleFr:
-      "Firebase AI Logic vs Genkit Dart vs LiteRT-LM : IA Hybride sur Flutter",
+      "IA hybride sur Flutter : genkit_hybrid, Firebase AI Logic et LiteRT-LM",
     initialTimeLeft: "50 min left",
     footerRoleEn: "Author:",
     footerRoleFr: "Auteur :",

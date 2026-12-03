@@ -74,7 +74,7 @@ export const metadata: Metadata = {
     images: ["https://glosings0n.dev/assets/hero.png"],
   },
   other: {
-    "article:modified_time": "2026-11-04",
+    "article:modified_time": "2026-12-03",
   },
 };
 
@@ -147,7 +147,7 @@ const hubJsonLd = {
       "@id": "https://codelab.glosings0n.dev/#collection",
       url: "https://codelab.glosings0n.dev",
       name: "glosings0n Codelabs | Hands-On Engineering Guides by Georges Byona",
-      dateModified: "2026-11-04",
+      dateModified: "2026-12-03",
       inLanguage: ["en", "fr"],
       author: {
         "@id": "https://glosings0n.dev/#person",
