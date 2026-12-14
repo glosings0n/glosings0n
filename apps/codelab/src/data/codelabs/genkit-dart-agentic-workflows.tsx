@@ -610,8 +610,8 @@ export const codelabData: CodelabDefinition = {
     lastUpdatedEn: "",
     lastUpdatedFr: "",
     finalCtaHref: "/",
-    finalCtaEn: "Back to Codelabs Hub",
-    finalCtaFr: "Retour au hub Codelabs",
+    finalCtaEn: "All codelabs",
+    finalCtaFr: "Codelabs",
     render: Step8,
   }
   ],

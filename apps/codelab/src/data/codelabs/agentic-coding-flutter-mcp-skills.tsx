@@ -759,8 +759,8 @@ export const codelabData: CodelabDefinition = {
     lastUpdatedEn: "",
     lastUpdatedFr: "",
     finalCtaHref: "/",
-    finalCtaEn: "Back to all Codelabs",
-    finalCtaFr: "Retour à tous les Codelabs",
+    finalCtaEn: "All codelabs",
+    finalCtaFr: "Codelabs",
     render: Step8,
   }
   ],

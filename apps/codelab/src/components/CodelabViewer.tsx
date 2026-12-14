@@ -2,6 +2,7 @@
 
 import type { CodelabSummary } from "@/data/catalog";
 import { getCodelabDefinition } from "@/data/codelabs";
+import { AppIcon } from "@repo/ui";
 import Link from "next/link";
 import {
   useCallback,
@@ -319,7 +320,8 @@ export function CodelabViewer({ summary }: CodelabViewerProps) {
                       disabled={step.index === 0}
                       onClick={() => goToStep(step.index - 1)}
                     >
-                      <Bilingual en="← Previous" fr="← Précédent" />
+                      <AppIcon name="arrowLeft" size={16} strokeWidth={2} />
+                      <Bilingual en="Previous" fr="Précédent" />
                     </button>
 
                     {isLast && step.finalCtaHref ? (
@@ -332,6 +334,7 @@ export function CodelabViewer({ summary }: CodelabViewerProps) {
                             en={step.finalCtaEn}
                             fr={step.finalCtaFr}
                           />
+                          <AppIcon name="arrowRight" size={16} strokeWidth={2} />
                         </Link>
                       ) : (
                         <a
@@ -344,6 +347,7 @@ export function CodelabViewer({ summary }: CodelabViewerProps) {
                             en={step.finalCtaEn}
                             fr={step.finalCtaFr}
                           />
+                          <AppIcon name="external" size={16} strokeWidth={2} />
                         </a>
                       )
                     ) : !isLast ? (
@@ -352,14 +356,13 @@ export function CodelabViewer({ summary }: CodelabViewerProps) {
                         className="nav-step-btn primary"
                         onClick={() => goToStep(step.index + 1)}
                       >
-                        <Bilingual en="Next Step →" fr="Étape suivante →" />
+                        <Bilingual en="Next" fr="Suivant" />
+                        <AppIcon name="arrowRight" size={16} strokeWidth={2} />
                       </button>
                     ) : (
                       <Link href="/" className="nav-step-btn primary">
-                        <Bilingual
-                          en="Back to Codelabs →"
-                          fr="Retour aux Codelabs →"
-                        />
+                        <Bilingual en="All codelabs" fr="Codelabs" />
+                        <AppIcon name="arrowRight" size={16} strokeWidth={2} />
                       </Link>
                     )}
                   </div>

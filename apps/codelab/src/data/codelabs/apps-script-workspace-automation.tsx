@@ -1342,8 +1342,8 @@ export const codelabData: CodelabDefinition = {
     lastUpdatedEn: "December 03, 2026",
     lastUpdatedFr: "03 décembre 2026",
     finalCtaHref: "/",
-    finalCtaEn: "Back to all Codelabs",
-    finalCtaFr: "Retour à tous les Codelabs",
+    finalCtaEn: "All codelabs",
+    finalCtaFr: "Codelabs",
     render: Step10,
   }
   ],

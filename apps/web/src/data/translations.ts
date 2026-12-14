@@ -45,7 +45,7 @@ export const PORTFOLIO_TRANSLATIONS: Record<PortfolioLang, PortfolioCopy> = {
       "Founder & Software Engineer @ ",
     heroRoleSuffix:
       " | Edge-AI Researcher @ SautiLM | Founder @ FlutterFire Summer Camp | Offline-first Flutter & on-device AI | Speaker & Content Creator",
-    heroCta: "Get in Touch",
+    heroCta: "Contact me",
     aboutTitle: "Achievements & Impact",
     block1HeadingPrefix:
       "Founder & Software Engineer at",

@@ -113,7 +113,8 @@ export function CodelabHubClient() {
                   <Bilingual en={card.metaEn} fr={card.metaFr} />
                 </span>
                 <span className="card-cta">
-                  <Bilingual en="Start Codelab →" fr="Démarrer →" />
+                  <Bilingual en="Start" fr="Démarrer" />
+                  <AppIcon name="arrowRight" size={14} strokeWidth={2} />
                 </span>
               </div>
             </Link>

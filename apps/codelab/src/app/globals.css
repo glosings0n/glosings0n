@@ -885,6 +885,7 @@ body.codelab-page {
   background-color: var(--bg-tertiary);
   color: var(--text-primary);
   text-align: center;
+  white-space: nowrap;
 }
 
 .nav-step-btn:hover {
@@ -1051,6 +1052,10 @@ body.codelab-page {
 }
 
 .card-cta {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  white-space: nowrap;
   color: var(--color-cyan);
   font-weight: 600;
   font-family: var(--font-family);
