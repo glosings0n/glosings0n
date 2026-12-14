@@ -217,9 +217,12 @@ export function CodelabViewer({ summary }: CodelabViewerProps) {
                   data-duration={step.duration}
                 >
                   <div className="step-header">
-                    <div className="step-eyebrow">
+                    <h1 className="step-title">
+                      <Bilingual en={step.titleEn} fr={step.titleFr} />
+                    </h1>
+                    <div className="step-meta">
                       <span>
-                        <Bilingual en={step.eyebrowEn} fr={step.eyebrowFr} />
+                        <Bilingual en={step.stepMetaEn} fr={step.stepMetaFr} />
                       </span>
                       {step.lastUpdatedIso ? (
                         <span className="codelab-last-updated">
@@ -244,9 +247,6 @@ export function CodelabViewer({ summary }: CodelabViewerProps) {
                         </span>
                       ) : null}
                     </div>
-                    <h1 className="step-title">
-                      <Bilingual en={step.titleEn} fr={step.titleFr} />
-                    </h1>
                   </div>
 
                   {step.index === 0 ? (

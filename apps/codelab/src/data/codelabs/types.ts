@@ -10,8 +10,8 @@ export interface CodelabStepNavItem {
 export interface CodelabStepMeta {
   index: number;
   duration: number;
-  eyebrowEn: ReactNode;
-  eyebrowFr: ReactNode;
+  stepMetaEn: ReactNode;
+  stepMetaFr: ReactNode;
   titleEn: ReactNode;
   titleFr: ReactNode;
   lastUpdatedIso: string;

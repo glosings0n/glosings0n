@@ -681,12 +681,12 @@ function Step6() {
       />
       <div className={"lang-en"}>
         <h4>Step 6.4: Visual Tagging & Google Meet Link Injection</h4>        <p>
-                            Passing <code>colorId: '7'</code> (Peacock/Cyan in Calendar API v3) and reading <code>createdEvent.hangoutLink</code> logs the real Google Meet URL returned by Google Calendar.
+                            Passing <code>{"colorId: '7'"}</code> (Peacock/Cyan in Calendar API v3) and reading <code>createdEvent.hangoutLink</code> logs the real Google Meet URL returned by Google Calendar.
                         </p>
       </div>
       <div className={"lang-fr"}>
         <h4>Étape 6.4 : Marquage Visuel et Lien de Visioconférence Google Meet</h4>        <p>
-                            Le champ <code>colorId: '7'</code> (cyan dans Calendar API v3) marque visuellement le créneau et <code>createdEvent.hangoutLink</code> retourne la véritable URL Google Meet générée.
+                            Le champ <code>{"colorId: '7'"}</code> (cyan dans Calendar API v3) marque visuellement le créneau et <code>createdEvent.hangoutLink</code> retourne la véritable URL Google Meet générée.
                         </p>
       </div>
       <CodeWindow
@@ -1199,8 +1199,8 @@ export const codelabData: CodelabDefinition = {
   {
     index: 0,
     duration: 6,
-    eyebrowEn: "Step 1 of 10 | Context, 5-Day Curriculum & Sandbox Setup",
-    eyebrowFr: "Étape 1 sur 10 | Contexte, Programme 5 Jours & Initialisation",
+    stepMetaEn: "Step 1 of 10 | Context, 5-Day Curriculum & Sandbox Setup",
+    stepMetaFr: "Étape 1 sur 10 | Contexte, Programme 5 Jours & Initialisation",
     titleEn: "Automation with Google Apps Script Workshop | GDG - Google Workspace Training",
     titleFr: "Workshop Automatisation avec Google Apps Script | GDG - Formation Google Workspace",
     lastUpdatedIso: "2026-12-03",
@@ -1214,8 +1214,8 @@ export const codelabData: CodelabDefinition = {
   {
     index: 1,
     duration: 6,
-    eyebrowEn: "Step 2 of 10 | Practice 1: Forms to Gmail Notification",
-    eyebrowFr: "Étape 2 sur 10 | Pratique 1 : De Forms à Notification Gmail",
+    stepMetaEn: "Step 2 of 10 | Practice 1: Forms to Gmail Notification",
+    stepMetaFr: "Étape 2 sur 10 | Pratique 1 : De Forms à Notification Gmail",
     titleEn: "Practice 1: Automated Responsive Confirmation Receipt on Form Submit",
     titleFr: "Pratique 1 : Accusé de Réception Automatique et Responsive sur Formulaire",
     lastUpdatedIso: "2026-12-03",
@@ -1229,8 +1229,8 @@ export const codelabData: CodelabDefinition = {
   {
     index: 2,
     duration: 6,
-    eyebrowEn: "Step 3 of 10 | Practice 2: Google Contacts Ingestion",
-    eyebrowFr: "Étape 3 sur 10 | Pratique 2 : Ingestion dans Google Contacts",
+    stepMetaEn: "Step 3 of 10 | Practice 2: Google Contacts Ingestion",
+    stepMetaFr: "Étape 3 sur 10 | Pratique 2 : Ingestion dans Google Contacts",
     titleEn: "Practice 2: Automatic Directory Ingestion into Google Contacts",
     titleFr: "Pratique 2 : Ingestion Automatisée du Répertoire dans Google Contacts",
     lastUpdatedIso: "2026-12-03",
@@ -1244,8 +1244,8 @@ export const codelabData: CodelabDefinition = {
   {
     index: 3,
     duration: 6,
-    eyebrowEn: "Step 4 of 10 | Practice 3: Attendance Audit & Report",
-    eyebrowFr: "Étape 4 sur 10 | Pratique 3 : Audit d'Assiduité & Rapport",
+    stepMetaEn: "Step 4 of 10 | Practice 3: Attendance Audit & Report",
+    stepMetaFr: "Étape 4 sur 10 | Pratique 3 : Audit d'Assiduité & Rapport",
     titleEn: "Practice 3: Student Attendance Audit & Automated Teacher Digest",
     titleFr: "Pratique 3 : Audit d'Assiduité des Élèves et Rapport Enseignant Automatisé",
     lastUpdatedIso: "2026-12-03",
@@ -1259,8 +1259,8 @@ export const codelabData: CodelabDefinition = {
   {
     index: 4,
     duration: 7,
-    eyebrowEn: "Step 5 of 10 | Practice 4: Vector E-Certificates with Slides",
-    eyebrowFr: "Étape 5 sur 10 | Pratique 4 : E-Certificats avec Slides & PDF",
+    stepMetaEn: "Step 5 of 10 | Practice 4: Vector E-Certificates with Slides",
+    stepMetaFr: "Étape 5 sur 10 | Pratique 4 : E-Certificats avec Slides & PDF",
     titleEn: "Practice 4: Automated Vector E-Certificate Factory with Google Slides & PDF",
     titleFr: "Pratique 4 : Usine d'E-Certificats Vectoriels avec Google Slides et PDF",
     lastUpdatedIso: "2026-12-03",
@@ -1274,8 +1274,8 @@ export const codelabData: CodelabDefinition = {
   {
     index: 5,
     duration: 6,
-    eyebrowEn: "Step 6 of 10 | Practice 5: Calendar & Google Meet Scheduling",
-    eyebrowFr: "Étape 6 sur 10 | Pratique 5 : Planification Calendar & Meet",
+    stepMetaEn: "Step 6 of 10 | Practice 5: Calendar & Google Meet Scheduling",
+    stepMetaFr: "Étape 6 sur 10 | Pratique 5 : Planification Calendar & Meet",
     titleEn: "Practice 5: Automated Mentoring Sessions with Google Meet Video Links",
     titleFr: "Pratique 5 : Planification Automatique de Mentorat avec Liens Vidéo Meet",
     lastUpdatedIso: "2026-12-03",
@@ -1289,8 +1289,8 @@ export const codelabData: CodelabDefinition = {
   {
     index: 6,
     duration: 6,
-    eyebrowEn: "Step 7 of 10 | Practice 6: Structured Docs & Permissions",
-    eyebrowFr: "Étape 7 sur 10 | Pratique 6 : Docs Structurés & Droits Drive",
+    stepMetaEn: "Step 7 of 10 | Practice 6: Structured Docs & Permissions",
+    stepMetaFr: "Étape 7 sur 10 | Pratique 6 : Docs Structurés & Droits Drive",
     titleEn: "Practice 6: Automated Workshop Evaluation Doc & Drive Governance",
     titleFr: "Pratique 6 : Rapport d'Évaluation dans Google Docs et Gouvernance Drive",
     lastUpdatedIso: "2026-12-03",
@@ -1304,8 +1304,8 @@ export const codelabData: CodelabDefinition = {
   {
     index: 7,
     duration: 7,
-    eyebrowEn: "Step 8 of 10 | Practice 7: Interactive Web App Dashboard",
-    eyebrowFr: "Étape 8 sur 10 | Pratique 7 : Dashboard Web App Interactif",
+    stepMetaEn: "Step 8 of 10 | Practice 7: Interactive Web App Dashboard",
+    stepMetaFr: "Étape 8 sur 10 | Pratique 7 : Dashboard Web App Interactif",
     titleEn: "Practice 7: Deploying an Interactive Web App Dashboard on Google Sheets",
     titleFr: "Pratique 7 : Déploiement d'un Dashboard Web App Interactif sur Google Sheets",
     lastUpdatedIso: "2026-12-03",
@@ -1319,8 +1319,8 @@ export const codelabData: CodelabDefinition = {
   {
     index: 8,
     duration: 5,
-    eyebrowEn: "Step 9 of 10 | Practice 8: Time Triggers & Webhooks",
-    eyebrowFr: "Étape 9 sur 10 | Pratique 8 : Déclencheurs Horaires & Webhooks",
+    stepMetaEn: "Step 9 of 10 | Practice 8: Time Triggers & Webhooks",
+    stepMetaFr: "Étape 9 sur 10 | Pratique 8 : Déclencheurs Horaires & Webhooks",
     titleEn: "Practice 8: Time-Driven Cron Triggers, Webhooks & Google Sites Integration",
     titleFr: "Pratique 8 : Déclencheurs Horaires Automatiques, Webhooks et Intégration Google Sites",
     lastUpdatedIso: "2026-12-03",
@@ -1334,8 +1334,8 @@ export const codelabData: CodelabDefinition = {
   {
     index: 9,
     duration: 5,
-    eyebrowEn: "Step 10 of 10 | Production Quotas, Scopes & Best Practices",
-    eyebrowFr: "Étape 10 sur 10 | Quotas, Scopes & Bonnes Pratiques",
+    stepMetaEn: "Step 10 of 10 | Production Quotas, Scopes & Best Practices",
+    stepMetaFr: "Étape 10 sur 10 | Quotas, Scopes & Bonnes Pratiques",
     titleEn: "Production Quotas, Security Scopes & Best Practices",
     titleFr: "Quotas de Production, Scopes de Sécurité & Bonnes Pratiques",
     lastUpdatedIso: "2026-12-03",

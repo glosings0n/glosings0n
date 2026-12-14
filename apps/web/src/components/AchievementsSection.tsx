@@ -52,10 +52,6 @@ export function AchievementsSection({ copy }: AchievementsSectionProps) {
             </a>
           </div>
           <div className="block-content">
-            <div className="block-tag" id="tag-musantek">
-              <AppIcon name="code" size={16} strokeWidth={1.5} className="tag-icon" />
-              <span>{copy.block1Tag}</span>
-            </div>
             <h3 className="block-heading">
               {copy.block1HeadingPrefix}
               <MusanTekLogo className="block-heading-logo" />
@@ -113,10 +109,6 @@ export function AchievementsSection({ copy }: AchievementsSectionProps) {
             </a>
           </div>
           <div className="block-content">
-            <div className="block-tag" id="tag-sautilm">
-              <AppIcon name="layers" size={16} strokeWidth={1.5} className="tag-icon" />
-              <span>{copy.blockSautilmTag}</span>
-            </div>
             <h3 className="block-heading">{copy.blockSautilmHeading}</h3>
             <p className="block-text">{copy.blockSautilmText}</p>
             <div className="stat-badge" id="badge-sautilm-offline">
@@ -153,10 +145,6 @@ export function AchievementsSection({ copy }: AchievementsSectionProps) {
             </a>
           </div>
           <div className="block-content">
-            <div className="block-tag" id="tag-flutterfire">
-              <AppIcon name="globe" size={16} strokeWidth={1.5} className="tag-icon" />
-              <span>{copy.block2Tag}</span>
-            </div>
             <h3 className="block-heading">
               {copy.block2HeadingPrefix}
               <FlutterFireCampWordmark />
@@ -196,10 +184,6 @@ export function AchievementsSection({ copy }: AchievementsSectionProps) {
             </a>
           </div>
           <div className="block-content">
-            <div className="block-tag" id="tag-gdg">
-              <AppIcon name="google" size={16} strokeWidth={1.5} className="tag-icon" />
-              <span>{copy.block3Tag}</span>
-            </div>
             <h3 className="block-heading">{copy.block3Heading}</h3>
             <p className="block-text">
               {copy.block3TextPrefix}
@@ -230,10 +214,6 @@ export function AchievementsSection({ copy }: AchievementsSectionProps) {
             <SpeakerCardStack />
           </div>
           <div className="block-content">
-            <div className="block-tag" id="tag-creator">
-              <AppIcon name="play" size={16} strokeWidth={1.5} className="tag-icon" />
-              <span>{copy.block4Tag}</span>
-            </div>
             <h3 className="block-heading">{copy.block4Heading}</h3>
             <p className="block-text">
               {copy.block4TextPrefix}

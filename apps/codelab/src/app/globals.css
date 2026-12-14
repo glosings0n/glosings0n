@@ -515,7 +515,7 @@ body.codelab-page {
   margin-bottom: 22px;
 }
 
-.step-eyebrow {
+.step-meta {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
@@ -523,9 +523,9 @@ body.codelab-page {
   gap: 8px;
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--color-cyan);
-  margin-bottom: 8px;
+  font-weight: 500;
+  color: var(--text-muted);
+  margin-top: 10px;
 }
 
 .codelab-last-updated {
@@ -997,6 +997,7 @@ body.codelab-page {
 }
 
 .card-tags {
+  margin-top: auto;
   display: flex;
   flex-wrap: wrap;
   gap: 6px;
@@ -1261,9 +1262,9 @@ body.codelab-page {
     margin-bottom: 16px;
   }
 
-  .step-eyebrow {
+  .step-meta {
     font-size: 0.7rem;
-    margin-bottom: 6px;
+    margin-top: 8px;
   }
 
   .step-title {

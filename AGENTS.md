@@ -57,7 +57,7 @@ These rules are mandatory across all web, codelab, slide, documentation, and app
 - **Symmetric Top & Bottom Step Spacing:**
   - In `.codelab-main`, the bottom vertical padding must ALWAYS match the top vertical padding (`padding: 36px 24px` on desktop, `padding: 20px 14px` on tablet, `padding: 12px 10px` on mobile), and `.codelab-step` must have `margin-bottom: 0`.
 - **Mandatory `Last updated` Timestamp (Update on Every Code Change):**
-  - Every codelab MUST display a visible `<span class="codelab-last-updated">Last updated: <time datetime="YYYY-MM-DD">Month DD, YYYY</time></span>` at the very start of Step 1 (inside `.step-header`).
+  - Every codelab MUST display a visible `<span class="codelab-last-updated">Last updated: <time datetime="YYYY-MM-DD">Month DD, YYYY</time></span>` in the Step 1 header (`.step-header`), on the `.step-meta` line under the step title.
   - **Whenever any code or content in a codelab is updated**, you MUST obligatoriiy update:
     1. The visible `<time datetime="YYYY-MM-DD">` in Step 1 of the codelab.
     2. `<meta property="article:modified_time" content="YYYY-MM-DD">` and JSON-LD `"dateModified": "YYYY-MM-DD"` in the codelab HTML and in `codelabs/hub.html`.

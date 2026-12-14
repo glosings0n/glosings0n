@@ -95,6 +95,11 @@ export function CodelabHubClient() {
               data-codelab-slug={card.slug}
               className="codelab-card"
             >
+              <h2>
+                <Bilingual en={card.titleEn} fr={card.titleFr} />
+              </h2>
+              <p className="lang-en">{card.summaryEn}</p>
+              <p className="lang-fr">{card.summaryFr}</p>
               <div className="card-tags">
                 {card.tags.map((tag) => (
                   <span key={tag} className="card-tag">
@@ -102,11 +107,6 @@ export function CodelabHubClient() {
                   </span>
                 ))}
               </div>
-              <h2>
-                <Bilingual en={card.titleEn} fr={card.titleFr} />
-              </h2>
-              <p className="lang-en">{card.summaryEn}</p>
-              <p className="lang-fr">{card.summaryFr}</p>
               <div className="card-footer">
                 <span className="card-meta">
                   <AppIcon name="clock" size={14} strokeWidth={2} />

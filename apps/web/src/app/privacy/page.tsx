@@ -37,7 +37,6 @@ export default function PrivacyPolicyPage() {
       <main className="privacy-main">
         <article className="privacy-container">
           <div className="privacy-hero">
-            <p className="privacy-kicker">https://glosings0n.dev/privacy</p>
             <h1 className="privacy-title">Privacy Policy</h1>
             <p className="privacy-meta">
               Effective Date: <time dateTime="2026-11-22">November 22, 2026</time>{" "}
