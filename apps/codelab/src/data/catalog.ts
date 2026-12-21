@@ -67,13 +67,13 @@ export const CODELAB_CATALOG: CodelabSummary[] = [
     titleFr:
       "Full-Stack Agentic Dart : construire des agents IA typés de bout en bout avec Genkit Dart & Shelf",
     summaryEn:
-      "Architect end-to-end type-safe AI agents in pure Dart. Share schemantic contracts between a GenkitRouter Shelf server and Flutter client, enforce two-phase human-in-the-loop toolApproval via interrupt.restart, and stream structured output in a single pass with defineRemoteAction.",
+      "Architect end-to-end type-safe AI agents in pure Dart for East, Central, and West Africa B2B corridors. Share schemantic contracts between a GenkitRouter Shelf server (built-in CORS) and Flutter client, enforce two-phase human-in-the-loop toolApproval via interrupt.restart, stream structured output with defineRemoteAction, and prove every invariant with 5 automated tests.",
     summaryFr:
-      "Concevez des agents IA typés de bout en bout en Dart. Partagez des schémas schemantic entre un serveur Shelf GenkitRouter et un client Flutter, sécurisez vos outils avec validation humaine en deux phases (toolApproval et interrupt.restart) et streamez des sorties structurées en une seule passe via defineRemoteAction.",
+      "Concevez des agents IA typés de bout en bout en Dart pour des corridors B2B africains. Partagez des schémas schemantic entre un serveur Shelf GenkitRouter (CORS natif) et un client Flutter, sécurisez vos outils avec validation humaine en deux phases (toolApproval et interrupt.restart), streamez des sorties structurées avec defineRemoteAction et prouvez chaque invariant par 5 tests automatisés.",
     metaEn: "45 min | 8 Steps",
     metaFr: "45 min | 8 étapes",
     datePublished: "2026-10-28",
-    dateModified: "2026-12-03",
+    dateModified: "2026-12-21",
     keywords:
       "Full-Stack Agentic Dart, Genkit Dart, genkit, genkit_google_genai, genkit_shelf, GenkitRouter, genkit_middleware, schemantic, schemantic_builder, Dart AI Agents, Flutter AI Client, defineRemoteAction, defineFlow, defineTool, toolApproval, interrupt.restart, Human in the Loop AI, Dart Shelf Server, Gemini 2.5 Flash, Georges Byona, Georges Losingson, Byona Georges, glosings0n, @glosings0n, Losingson, Losings0n, @losingson, g-losingson, MusanTek, Musan Tek, FlutterFire Summer Camp, FlutterFire Camp",
     headerTitleEn: "Full-Stack Agentic Dart: Genkit Dart & Shelf",
