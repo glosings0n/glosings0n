@@ -5,7 +5,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: "https://codelab.glosings0n.dev/",
-      lastModified: "2026-12-03",
+      lastModified: "2026-12-21",
       changeFrequency: "weekly",
       priority: 0.9,
     },

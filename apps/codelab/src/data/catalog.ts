@@ -38,18 +38,18 @@ export const CODELAB_CATALOG: CodelabSummary[] = [
     titleFr:
       "IA embarquée avec Flutter & Gemma : concevoir des applications mobiles IA hors ligne",
     summaryEn:
-      "Learn how to run Google's Gemma 4 E2B and open-weights SLMs offline with flutter_edge_ai 2.8 (LiteRT-LM), manage openSession/openChat lifecycles without native leaks, build a disk-backed SQLite FTS5 BM25 RAG engine, drive real on-device Tool Calling, and export Gemma 3 270M with litert-torch.",
+      "Learn how to run Google's Gemma 4 E2B offline with flutter_edge_ai 2.9 (LiteRT-LM), manage a unified model lifecycle and persistent openChat KV-cache without native leaks, build a disk-backed SQLite FTS5 BM25 RAG engine with reliable calendar UPSERTs, drive real on-device Tool Calling, and understand how SautiLM Research builds compact specialized SLMs.",
     summaryFr:
-      "Apprenez à exécuter Gemma 4 E2B et des SLM open-weights hors ligne avec flutter_edge_ai 2.8 (LiteRT-LM), maîtriser le cycle de vie openSession/openChat sans fuite native, concevoir un RAG local SQLite FTS5 BM25, piloter le vrai Tool Calling embarqué et exporter Gemma 3 270M avec litert-torch.",
-    metaEn: "48 min | 9 Steps",
-    metaFr: "48 min | 9 étapes",
+      "Apprenez à exécuter Gemma 4 E2B hors ligne avec flutter_edge_ai 2.9 (LiteRT-LM), maîtriser un cycle de vie modèle unifié et le cache KV persistant de openChat sans fuite native, concevoir un RAG local SQLite FTS5 BM25 avec UPSERT fiable, piloter le vrai Tool Calling embarqué et comprendre comment SautiLM Research conçoit des SLM spécialisés compacts.",
+    metaEn: "45 min | 9 Steps",
+    metaFr: "45 min | 9 étapes",
     datePublished: "2026-10-28",
-    dateModified: "2026-12-03",
+    dateModified: "2026-12-15",
     keywords:
-      "On-Device AI with Flutter and Gemma, flutter_edge_ai, flutter_edge_ai_litertlm, flutter_edge_ai_diagnostics, flutter_gemma, Google Gemma, Gemma 4, Gemma 3 270M, Phi, Qwen, DeepSeek, SmolLM, LiteRT-LM, MediaPipe LLM Inference, Offline AI Mobile Apps Africa, droidCon Uganda 2026, Kampala, Gemmea, GDG on Campus UCB Build with Gemma 2026, SQLite FTS5 RAG, BM25 Local RAG, Gemma 3 Knowledge Distillation, INT4 Quantization, litert-torch, Georges Byona, Georges Losingson, Byona Georges, glosings0n, @glosings0n, Losingson, Losings0n, @losingson, g-losingson, MusanTek, Musan Tek, FlutterFire Summer Camp, FlutterFire Camp",
+      "On-Device AI with Flutter and Gemma, flutter_edge_ai, flutter_edge_ai_litertlm, flutter_edge_ai_diagnostics, flutter_gemma, Google Gemma, Gemma 4, SautiLM Research, SautiLM, LiteRT-LM, Offline AI Mobile Apps Africa, droidCon Uganda 2026, Kampala, Gemmea, GDG on Campus UCB Build with Gemma 2026, SQLite FTS5 RAG, BM25 Local RAG, On-Device Tool Calling, Georges Byona, Georges Losingson, Byona Georges, glosings0n, @glosings0n, Losingson, Losings0n, @losingson, g-losingson, MusanTek, Musan Tek, FlutterFire Summer Camp, FlutterFire Camp",
     headerTitleEn: "On-Device AI with Flutter & Gemma (droidCon Uganda 2026)",
     headerTitleFr: "IA embarquée avec Flutter & Gemma (droidCon Uganda 2026)",
-    initialTimeLeft: "48 min left",
+    initialTimeLeft: "45 min left",
     githubUrl: "https://github.com/glosings0n/gemmea",
     footerRoleEn: "Speaker:",
     footerRoleFr: "Intervenant :",
@@ -131,23 +131,23 @@ export const CODELAB_CATALOG: CodelabSummary[] = [
       "flutter_edge_ai",
     ],
     titleEn:
-      "Hybrid AI in Flutter with genkit_hybrid, Firebase AI Logic & LiteRT-LM",
+      "Hybrid AI in Flutter with genkit_hybrid, Firebase AI Logic & flutter_edge_ai",
     titleFr:
-      "IA hybride sur Flutter avec genkit_hybrid, Firebase AI Logic et LiteRT-LM",
+      "IA hybride sur Flutter avec genkit_hybrid, Firebase AI Logic et flutter_edge_ai",
     summaryEn:
-      "Architect production 3-tier hybrid AI in Flutter with zero mock stubs in lib/. Combine genkit_hybrid, genkit_flutter_edge_ai, flutter_edge_ai_diagnostics, an isolated firebase_ai GenkitPlugin (App Check), and a fail-closed Genkit Shelf server, backed by 6 unit tests.",
+      "Apply Sasha Denisov's genkit_hybrid routing architecture to an African rural field cooperative app with zero mock stubs in lib/. Combine flutter_edge_ai (genkit_flutter_edge_ai 0.13), flutter_edge_ai_diagnostics, an isolated firebase_ai GenkitPlugin (App Check), daily USD cloud budget caps, and a fail-closed Genkit Shelf server, proven by 8 unit tests.",
     summaryFr:
-      "Concevez une architecture IA hybride à 3 niveaux prête pour la production sur Flutter sans bouchons factices dans lib/. Combinez genkit_hybrid, genkit_flutter_edge_ai, flutter_edge_ai_diagnostics, un GenkitPlugin firebase_ai isolé (App Check) et un serveur Genkit Shelf fail-closed, validés par 6 tests unitaires.",
+      "Mettez en pratique l'architecture genkit_hybrid de Sasha Denisov sur une application terrain africaine sans bouchons factices dans lib/. Combinez flutter_edge_ai (genkit_flutter_edge_ai 0.13), flutter_edge_ai_diagnostics, un GenkitPlugin firebase_ai isolé (App Check), un plafond quotidien USD et un serveur Genkit Shelf fail-closed, validés par 8 tests unitaires.",
     metaEn: "50 min | 8 Steps",
     metaFr: "50 min | 8 étapes",
     datePublished: "2026-10-28",
-    dateModified: "2026-12-03",
+    dateModified: "2026-12-21",
     keywords:
-      "genkit_hybrid, genkit_flutter_edge_ai, flutter_edge_ai_diagnostics, Firebase AI Logic, firebase_ai, Genkit Dart, genkit, genkit_shelf, LiteRT-LM, flutter_edge_ai, flutter_edge_ai_litertlm, Hybrid AI Architecture Flutter, defineHybridRouter, Firebase App Check AI, gemini-flash-latest, Server-Side Security Invariants, Edge AI vs Cloud AI Flutter, Georges Byona, Georges Losingson, Byona Georges, glosings0n, @glosings0n, Losingson, Losings0n, @losingson, g-losingson, MusanTek, Musan Tek, FlutterFire Summer Camp, FlutterFire Camp",
+      "genkit_hybrid, genkit_flutter_edge_ai, flutter_edge_ai_diagnostics, Firebase AI Logic, firebase_ai, Genkit Dart, genkit, genkit_shelf, LiteRT-LM, flutter_edge_ai, flutter_edge_ai_litertlm, Sasha Denisov, Hybrid AI Architecture Flutter, Hybrid AI Africa, Offline AI Cooperative Africa, defineHybridRouter, Firebase App Check AI, gemini-flash-latest, Server-Side Security Invariants, Edge AI vs Cloud AI Flutter, Georges Byona, Georges Losingson, Byona Georges, glosings0n, @glosings0n, Losingson, Losings0n, @losingson, g-losingson, MusanTek, Musan Tek, FlutterFire Summer Camp, FlutterFire Camp",
     headerTitleEn:
-      "Hybrid AI in Flutter: genkit_hybrid, Firebase AI Logic & LiteRT-LM",
+      "Hybrid AI in Flutter: genkit_hybrid, Firebase AI Logic & flutter_edge_ai",
     headerTitleFr:
-      "IA hybride sur Flutter : genkit_hybrid, Firebase AI Logic et LiteRT-LM",
+      "IA hybride sur Flutter : genkit_hybrid, Firebase AI Logic et flutter_edge_ai",
     initialTimeLeft: "50 min left",
     footerRoleEn: "Author:",
     footerRoleFr: "Auteur :",
