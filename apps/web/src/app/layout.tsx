@@ -204,17 +204,6 @@ const jsonLd = {
           description:
             "An educational initiative and developer training camp for Flutter & Firebase, founded by Georges Byona.",
         },
-        {
-          "@type": "Organization",
-          "@id": "https://parokia.org/#organization",
-          name: "Parokia",
-          url: "https://parokia.org",
-          description:
-            "Global Catholic parish directory and sovereign pastoral management platform.",
-          sponsor: {
-            "@id": "https://www.musantek.com/#organization",
-          },
-        },
       ],
       memberOf: [
         {
@@ -271,22 +260,6 @@ const jsonLd = {
         "@id": "https://glosings0n.dev/#person",
       },
       publisher: {
-        "@id": "https://www.musantek.com/#organization",
-      },
-    },
-    {
-      "@type": "SoftwareApplication",
-      "@id": "https://parokia.org/#application",
-      name: "Parokia",
-      url: "https://parokia.org",
-      applicationCategory: "BusinessApplication",
-      author: {
-        "@id": "https://glosings0n.dev/#person",
-      },
-      publisher: {
-        "@id": "https://parokia.org/#organization",
-      },
-      sponsor: {
         "@id": "https://www.musantek.com/#organization",
       },
     },

@@ -9,7 +9,6 @@ export const AppConfig = {
     flutterFireSummer: "https://flutterfirecamp.dev",
     hoplavox: "https://hoplavox.com",
     bibuiz: "https://bibuiz.com",
-    parokia: "https://parokia.org",
     gdgCampus:
       "https://gdg.community.dev/gdg-on-campus-universite-catholique-de-bukavu-bukavu-democratic-republic-of-the-congo/",
     linkedin: "https://linkedin.com/in/glosings0n",

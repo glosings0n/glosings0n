@@ -143,14 +143,6 @@ export function ContactSection({ copy, currentYear }: ContactSectionProps) {
             >
               Bibuiz
             </a>
-            <a
-              href={AppConfig.links.parokia}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="footer-link"
-            >
-              Parokia
-            </a>
             <Link href="/privacy" className="footer-link">
               {copy.footerPrivacy}
             </Link>
