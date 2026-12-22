@@ -100,13 +100,13 @@ export const CODELAB_CATALOG: CodelabSummary[] = [
     titleFr:
       "Agentic Coding pour Flutter : maîtriser Dart MCP Server, AGENTS.md et les skills personnalisés",
     summaryEn:
-      'Eliminate the "Verification Tax" of AI-assisted coding. Connect the official dart mcp-server to live analyzer diagnostics, lsp, widget_inspector, and hot reload, write a zero-drift AGENTS.md constitution, author reusable SKILL.md workflows, and build a standalone architecture-guard MCP server in Dart with genkit_mcp.',
+      'Eliminate the "Verification Tax" of AI-assisted coding. Connect the official dart mcp-server to live analyzer diagnostics, lsp, widget_inspector, and hot reload, write a zero-drift AGENTS.md constitution, author reusable SKILL.md workflows, and build a standalone architecture-guard MCP server in Dart with genkit_mcp verified over stdio JSON-RPC.',
     summaryFr:
-      'Éliminez la "Verification Tax" du développement assisté par IA. Connectez le serveur officiel dart mcp-server aux diagnostics de l\'analyseur, lsp, widget_inspector et Hot Reload, rédigez une constitution AGENTS.md sans dérive, créez des skills SKILL.md réutilisables et un serveur MCP autonome en Dart avec genkit_mcp.',
+      'Éliminez la taxe de vérification du développement assisté par IA. Connectez le serveur officiel dart mcp-server aux diagnostics de l\'analyseur, lsp, widget_inspector et Hot Reload, rédigez une constitution AGENTS.md sans dérive, créez des skills SKILL.md réutilisables et un serveur MCP garde-fou en Dart avec genkit_mcp vérifié sur stdio.',
     metaEn: "40 min | 8 Steps",
     metaFr: "40 min | 8 étapes",
     datePublished: "2026-10-28",
-    dateModified: "2026-12-03",
+    dateModified: "2026-12-22",
     keywords:
       "Agentic Coding for Flutter, Dart MCP Server, dart mcp-server, Model Context Protocol Flutter, AGENTS.md Flutter, SKILL.md Agent Skills, genkit_mcp Dart, Genkit Dart Middleware, Vibe Coding vs Agentic Engineering, AI Verification Tax, Flutter Clean Architecture AI Agent, Georges Byona, Georges Losingson, Byona Georges, glosings0n, @glosings0n, Losingson, Losings0n, @losingson, g-losingson, MusanTek, Musan Tek, FlutterFire Summer Camp, FlutterFire Camp",
     headerTitleEn:
