@@ -176,7 +176,7 @@ export const CODELAB_CATALOG: CodelabSummary[] = [
     metaEn: "60 min | 10 Steps",
     metaFr: "60 min | 10 étapes",
     datePublished: "2026-10-29",
-    dateModified: "2026-12-03",
+    dateModified: "2026-12-23",
     keywords:
       "Google Apps Script, Apps Script Automation, Google Workspace Training, GDG, GDG Afrique Francophone, GDG Pointe-Noire, GDG on Campus CUEA, SpreadsheetApp, GmailApp, DriveApp, SlidesApp, DocumentApp, FormApp, People API, Calendar API v3, HtmlService, Web App Apps Script, Google Workspace Automation, Georges Byona, Georges Losingson, Byona Georges, glosings0n, @glosings0n, Losingson, Losings0n, @losingson, g-losingson, MusanTek, Musan Tek, FlutterFire Summer Camp, FlutterFire Camp",
     headerTitleEn: "Automation with Google Apps Script Workshop",
