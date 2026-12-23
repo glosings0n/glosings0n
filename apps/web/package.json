@@ -8,9 +8,10 @@
     "build": "next build",
     "start": "next start -p 3000",
     "lint": "eslint .",
-    "check-types": "tsc --noEmit"
+    "check-types": "next typegen && tsc --noEmit"
   },
   "dependencies": {
+    "@repo/arcade": "workspace:*",
     "@repo/assets": "workspace:*",
     "@repo/ui": "workspace:*",
     "@vercel/analytics": "^2.0.1",

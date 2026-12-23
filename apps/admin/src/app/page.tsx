@@ -1,5 +1,0 @@
-import { AdminDashboardClient } from "@/components/AdminDashboardClient";
-
-export default function AdminHomePage() {
-  return <AdminDashboardClient />;
-}

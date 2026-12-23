@@ -43,9 +43,14 @@ These rules are mandatory across all web, codelab, slide, documentation, and app
   - **MusanTek Brand Wordmark:** Always use `'Urbanist'` via `<span class="musantek-font"><span class="brand-bold">Musan</span>Tek</span>` (`Musan` in bold `700`, `Tek` in regular `400`).
   - **MusanTek Logo:** In the MusanTek company card, the heading shows the official logo (`<MusanTekLogo />` from `@repo/ui`, drawn from the brand SVG, letters in `currentColor` so it follows the theme) and the card visual shows the M logomark (`musantek-mark.svg`). Its handle is `@musantekk` (two k).
   - **FlutterFire Summer Camp Brand Wordmark:** In HTML, always write `<span class="ffsc-brand"><span class="brand-bold">FlutterFire Summer</span> <span class="brand-regular">Camp</span></span>` (`FlutterFire Summer` in bold `700`, `Camp` in regular `400`).
-- **Domain & Routing (`codelab.glosings0n.dev`):**
-  - `https://codelab.glosings0n.dev/` serves the Codelabs hub directly at `/` (never `/codelabs/`).
-  - Each codelab is served at `https://codelab.glosings0n.dev/<session-slug>` (e.g., `/flutter-gemma-droidcon-ug-2026`).
+- **Single-Project Vercel Architecture & Domain Routing (`apps/web`):**
+  - The entire platform runs as a **single Next.js app in `apps/web`** deployed as **one Vercel project** (Root Directory: `apps/web`) with all domains attached:
+    - `glosings0n.dev` (and `www.glosings0n.dev`) -> `src/app/site` (Portfolio; local: `http://localhost:3000`)
+    - `codelab.glosings0n.dev` -> `src/app/codelab` (Codelabs hub at `/` and `/<session-slug>`, never `/codelabs/`; local: `http://codelab.localhost:3000`)
+    - `game.glosings0n.dev` -> `src/app/game` (Arcade hub and game sessions; local: `http://game.localhost:3000`)
+    - `gh.glosings0n.dev` -> `src/app/admin` (Private Studio Admin Console, non-indexable with `disallow: /` and `X-Robots-Tag: noindex, nofollow`; local: `http://gh.localhost:3000`)
+  - Routing is handled by `apps/web/src/proxy.ts` (`spaceOf(host)` + `NextResponse.rewrite`). `robots.ts`, `sitemap.ts`, and `llms.txt/route.ts` respond dynamically per `host`.
+  - Space-specific components and data live under `apps/web/src/<space>/`; spaces never import from one another (shared code belongs in `packages/` or `apps/web/src/lib/`).
   - When displaying domain links in text, use a clean lowercase blue link (`codelabs-url-link`), never inside an uppercase badge.
 - **Copyright Year Policy:**
   - The main Portfolio (`index.html`) and the Codelabs Hub (`codelabs/hub.html`) use a **dynamic** `currentYear` (`new Date().getFullYear()` via `#current-year`) so the year updates automatically every year.

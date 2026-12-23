@@ -23,7 +23,15 @@ function subscribePrefs(onChange: () => void) {
 export function useIsLocalHost(): boolean {
   return useSyncExternalStore(
     subscribeNoop,
-    () => ["localhost", "127.0.0.1", ""].includes(window.location.hostname),
+    () => {
+      const host = window.location.hostname.toLowerCase();
+      return (
+        host === "localhost" ||
+        host.endsWith(".localhost") ||
+        host === "127.0.0.1" ||
+        host === ""
+      );
+    },
     () => false,
   );
 }
