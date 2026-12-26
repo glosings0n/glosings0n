@@ -16,7 +16,7 @@ export function ContactSection({ copy, currentYear }: ContactSectionProps) {
 
   return (
     <section className="contact-section" id="contact">
-      <div className="contact-container reveal-on-scroll">
+      <div className="contact-container">
         <h2 className="contact-title">{copy.contactTitle}</h2>
         <p className="contact-subtitle">{copy.contactSubtitle}</p>
 

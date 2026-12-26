@@ -10,7 +10,7 @@ import {
   type ArcadeSession,
   type PlayerScoreEntry,
 } from "@repo/arcade";
-import { AppIcon, TechMascotAvatar } from "@repo/ui";
+import { AppIcon, TechMascotAvatar, toast } from "@repo/ui";
 import Link from "next/link";
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { useArcadeSettings } from "./ArcadeContext";
@@ -82,18 +82,37 @@ export function LeaderboardClient({
   }
 
   const toggleFullscreen = async () => {
-    if (!document.fullscreenElement) {
-      await document.documentElement.requestFullscreen();
-    } else {
-      await document.exitFullscreen();
+    try {
+      if (!document.fullscreenElement) {
+        await document.documentElement.requestFullscreen();
+      } else {
+        await document.exitFullscreen();
+      }
+    } catch (err) {
+      console.error("Fullscreen failed:", err);
+      toast.error(
+        lang === "fr"
+          ? "Plein écran indisponible sur ce navigateur."
+          : "Fullscreen is not available in this browser.",
+      );
     }
   };
 
   const copyLink = async (text = `${origin}/${game.slug}/${sessionCode}`) => {
     if (!text) return;
-    await navigator.clipboard.writeText(text);
-    setCopied(true);
-    setTimeout(() => setCopied(false), 1800);
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopied(true);
+      toast.success(lang === "fr" ? "Lien copié." : "Link copied.");
+      setTimeout(() => setCopied(false), 1800);
+    } catch (err) {
+      console.error("Clipboard copy failed:", err);
+      toast.error(
+        lang === "fr"
+          ? "Copie refusée par le navigateur."
+          : "Clipboard access was blocked by the browser.",
+      );
+    }
   };
 
   const boardLink = `${origin}/${game.slug}/${sessionCode}/leaderboard`;
@@ -157,11 +176,11 @@ export function LeaderboardClient({
               />
               {copied
                 ? lang === "fr"
-                  ? "Lien copié"
-                  : "Link copied"
+                  ? "Copié"
+                  : "Copied"
                 : lang === "fr"
-                  ? "Lien permanent"
-                  : "Copy board URL"}
+                  ? "Copier"
+                  : "Copy"}
             </button>
             <button
               type="button"
@@ -240,8 +259,8 @@ export function LeaderboardClient({
                       ? "Copié"
                       : "Copied"
                     : lang === "fr"
-                      ? "Copier le lien"
-                      : "Copy link"}
+                      ? "Copier"
+                      : "Copy"}
                 </button>
               </div>
             </div>

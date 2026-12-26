@@ -29,7 +29,7 @@ export function AchievementsSection({ copy }: AchievementsSectionProps) {
         <h2 className="section-title">{copy.aboutTitle}</h2>
 
         {/* Block 1: Founder & Software Engineer at MusanTek */}
-        <div className="achievement-block reveal-on-scroll" id="block-musantek">
+        <div className="achievement-block" id="block-musantek">
           <div className="block-visual">
             <a
               href={AppConfig.links.musanTek}
@@ -80,13 +80,14 @@ export function AchievementsSection({ copy }: AchievementsSectionProps) {
               target="_blank"
               rel="noopener noreferrer"
             >
-              {copy.blockLinkMore} &rarr;
+              {copy.blockLinkMore}
+              <AppIcon name="arrowRight" size={16} strokeWidth={2} />
             </a>
           </div>
         </div>
 
         {/* Block 2: Edge-AI Researcher & SautiLM Initiative */}
-        <div className="achievement-block reverse reveal-on-scroll" id="block-sautilm">
+        <div className="achievement-block reverse" id="block-sautilm">
           <div className="block-visual">
             <a
               href={AppConfig.links.sautiLM}
@@ -116,13 +117,14 @@ export function AchievementsSection({ copy }: AchievementsSectionProps) {
               target="_blank"
               rel="noopener noreferrer"
             >
-              {copy.blockLinkMore} &rarr;
+              {copy.blockLinkMore}
+              <AppIcon name="arrowRight" size={16} strokeWidth={2} />
             </a>
           </div>
         </div>
 
         {/* Block 3: FlutterFire Summer Camp Organizer */}
-        <div className="achievement-block reveal-on-scroll" id="block-flutterfire">
+        <div className="achievement-block" id="block-flutterfire">
           <div className="block-visual">
             <a
               href={AppConfig.links.flutterFireSummer}
@@ -145,7 +147,7 @@ export function AchievementsSection({ copy }: AchievementsSectionProps) {
             </h3>
             <p className="block-text">{copy.block2TextPrefix}</p>
             <div className="stat-badge" id="badge-camp-participants">
-              <span className="stat-number">1000+</span>
+              <span className="stat-number">1 000+</span>
               <span className="stat-label">{copy.block2Stat}</span>
             </div>
             <a
@@ -155,13 +157,14 @@ export function AchievementsSection({ copy }: AchievementsSectionProps) {
               target="_blank"
               rel="noopener noreferrer"
             >
-              {copy.blockLinkMore} &rarr;
+              {copy.blockLinkMore}
+              <AppIcon name="arrowRight" size={16} strokeWidth={2} />
             </a>
           </div>
         </div>
 
         {/* Block 4: GDG Leadership */}
-        <div className="achievement-block reverse reveal-on-scroll" id="block-gdg">
+        <div className="achievement-block reverse" id="block-gdg">
           <div className="block-visual">
             <a
               href={AppConfig.links.gdgCampus}
@@ -197,13 +200,14 @@ export function AchievementsSection({ copy }: AchievementsSectionProps) {
               target="_blank"
               rel="noopener noreferrer"
             >
-              {copy.blockLinkMore} &rarr;
+              {copy.blockLinkMore}
+              <AppIcon name="arrowRight" size={16} strokeWidth={2} />
             </a>
           </div>
         </div>
 
         {/* Block 5: Content Creator & Speaker */}
-        <div className="achievement-block reveal-on-scroll" id="block-creator">
+        <div className="achievement-block" id="block-creator">
           <div className="block-visual">
             <SpeakerCardStack />
           </div>
@@ -263,7 +267,8 @@ export function AchievementsSection({ copy }: AchievementsSectionProps) {
               target="_blank"
               rel="noopener noreferrer"
             >
-              {copy.blockLinkMore} &rarr;
+              {copy.blockLinkMore}
+              <AppIcon name="arrowRight" size={16} strokeWidth={2} />
             </a>
           </div>
         </div>

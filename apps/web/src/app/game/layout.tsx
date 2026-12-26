@@ -1,5 +1,6 @@
 import { ArcadeSettingsProvider } from "@/game/components/ArcadeContext";
 import { fontVariables } from "@/lib/fonts";
+import { Toaster } from "@repo/ui";
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
@@ -68,6 +69,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       </head>
       <body suppressHydrationWarning>
         <ArcadeSettingsProvider>{children}</ArcadeSettingsProvider>
+        <Toaster />
         <Analytics />
       </body>
     </html>

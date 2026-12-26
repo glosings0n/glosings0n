@@ -1,6 +1,6 @@
 "use client";
 
-import { AppIcon } from "@repo/ui";
+import { AppIcon, toast } from "@repo/ui";
 import { useState } from "react";
 import { useCodelabSettings } from "./CodelabContext";
 
@@ -18,9 +18,17 @@ export function CodeWindow({ filename, lang, code }: CodeWindowProps) {
     try {
       await navigator.clipboard.writeText(code);
       setCopied(true);
+      toast.success(
+        uiLang === "fr" ? `${filename} copié.` : `Copied ${filename}.`,
+      );
       setTimeout(() => setCopied(false), 2000);
     } catch (err) {
       console.error("Failed to copy code:", err);
+      toast.error(
+        uiLang === "fr"
+          ? "Copie refusée par le navigateur."
+          : "Clipboard access was blocked by the browser.",
+      );
     }
   };
 

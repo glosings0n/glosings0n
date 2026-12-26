@@ -152,7 +152,7 @@ export function BitSnapGame({ lang, onFinish }: MiniGameProps) {
       </div>
 
       <div className="arcade-card p-6 text-center flex flex-col gap-2">
-        <span className="text-xs uppercase tracking-wide text-[var(--text-muted)]">
+        <span className="text-xs tracking-wide text-[var(--text-muted)]">
           {lang === "fr" ? puzzle.promptFr : puzzle.promptEn}
         </span>
         <div className="font-mono text-3xl sm:text-4xl font-extrabold text-[var(--color-cyan)]">

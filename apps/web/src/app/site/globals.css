@@ -69,20 +69,10 @@ h4 {
 
 .section-title {
   font-size: 2.5rem;
-  margin-bottom: 16px;
+  margin-bottom: 48px;
   text-align: center;
   font-weight: 600;
   letter-spacing: -0.5px;
-}
-
-.section-title::after {
-  content: '';
-  display: block;
-  width: 60px;
-  height: 4px;
-  background-color: var(--color-cyan);
-  margin: 16px auto 0;
-  border-radius: 2px;
 }
 
 .section-lead {
@@ -238,10 +228,11 @@ h4 {
   position: absolute;
   right: 0;
   top: 0;
-  width: 55%;
+  width: 48%;
   height: 100%;
   object-fit: cover;
   object-position: center top;
+  opacity: 0.42;
   z-index: 1;
 }
 
@@ -249,16 +240,9 @@ h4 {
   position: absolute;
   left: 0;
   top: 0;
-  width: 100%;
+  width: 54%;
   height: 100%;
-  background: linear-gradient(
-    to right,
-    var(--bg-primary) 0%,
-    var(--bg-primary) 40%,
-    rgba(7, 10, 19, 0.85) 52%,
-    rgba(7, 10, 19, 0.4) 65%,
-    rgba(7, 10, 19, 0) 100%
-  );
+  background-color: var(--bg-primary);
   z-index: 2;
   pointer-events: none;
 }
@@ -730,6 +714,9 @@ h4 {
 }
 
 .block-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
   color: var(--color-cyan);
   font-weight: 600;
   align-self: flex-start;
@@ -926,18 +913,6 @@ h4 {
   color: var(--color-cyan);
 }
 
-/* Scroll Animation Reveal */
-.reveal-on-scroll {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
-}
-
-.reveal-on-scroll.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
 /* Responsive */
 @media (max-width: 1024px) {
   .hero-title {
@@ -1023,12 +998,13 @@ h4 {
 
   .hero-bg-img {
     width: 100%;
-    opacity: 0.22;
+    opacity: 0.18;
     object-position: center 20%;
   }
 
   .hero-overlay {
-    background: radial-gradient(circle at center, rgba(7, 10, 19, 0.4) 0%, var(--bg-primary) 85%);
+    width: 100%;
+    background-color: rgba(7, 10, 19, 0.55);
   }
 
   .hero-container {

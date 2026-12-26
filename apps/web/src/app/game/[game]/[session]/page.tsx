@@ -11,7 +11,7 @@ export async function generateMetadata(context: {
     return { title: "Game Not Found | glosings0n Arcade" };
   }
   return {
-    title: `${game.titleEn} | #${session} | glosings0n Arcade`,
+    title: `${game.titleEn} - #${session} | glosings0n Arcade`,
     description: game.taglineEn,
   };
 }

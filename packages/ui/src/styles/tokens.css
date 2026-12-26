@@ -153,3 +153,223 @@ samp,
 .ffsc-brand .brand-regular {
   font-weight: 400;
 }
+
+/* Global pointer cursor on clickable elements (Tailwind 4 defaults button to arrow) */
+button:not(:disabled),
+[role="button"]:not([aria-disabled="true"]),
+a[href],
+summary,
+label[for] {
+  cursor: pointer;
+}
+
+button:disabled,
+[aria-disabled="true"] {
+  cursor: default;
+}
+
+/* Single-line button labels on every viewport */
+button,
+.btn,
+.platform-btn,
+.arcade-btn,
+.admin-btn,
+.copy-code-btn {
+  white-space: nowrap;
+}
+
+/* Hide native browser spin buttons on number inputs */
+input[type="number"]::-webkit-inner-spin-button,
+input[type="number"]::-webkit-outer-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+input[type="number"] {
+  -moz-appearance: textfield;
+  appearance: textfield;
+}
+
+/* Shared error border state for invalid form inputs (feedback text lives in the toastbar) */
+[aria-invalid="true"] {
+  border-color: var(--color-red) !important;
+}
+
+@keyframes appFieldShake {
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+  20% {
+    transform: translateX(-5px);
+  }
+  45% {
+    transform: translateX(5px);
+  }
+  70% {
+    transform: translateX(-3px);
+  }
+  90% {
+    transform: translateX(3px);
+  }
+}
+
+.app-field-shake {
+  animation: appFieldShake 260ms ease-out 1;
+}
+
+.sr-only-error {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+/* Shared Stacked Toastbar (top-right, 16px inset, above headers and dialogs) */
+.app-toast-region {
+  position: fixed;
+  inset: calc(env(safe-area-inset-top, 0px) + 16px) 16px auto auto;
+  width: min(400px, calc(100vw - 32px));
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: none;
+  overflow: visible;
+  color: var(--text-primary);
+  z-index: 9999;
+}
+
+.app-toast-card {
+  position: absolute;
+  top: 0;
+  overflow: hidden;
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+  background-color: var(--bg-secondary);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.24);
+  opacity: 1;
+  transition:
+    transform 180ms ease-out,
+    height 180ms ease-out,
+    inset 180ms ease-out,
+    opacity 180ms ease-out;
+}
+
+@starting-style {
+  .app-toast-card {
+    opacity: 0;
+  }
+}
+
+.app-toast-body {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 12px 8px 12px 14px;
+}
+
+.app-toast-body[data-covered="true"] {
+  visibility: hidden;
+}
+
+.app-toast-icon {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  margin-top: 1px;
+}
+
+.app-toast-icon[data-kind="info"] {
+  color: var(--color-cyan);
+}
+
+.app-toast-icon[data-kind="success"] {
+  color: var(--color-green);
+}
+
+.app-toast-icon[data-kind="warning"] {
+  color: var(--color-amber);
+}
+
+.app-toast-icon[data-kind="error"] {
+  color: var(--color-red);
+}
+
+.app-toast-content {
+  flex: 1;
+  min-width: 0;
+}
+
+.app-toast-message {
+  margin: 0;
+  font-family: var(--font-family);
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.45;
+  color: var(--text-primary);
+  overflow-wrap: anywhere;
+}
+
+.app-toast-action {
+  margin-top: 10px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 32px;
+  padding: 0 12px;
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+  font-family: var(--font-family);
+  font-size: 0.82rem;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 150ms ease, border-color 150ms ease;
+}
+
+.app-toast-action:hover {
+  background-color: var(--bg-elevated);
+  border-color: var(--color-cyan);
+}
+
+.app-toast-close {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  margin: -6px 0;
+  border: 0;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--text-muted);
+  transition: background-color 150ms ease, color 150ms ease;
+}
+
+.app-toast-close:hover {
+  background-color: var(--bg-tertiary);
+  color: var(--text-primary);
+}
+
+@media (max-width: 640px) {
+  .app-toast-region {
+    left: 16px;
+    width: auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .app-toast-card {
+    transition: none;
+  }
+
+  .app-field-shake {
+    animation: none;
+  }
+}

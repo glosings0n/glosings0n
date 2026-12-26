@@ -158,14 +158,14 @@ export function SwipeStormGame({ lang, onFinish }: MiniGameProps) {
         }`}
       >
         <AppIcon name={DIR_ICON[prompt.dir]} size={64} strokeWidth={2.2} />
-        <span className="font-mono text-sm font-bold uppercase tracking-wider">
+        <span className="font-mono text-sm font-bold tracking-wider">
           {prompt.invert
             ? lang === "fr"
-              ? "SENS OPPOSÉ !"
-              : "SWIPE OPPOSITE!"
+              ? "Sens opposé"
+              : "Swipe opposite"
             : lang === "fr"
-              ? "MÊME SENS !"
-              : "SWIPE WITH ARROW!"}
+              ? "Même sens"
+              : "Swipe with arrow"}
         </span>
       </div>
 

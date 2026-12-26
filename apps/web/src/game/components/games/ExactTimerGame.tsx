@@ -61,7 +61,7 @@ export function ExactTimerGame({ lang, onFinish }: MiniGameProps) {
   return (
     <div className="flex flex-col items-center gap-5 w-full">
       <div className="arcade-card w-full p-6 text-center flex flex-col items-center gap-2">
-        <span className="font-mono text-xs uppercase tracking-wider text-[var(--color-cyan)]">
+        <span className="font-mono text-xs tracking-wider text-[var(--color-cyan)]">
           {lang === "fr" ? "Cible exacte : 5.000s" : "Exact Target: 5.000s"}
         </span>
         <div className="font-mono text-5xl sm:text-6xl font-extrabold text-[var(--text-primary)]">

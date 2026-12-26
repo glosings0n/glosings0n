@@ -11,7 +11,7 @@ export async function generateMetadata(context: {
     return { title: "Leaderboard | glosings0n Arcade" };
   }
   return {
-    title: `${game.titleEn} Leaderboard | #${session} | glosings0n Arcade`,
+    title: `${game.titleEn} Leaderboard - #${session} | glosings0n Arcade`,
     description: `Real-time event leaderboard for ${game.titleEn} (#${session}).`,
   };
 }

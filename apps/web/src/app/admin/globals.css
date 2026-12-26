@@ -109,34 +109,19 @@ body {
   position: absolute;
   right: 0;
   top: 0;
-  width: 55%;
+  width: 48%;
   height: 100%;
   object-fit: cover;
   object-position: center top;
+  opacity: 0.35;
   z-index: 1;
   pointer-events: none;
-  -webkit-mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    rgba(0, 0, 0, 0.35) 28%,
-    rgba(0, 0, 0, 0.85) 60%,
-    #000 100%
-  );
-  mask-image: linear-gradient(
-    to right,
-    transparent 0%,
-    rgba(0, 0, 0, 0.35) 28%,
-    rgba(0, 0, 0, 0.85) 60%,
-    #000 100%
-  );
 }
 
 @media (max-width: 768px) {
   .admin-hero-bg-img {
     width: 100%;
-    opacity: 0.22;
+    opacity: 0.18;
     object-position: center 20%;
-    -webkit-mask-image: none;
-    mask-image: none;
   }
 }

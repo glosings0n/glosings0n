@@ -30,29 +30,6 @@ export function PortfolioClient() {
   }, []);
 
   useEffect(() => {
-    const revealElements = document.querySelectorAll(".reveal-on-scroll");
-    if (revealElements.length === 0) return;
-
-    const observer = new IntersectionObserver(
-      (entries, obs) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("visible");
-            obs.unobserve(entry.target);
-          }
-        });
-      },
-      {
-        threshold: 0.15,
-        rootMargin: "0px 0px -50px 0px",
-      },
-    );
-
-    revealElements.forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
-  }, []);
-
-  useEffect(() => {
     const onScroll = () => {
       const sections = document.querySelectorAll<HTMLElement>("section[id]");
       if (sections.length === 0) return;

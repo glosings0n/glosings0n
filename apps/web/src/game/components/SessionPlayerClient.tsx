@@ -17,9 +17,15 @@ import {
   type PlayerScoreEntry,
   type TechMascotId,
 } from "@repo/arcade";
-import { AppIcon, TechMascotAvatar } from "@repo/ui";
+import { AppIcon, TechMascotAvatar, toast } from "@repo/ui";
 import Link from "next/link";
-import { useCallback, useEffect, useState, useSyncExternalStore } from "react";
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  useSyncExternalStore,
+} from "react";
 import { useArcadeSettings } from "./ArcadeContext";
 import { ArcadeTopbar } from "./ArcadeTopbar";
 import { GAME_COMPONENTS, type GameResult } from "./games";
@@ -44,7 +50,8 @@ export function SessionPlayerClient({
   const isSolo = sessionCode === "solo";
 
   const [user, setUser] = useState<AuthUser | null>(null);
-  const [authError, setAuthError] = useState<string | null>(null);
+  const [nameInvalid, setNameInvalid] = useState(false);
+  const nameInputRef = useRef<HTMLInputElement>(null);
   const [startingSession, setStartingSession] = useState(false);
 
   const [session, setSession] = useState<ArcadeSession | null>(null);
@@ -60,7 +67,6 @@ export function SessionPlayerClient({
   const [saveState, setSaveState] = useState<
     "idle" | "saving" | "saved" | "error"
   >("idle");
-  const [saveMessage, setSaveMessage] = useState<string | null>(null);
 
   const subscribeSoloBest = useCallback((onChange: () => void) => {
     window.addEventListener("storage", onChange);
@@ -164,7 +170,7 @@ export function SessionPlayerClient({
               {lang === "fr" ? "Jeu introuvable" : "Game not found"}
             </h1>
             <Link href="/" className="arcade-btn arcade-btn-primary h-11 px-5">
-              {lang === "fr" ? "Retour au catalogue" : "Back to Arcade"}
+              {lang === "fr" ? "Catalogue" : "Arcade"}
             </Link>
           </div>
         </main>
@@ -188,43 +194,58 @@ export function SessionPlayerClient({
   const startCountdown = () => {
     setLastResult(null);
     setSaveState("idle");
-    setSaveMessage(null);
     setCountdown(3);
     setRunKey((k) => k + 1);
     setStage("countdown");
   };
 
   const handleStartSessionRun = async () => {
+    toast.clearErrors();
     const cleanName = activeName.trim().slice(0, 40);
-    if (!cleanName) return;
+    if (!cleanName) {
+      setNameInvalid(true);
+      nameInputRef.current?.focus();
+      toast.error(
+        lang === "fr"
+          ? "Pseudo : entre un nom pour rejoindre la session."
+          : "Username: enter a name to join the session.",
+      );
+      return;
+    }
 
+    setNameInvalid(false);
     localStorage.setItem("glosings0n_player_name", cleanName);
     localStorage.setItem("glosings0n_player_mascot", activeMascot);
     window.dispatchEvent(new Event(PLAYER_PROFILE_EVENT));
 
-    setAuthError(null);
     setStartingSession(true);
     try {
       const authUser = user ?? (await ensureAnonymousParticipant());
       setUser(authUser);
       startCountdown();
     } catch (err) {
+      console.error("Session join error:", err);
       const msg = err instanceof Error ? err.message : "";
       if (
         msg.includes("operation-not-allowed") ||
         msg.includes("admin-restricted-operation")
       ) {
-        setAuthError(
+        toast.error(
           lang === "fr"
-            ? "Active l'authentification Anonyme dans Firebase Console > Authentication > Sign-in method."
-            : "Enable Anonymous Sign-In in Firebase Console > Authentication > Sign-in method.",
+            ? "Connexion anonyme désactivée dans Firebase."
+            : "Anonymous sign-in is disabled in Firebase.",
+        );
+      } else if (msg.includes("network-request-failed")) {
+        toast.error(
+          lang === "fr"
+            ? "Hors ligne : vérifie ta connexion internet."
+            : "Offline: check your internet connection.",
         );
       } else {
-        setAuthError(
-          msg ||
-            (lang === "fr"
-              ? "Impossible de rejoindre la session."
-              : "Could not join session."),
+        toast.error(
+          lang === "fr"
+            ? "Impossible de rejoindre la session."
+            : "Could not join the session.",
         );
       }
     } finally {
@@ -267,23 +288,27 @@ export function SessionPlayerClient({
         meta: result.meta,
       });
       setSaveState("saved");
-      setSaveMessage(
+      toast.success(
         saved.improved
           ? lang === "fr"
-            ? `Nouveau record personnel enregistré (${formatScoreMetric(game, saved.savedScore)})`
-            : `New personal best saved (${formatScoreMetric(game, saved.savedScore)})`
+            ? `Nouveau record enregistré (${formatScoreMetric(game, saved.savedScore)}).`
+            : `New personal best saved (${formatScoreMetric(game, saved.savedScore)}).`
           : lang === "fr"
-            ? `Score enregistré. Meilleur conservé : ${formatScoreMetric(game, saved.savedScore)}`
-            : `Score submitted. Best kept: ${formatScoreMetric(game, saved.savedScore)}`,
+            ? `Score envoyé. Meilleur conservé : ${formatScoreMetric(game, saved.savedScore)}.`
+            : `Score saved. Best kept: ${formatScoreMetric(game, saved.savedScore)}.`,
       );
     } catch (err) {
+      console.error("Score submission failed:", err);
       setSaveState("error");
-      setSaveMessage(
-        err instanceof Error
-          ? err.message
+      const msg = err instanceof Error ? err.message : "";
+      toast.error(
+        msg.includes("network")
+          ? lang === "fr"
+            ? "Hors ligne : impossible d'envoyer le score."
+            : "Offline: could not submit your score."
           : lang === "fr"
             ? "Impossible d'enregistrer le score."
-            : "Could not submit score.",
+            : "Could not submit your score.",
       );
     }
   };
@@ -415,7 +440,7 @@ export function SessionPlayerClient({
                 className="arcade-btn arcade-btn-primary h-11 px-5 text-sm"
               >
                 <AppIcon name="play" size={16} strokeWidth={2} />
-                {lang === "fr" ? "Jouer en solo" : "Play solo instead"}
+                {lang === "fr" ? "Mode solo" : "Play solo"}
               </Link>
             </div>
           ) : stage === "lobby" ? (
@@ -434,7 +459,7 @@ export function SessionPlayerClient({
                     className="arcade-btn arcade-btn-primary h-11 px-7 text-[0.95rem]"
                   >
                     <AppIcon name="play" size={17} strokeWidth={2} />
-                    {lang === "fr" ? "Lancer le défi" : "Start challenge"}
+                    {lang === "fr" ? "Démarrer" : "Start"}
                   </button>
                 </div>
               ) : session && session.status !== "active" ? (
@@ -456,9 +481,7 @@ export function SessionPlayerClient({
                     className="arcade-btn arcade-btn-primary h-11 px-5 text-sm"
                   >
                     <AppIcon name="trophy" size={16} strokeWidth={2} />
-                    {lang === "fr"
-                      ? "Voir le classement final"
-                      : "View leaderboard"}
+                    {lang === "fr" ? "Classement" : "Leaderboard"}
                   </Link>
                 </div>
               ) : (
@@ -494,17 +517,35 @@ export function SessionPlayerClient({
                         ? "Ton pseudo sur le classement"
                         : "Your leaderboard username"}
                     </label>
+                    <span id="player-nickname-error" className="sr-only-error">
+                      {nameInvalid
+                        ? lang === "fr"
+                          ? "Pseudo : entre un nom pour rejoindre la session."
+                          : "Username: enter a name to join the session."
+                        : ""}
+                    </span>
                     <input
+                      ref={nameInputRef}
                       id="player-nickname"
                       type="text"
                       maxLength={40}
                       value={activeName}
+                      aria-invalid={nameInvalid || undefined}
+                      aria-describedby={
+                        nameInvalid ? "player-nickname-error" : undefined
+                      }
                       onChange={(e) => {
                         const val = e.target.value;
                         setDraftName(val);
+                        if (nameInvalid && val.trim()) {
+                          setNameInvalid(false);
+                          toast.clearErrors();
+                        }
                         localStorage.setItem("glosings0n_player_name", val);
                       }}
-                      className="arcade-input font-medium h-11 text-sm"
+                      className={`arcade-input font-medium h-11 text-sm ${
+                        nameInvalid ? "app-field-shake" : ""
+                      }`}
                       placeholder={lang === "fr" ? "Ex : dev_alice" : "e.g. dev_alice"}
                     />
                   </div>
@@ -565,17 +606,10 @@ export function SessionPlayerClient({
                     </div>
                   ) : null}
 
-                  {authError ? (
-                    <div className="rounded-xl p-3 border border-[var(--color-red)] bg-[var(--color-red-bg)] text-xs font-mono text-[var(--color-red)]">
-                      {authError}
-                    </div>
-                  ) : null}
-
                   <button
                     type="button"
-                    disabled={
-                      startingSession || !canPlaySession || !activeName.trim()
-                    }
+                    disabled={startingSession || !canPlaySession}
+                    aria-busy={startingSession || undefined}
                     onClick={() => void handleStartSessionRun()}
                     className="arcade-btn arcade-btn-primary h-11 px-6 text-[0.95rem] w-full"
                   >
@@ -586,8 +620,8 @@ export function SessionPlayerClient({
                         : "Preparing..."
                       : attemptsUsed >= maxAttempts
                         ? lang === "fr"
-                          ? "Nombre max d'essais atteint"
-                          : "Maximum attempts reached"
+                          ? "Limite atteinte"
+                          : "Limit reached"
                         : lang === "fr"
                           ? `Démarrer (${game.durationLabel})`
                           : `Start (${game.durationLabel})`}
@@ -631,22 +665,18 @@ export function SessionPlayerClient({
                 </p>
               </div>
 
-              {!isSolo ? (
+              {!isSolo && (saveState === "saving" || myRank) ? (
                 <div className="w-full arcade-card p-3.5 text-sm">
                   {saveState === "saving" ? (
                     <span className="font-mono text-[var(--text-muted)]">
                       {lang === "fr"
                         ? "Envoi au classement..."
-                        : "Saving to live leaderboard..."}
-                    </span>
-                  ) : saveState === "error" ? (
-                    <span className="font-mono text-[var(--color-red)]">
-                      {saveMessage}
+                        : "Saving to leaderboard..."}
                     </span>
                   ) : (
-                    <span className="font-mono text-[var(--color-green)]">
-                      {saveMessage}
-                      {myRank ? ` | Rank #${myRank}` : ""}
+                    <span className="font-mono text-[var(--color-cyan)]">
+                      {lang === "fr" ? `Rang #${myRank}` : `Rank #${myRank}`} /{" "}
+                      {leaderboard.length}
                     </span>
                   )}
                 </div>
@@ -670,9 +700,7 @@ export function SessionPlayerClient({
                     className="arcade-btn h-11 px-5 text-sm"
                   >
                     <AppIcon name="trophy" size={16} strokeWidth={2} />
-                    {lang === "fr"
-                      ? "Classement en direct"
-                      : "Live leaderboard"}
+                    {lang === "fr" ? "Classement" : "Leaderboard"}
                   </Link>
                 ) : null}
               </div>

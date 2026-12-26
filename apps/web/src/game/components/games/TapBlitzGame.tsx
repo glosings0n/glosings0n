@@ -96,8 +96,8 @@ export function TapBlitzGame({ lang, onFinish }: MiniGameProps) {
         >
           {taps}
         </div>
-        <span className="text-sm font-semibold tracking-wide uppercase text-[var(--text-secondary)]">
-          {lang === "fr" ? "TAPE ICI ULTRA VITE !" : "TAP HERE FAST!"}
+        <span className="text-sm font-semibold tracking-wide text-[var(--text-secondary)]">
+          {lang === "fr" ? "Tape ici vite !" : "Tap here fast!"}
         </span>
       </button>
     </div>

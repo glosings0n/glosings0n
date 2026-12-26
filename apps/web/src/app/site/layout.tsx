@@ -1,4 +1,5 @@
 import { fontVariables } from "@/lib/fonts";
+import { Toaster } from "@repo/ui";
 import { Analytics } from "@vercel/analytics/next";
 import type { Metadata } from "next";
 import type { ReactNode } from "react";
@@ -268,6 +269,7 @@ export default function RootLayout({ children }: { children: ReactNode }) {
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
         />
         {children}
+        <Toaster />
         <Analytics />
       </body>
     </html>

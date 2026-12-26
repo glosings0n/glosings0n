@@ -33,27 +33,44 @@ import {
   AppIcon,
   AppSelect,
   TechMascotAvatar,
+  toast,
   useStoredLang,
   useStoredTheme,
   type AppSelectOption,
 } from "@repo/ui";
-import { useEffect, useMemo, useState, type FormEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type FormEvent } from "react";
 
 type AdminTab = "sessions" | "games";
+
+interface PendingDelete {
+  kind: "session" | "score";
+  title: string;
+  description: string;
+  onConfirm: () => Promise<void>;
+}
+
+/** Neutralizes leading spreadsheet formula triggers (=, +, -, @, tab, CR) in CSV cells. */
+function csvCell(raw: string): string {
+  const safe = /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
+  return `"${safe.replace(/"/g, '""')}"`;
+}
 
 export function AdminDashboardClient() {
   const [lang, setLang] = useStoredLang("glosings0n_arcade_lang", true);
   const [theme, toggleTheme] = useStoredTheme("glosings0n_arcade_theme");
   const { game: gameBaseUrl, portfolio: portfolioUrl } = useSpaceUrls();
 
+  const langRef = useRef(lang);
+  useEffect(() => {
+    langRef.current = lang;
+  }, [lang]);
+
   const [user, setUser] = useState<AuthUser | null>(null);
   const [authReady, setAuthReady] = useState(false);
   const [authorized, setAuthorized] = useState(false);
-  const [authErrorCode, setAuthErrorCode] = useState<
-    "misconfigured" | "denied" | "network" | null
-  >(null);
-  const [authError, setAuthError] = useState<string | null>(null);
   const [signingIn, setSigningIn] = useState(false);
+  const [pendingDelete, setPendingDelete] = useState<PendingDelete | null>(null);
+  const [confirmingDelete, setConfirmingDelete] = useState(false);
 
   const [tab, setTab] = useState<AdminTab>("sessions");
   const [sessions, setSessions] = useState<ArcadeSession[]>([]);
@@ -69,7 +86,6 @@ export function AdminDashboardClient() {
   const [newCode, setNewCode] = useState("00001");
   const [newMaxAttempts, setNewMaxAttempts] = useState(3);
   const [creating, setCreating] = useState(false);
-  const [formMsg, setFormMsg] = useState<string | null>(null);
 
   // Selected session for QR + Live Leaderboard inspector
   const [selectedSession, setSelectedSession] = useState<ArcadeSession | null>(
@@ -84,6 +100,12 @@ export function AdminDashboardClient() {
   const [manualMascot, setManualMascot] =
     useState<TechMascotId>(DEFAULT_MASCOT_ID);
   const [manualScore, setManualScore] = useState("");
+  const [manualFieldError, setManualFieldError] = useState<
+    "name" | "score" | null
+  >(null);
+  const [manualErrorText, setManualErrorText] = useState("");
+  const manualNameRef = useRef<HTMLInputElement>(null);
+  const manualScoreRef = useRef<HTMLInputElement>(null);
   const [savingManual, setSavingManual] = useState(false);
 
   useEffect(() => {
@@ -113,24 +135,36 @@ export function AdminDashboardClient() {
           if (res.ok) {
             setUser(nextUser);
             setAuthorized(true);
-            setAuthErrorCode(null);
-            setAuthError(null);
+            toast.clearErrors();
           } else if (res.status === 500) {
             await signOutFirebase();
             setUser(null);
             setAuthorized(false);
-            setAuthErrorCode("misconfigured");
+            toast.error(
+              langRef.current === "fr"
+                ? "Configuration administrateur manquante côté serveur."
+                : "Server admin allowlist configuration is missing.",
+            );
           } else {
             await signOutFirebase();
             setUser(null);
             setAuthorized(false);
-            setAuthErrorCode("denied");
+            toast.error(
+              langRef.current === "fr"
+                ? "Accès refusé pour ce compte Google."
+                : "Access denied for this Google account.",
+            );
           }
-        } catch {
+        } catch (err) {
+          console.error("Admin verification error:", err);
           if (!active) return;
           setUser(null);
           setAuthorized(false);
-          setAuthErrorCode("network");
+          toast.error(
+            langRef.current === "fr"
+              ? "Impossible de vérifier la session auprès du serveur."
+              : "Unable to verify session with the server.",
+          );
         } finally {
           if (active) setAuthReady(true);
         }
@@ -174,15 +208,41 @@ export function AdminDashboardClient() {
   }, [authorized, gameBaseUrl, selectedSession]);
 
   const handleGoogleLogin = async () => {
-    setAuthError(null);
-    setAuthErrorCode(null);
+    toast.clearErrors();
     setSigningIn(true);
     try {
       await signInWithGoogle();
     } catch (err) {
-      setAuthError(
-        err instanceof Error ? err.message : "Google Sign-In failed.",
-      );
+      const code =
+        typeof err === "object" && err !== null && "code" in err
+          ? String((err as { code?: unknown }).code ?? "")
+          : "";
+      if (
+        code === "auth/popup-closed-by-user" ||
+        code === "auth/cancelled-popup-request"
+      ) {
+        return;
+      }
+      console.error("Google sign-in failed:", err);
+      if (code === "auth/popup-blocked") {
+        toast.error(
+          lang === "fr"
+            ? "Fenêtre Google bloquée par le navigateur."
+            : "Google sign-in popup was blocked by the browser.",
+        );
+      } else if (code === "auth/network-request-failed") {
+        toast.error(
+          lang === "fr"
+            ? "Hors ligne : vérifie ta connexion internet."
+            : "Offline: check your internet connection.",
+        );
+      } else {
+        toast.error(
+          lang === "fr"
+            ? "Connexion Google impossible pour le moment."
+            : "Google sign-in could not be completed.",
+        );
+      }
     } finally {
       setSigningIn(false);
     }
@@ -245,7 +305,7 @@ export function AdminDashboardClient() {
 
   const handleCreateSession = async (e: FormEvent) => {
     e.preventDefault();
-    setFormMsg(null);
+    toast.clearErrors();
     setCreating(true);
     try {
       const code = normalizeSessionCode(newCode) || (await getNextSequentialCode(newGameSlug));
@@ -260,14 +320,17 @@ export function AdminDashboardClient() {
       setNewEventName("");
       const nextSuggested = await getNextSequentialCode(newGameSlug);
       setNewCode(nextSuggested);
-      setFormMsg(
+      toast.success(
         lang === "fr"
           ? `Session #${created.sessionCode} créée.`
           : `Session #${created.sessionCode} created.`,
       );
     } catch (err) {
-      setFormMsg(
-        err instanceof Error ? err.message : "Failed to create session.",
+      console.error("Create session error:", err);
+      toast.error(
+        lang === "fr"
+          ? "Impossible de créer la session."
+          : "Could not create the session.",
       );
     } finally {
       setCreating(false);
@@ -278,37 +341,168 @@ export function AdminDashboardClient() {
     const next = enabledGames.includes(slug)
       ? enabledGames.filter((s) => s !== slug)
       : [...enabledGames, slug];
-    if (next.length === 0) return;
+    if (next.length === 0) {
+      toast.warning(
+        lang === "fr"
+          ? "Au moins un jeu doit rester actif."
+          : "At least one game must stay active.",
+      );
+      return;
+    }
     setEnabledGames(next);
-    await updateArcadeConfig({ enabledGames: next });
-  };
-
-  const handleStatusChange = async (s: ArcadeSession, status: SessionStatus) => {
-    await updateArcadeSession(s.id, { status });
-    if (selectedSession?.id === s.id) {
-      setSelectedSession({ ...s, status });
+    try {
+      await updateArcadeConfig({ enabledGames: next });
+      toast.success(
+        lang === "fr" ? "Catalogue mis à jour." : "Game catalog updated.",
+      );
+    } catch (err) {
+      console.error("Update catalog error:", err);
+      toast.error(
+        lang === "fr"
+          ? "Impossible de mettre à jour le catalogue."
+          : "Could not update the game catalog.",
+      );
     }
   };
 
-  const handleDeleteSession = async (s: ArcadeSession) => {
-    await deleteArcadeSession(s.id);
-    if (selectedSession?.id === s.id) {
-      setSelectedSession(null);
+  const handleStatusChange = async (s: ArcadeSession, status: SessionStatus) => {
+    try {
+      await updateArcadeSession(s.id, { status });
+      if (selectedSession?.id === s.id) {
+        setSelectedSession({ ...s, status });
+      }
+      toast.success(
+        status === "active"
+          ? lang === "fr"
+            ? `Session #${s.sessionCode} ouverte.`
+            : `Session #${s.sessionCode} is active.`
+          : status === "paused"
+            ? lang === "fr"
+              ? `Session #${s.sessionCode} mise en pause.`
+              : `Session #${s.sessionCode} paused.`
+            : lang === "fr"
+              ? `Session #${s.sessionCode} archivée.`
+              : `Session #${s.sessionCode} archived.`,
+      );
+    } catch (err) {
+      console.error("Status change error:", err);
+      toast.error(
+        lang === "fr"
+          ? "Impossible de modifier le statut."
+          : "Could not update session status.",
+      );
+    }
+  };
+
+  const requestDeleteSession = (s: ArcadeSession) => {
+    setPendingDelete({
+      kind: "session",
+      title:
+        lang === "fr"
+          ? `Supprimer la session #${s.sessionCode}`
+          : `Delete session #${s.sessionCode}`,
+      description:
+        lang === "fr"
+          ? `La session "${s.eventName}" et son classement seront supprimés définitivement.`
+          : `Session "${s.eventName}" and its leaderboard will be permanently removed.`,
+      onConfirm: async () => {
+        await deleteArcadeSession(s.id);
+        if (selectedSession?.id === s.id) {
+          setSelectedSession(null);
+        }
+        toast.success(
+          lang === "fr"
+            ? `Session #${s.sessionCode} supprimée.`
+            : `Session #${s.sessionCode} deleted.`,
+        );
+      },
+    });
+  };
+
+  const requestDeleteScore = (sessionId: string, entry: PlayerScoreEntry) => {
+    setPendingDelete({
+      kind: "score",
+      title:
+        lang === "fr"
+          ? `Supprimer le score de ${entry.displayName}`
+          : `Delete score for ${entry.displayName}`,
+      description:
+        lang === "fr"
+          ? "Ce score sera retiré définitivement du classement de la session."
+          : "This score will be permanently removed from the session leaderboard.",
+      onConfirm: async () => {
+        await deletePlayerScore(sessionId, entry.uid);
+        toast.success(
+          lang === "fr"
+            ? `Score de ${entry.displayName} supprimé.`
+            : `Removed score for ${entry.displayName}.`,
+        );
+      },
+    });
+  };
+
+  const confirmPendingDelete = async () => {
+    if (!pendingDelete) return;
+    setConfirmingDelete(true);
+    try {
+      await pendingDelete.onConfirm();
+      setPendingDelete(null);
+    } catch (err) {
+      console.error("Delete action failed:", err);
+      toast.error(
+        lang === "fr"
+          ? "Suppression impossible pour le moment."
+          : "Deletion could not be completed.",
+      );
+    } finally {
+      setConfirmingDelete(false);
     }
   };
 
   const handleCopy = async (key: string, text: string) => {
-    await navigator.clipboard.writeText(text);
-    setCopiedId(key);
-    setTimeout(() => setCopiedId(null), 1600);
+    try {
+      await navigator.clipboard.writeText(text);
+      setCopiedId(key);
+      toast.success(lang === "fr" ? "Lien copié." : "Link copied.");
+      setTimeout(() => setCopiedId(null), 1600);
+    } catch (err) {
+      console.error("Clipboard copy error:", err);
+      toast.error(
+        lang === "fr"
+          ? "Copie refusée par le navigateur."
+          : "Clipboard access was blocked by the browser.",
+      );
+    }
   };
 
   const handleRecordManualScore = async (e: FormEvent) => {
     e.preventDefault();
-    if (!selectedSession || !manualName.trim() || !manualScore.trim()) return;
+    toast.clearErrors();
+    if (!selectedSession) return;
+    if (!manualName.trim()) {
+      const msg =
+        lang === "fr" ? "Pseudo : champ requis." : "Username: required field.";
+      setManualFieldError("name");
+      setManualErrorText(msg);
+      manualNameRef.current?.focus();
+      toast.error(msg);
+      return;
+    }
     const numeric = Number(manualScore);
-    if (!Number.isFinite(numeric) || numeric < 0) return;
+    if (!manualScore.trim() || !Number.isFinite(numeric) || numeric < 0) {
+      const msg =
+        lang === "fr"
+          ? "Score : entre un nombre positif."
+          : "Score: enter a positive number.";
+      setManualFieldError("score");
+      setManualErrorText(msg);
+      manualScoreRef.current?.focus();
+      toast.error(msg);
+      return;
+    }
 
+    setManualFieldError(null);
+    setManualErrorText("");
     setSavingManual(true);
     try {
       await adminRecordPlayerScore({
@@ -317,8 +511,20 @@ export function AdminDashboardClient() {
         mascot: manualMascot,
         score: numeric,
       });
+      toast.success(
+        lang === "fr"
+          ? `Score enregistré pour ${manualName.trim()}.`
+          : `Score saved for ${manualName.trim()}.`,
+      );
       setManualName("");
       setManualScore("");
+    } catch (err) {
+      console.error("Manual score save error:", err);
+      toast.error(
+        lang === "fr"
+          ? "Impossible d'enregistrer le score."
+          : "Could not save the score.",
+      );
     } finally {
       setSavingManual(false);
     }
@@ -330,7 +536,7 @@ export function AdminDashboardClient() {
     const rows = selectedScores
       .map(
         (entry, i) =>
-          `${i + 1},"${entry.displayName.replace(/"/g, '""')}","${getTechMascot(entry.mascot).name}",${entry.score},"${entry.metricLabel}",${entry.attempts},"#${selectedSession.sessionCode}"`,
+          `${i + 1},${csvCell(entry.displayName)},${csvCell(getTechMascot(entry.mascot).name)},${entry.score},${csvCell(entry.metricLabel)},${entry.attempts},${csvCell(`#${selectedSession.sessionCode}`)}`,
       )
       .join("\n");
     const blob = new Blob([header + rows], { type: "text/csv;charset=utf-8;" });
@@ -340,6 +546,7 @@ export function AdminDashboardClient() {
     a.download = `${selectedSession.gameSlug}-${selectedSession.sessionCode}-scores.csv`;
     a.click();
     URL.revokeObjectURL(url);
+    toast.success(lang === "fr" ? "Export CSV prêt." : "CSV exported.");
   };
 
   const filteredSessions = sessions.filter((s) => {
@@ -443,24 +650,6 @@ export function AdminDashboardClient() {
                   : "Launch live event sessions, generate room QR codes, and manage real-time leaderboards."}
               </p>
 
-              {authErrorCode || authError ? (
-                <div className="w-full max-w-md rounded-xl px-4 py-3 border border-[var(--color-red)] bg-[var(--color-red-bg)] text-xs font-mono text-[var(--color-red)]">
-                  {authErrorCode === "denied"
-                    ? lang === "fr"
-                      ? "Accès refusé pour ce compte Google."
-                      : "Access denied for this Google account."
-                    : authErrorCode === "misconfigured"
-                      ? lang === "fr"
-                        ? "Configuration administrateur requise côté serveur."
-                        : "Server admin allowlist configuration is missing."
-                      : authErrorCode === "network"
-                        ? lang === "fr"
-                          ? "Impossible de vérifier la session auprès du serveur."
-                          : "Unable to verify session with the server."
-                        : authError}
-                </div>
-              ) : null}
-
               {!authReady ? (
                 <div className="h-12 flex items-center font-mono text-sm text-[var(--text-muted)]">
                   ...
@@ -470,17 +659,18 @@ export function AdminDashboardClient() {
                   <button
                     type="button"
                     disabled={signingIn}
+                    aria-busy={signingIn || undefined}
                     onClick={() => void handleGoogleLogin()}
                     className="admin-btn admin-btn-primary h-13 px-7 text-base font-semibold"
                   >
                     <AppIcon name="google" size={18} strokeWidth={2} />
                     {signingIn
                       ? lang === "fr"
-                        ? "Vérification..."
-                        : "Verifying..."
+                        ? "Connexion..."
+                        : "Signing in..."
                       : lang === "fr"
-                        ? "Se connecter avec Google"
-                        : "Sign in with Google"}
+                        ? "Connexion Google"
+                        : "Google login"}
                   </button>
                 </div>
               )}
@@ -631,7 +821,7 @@ export function AdminDashboardClient() {
                     className="grid grid-cols-1 md:grid-cols-12 gap-3 items-end"
                   >
                     <div className="md:col-span-3 flex flex-col gap-1">
-                      <label className="font-mono text-xs text-[var(--text-muted)] uppercase">
+                      <label className="font-mono text-xs text-[var(--text-muted)]">
                         {lang === "fr" ? "Jeu" : "Game"}
                       </label>
                       <AppSelect
@@ -645,8 +835,8 @@ export function AdminDashboardClient() {
                     </div>
 
                     <div className="md:col-span-4 flex flex-col gap-1">
-                      <label className="font-mono text-xs text-[var(--text-muted)] uppercase">
-                        {lang === "fr" ? "Nom de l'événement" : "Event Name"}
+                      <label className="font-mono text-xs text-[var(--text-muted)]">
+                        {lang === "fr" ? "Nom de l'événement" : "Event name"}
                       </label>
                       <input
                         type="text"
@@ -658,8 +848,8 @@ export function AdminDashboardClient() {
                     </div>
 
                     <div className="md:col-span-3 flex flex-col gap-1">
-                      <label className="font-mono text-xs text-[var(--text-muted)] uppercase">
-                        {lang === "fr" ? "Code / Slug URL" : "Session Code"}
+                      <label className="font-mono text-xs text-[var(--text-muted)]">
+                        {lang === "fr" ? "Code / Slug URL" : "Session code"}
                       </label>
                       <div className="flex gap-1.5">
                         <input
@@ -681,8 +871,8 @@ export function AdminDashboardClient() {
                     </div>
 
                     <div className="md:col-span-2 flex flex-col gap-1">
-                      <label className="font-mono text-xs text-[var(--text-muted)] uppercase">
-                        {lang === "fr" ? "Essais max" : "Max Runs"}
+                      <label className="font-mono text-xs text-[var(--text-muted)]">
+                        {lang === "fr" ? "Essais max" : "Max runs"}
                       </label>
                       <AppSelect
                         value={String(newMaxAttempts)}
@@ -700,23 +890,18 @@ export function AdminDashboardClient() {
                       <button
                         type="submit"
                         disabled={creating}
+                        aria-busy={creating || undefined}
                         className="admin-btn admin-btn-primary h-11 px-5 text-sm shrink-0"
                       >
                         <AppIcon name="play" size={16} strokeWidth={2} />
                         {creating
                           ? "..."
                           : lang === "fr"
-                            ? "Créer la session"
-                            : "Launch Session"}
+                            ? "Créer"
+                            : "Launch"}
                       </button>
                     </div>
                   </form>
-
-                  {formMsg ? (
-                    <p className="mt-3 font-mono text-xs text-[var(--color-cyan)]">
-                      {formMsg}
-                    </p>
-                  ) : null}
                 </section>
 
                 {/* Sessions + Inspector Split */}
@@ -778,7 +963,7 @@ export function AdminDashboardClient() {
                                       #{s.sessionCode}
                                     </span>
                                     <span
-                                      className={`font-mono text-[11px] font-bold uppercase px-2 py-0.5 rounded-full border ${
+                                      className={`font-mono text-[11px] font-semibold px-2 py-0.5 rounded-full border ${
                                         s.status === "active"
                                           ? "bg-[var(--color-green-bg)] border-[var(--color-green)] text-[var(--color-green)]"
                                           : s.status === "paused"
@@ -788,9 +973,13 @@ export function AdminDashboardClient() {
                                     >
                                       {s.status === "ended"
                                         ? lang === "fr"
-                                          ? "ARRÊTÉE | ARCHIVÉE"
-                                          : "ENDED | ARCHIVED"
-                                        : s.status}
+                                          ? "Archivée"
+                                          : "Archived"
+                                        : s.status === "active"
+                                          ? "Active"
+                                          : lang === "fr"
+                                            ? "En pause"
+                                            : "Paused"}
                                     </span>
                                   </div>
                                   <h3 className="font-bold text-base mt-1">
@@ -810,9 +999,10 @@ export function AdminDashboardClient() {
                                   </button>
                                   <button
                                     type="button"
-                                    onClick={() => void handleDeleteSession(s)}
+                                    onClick={() => requestDeleteSession(s)}
                                     className="admin-btn h-8 px-2.5 text-xs text-[var(--color-red)]"
                                     title="Delete session"
+                                    aria-label={lang === "fr" ? "Supprimer" : "Delete"}
                                   >
                                     <AppIcon name="trash" size={14} />
                                   </button>
@@ -856,10 +1046,10 @@ export function AdminDashboardClient() {
                                   />
                                   {copiedId === `board-${s.id}`
                                     ? lang === "fr"
-                                      ? "Lien copié"
-                                      : "Copied Board"
+                                      ? "Copié"
+                                      : "Copied"
                                     : lang === "fr"
-                                      ? "Lien Classement"
+                                      ? "Classement"
                                       : "Board URL"}
                                 </button>
                                 <a
@@ -1018,22 +1208,46 @@ export function AdminDashboardClient() {
                         <form
                           onSubmit={(e) => void handleRecordManualScore(e)}
                           className="admin-card p-3 flex flex-col gap-2.5"
+                          noValidate
                         >
-                          <div className="font-mono text-[11px] uppercase text-[var(--text-muted)]">
+                          <div className="font-mono text-[11px] text-[var(--text-muted)]">
                             {lang === "fr"
-                              ? "Enregistrer un participant (username / points)"
-                              : "Record Participant Score"}
+                              ? "Ajouter un participant (pseudo / points)"
+                              : "Record participant score"}
                           </div>
+                          <span id="manual-score-error" className="sr-only-error">
+                            {manualErrorText}
+                          </span>
                           <div className="grid grid-cols-1 sm:grid-cols-12 gap-2">
                             <input
+                              ref={manualNameRef}
                               type="text"
                               value={manualName}
-                              onChange={(e) => setManualName(e.target.value)}
+                              aria-invalid={
+                                manualFieldError === "name" || undefined
+                              }
+                              aria-describedby={
+                                manualFieldError === "name"
+                                  ? "manual-score-error"
+                                  : undefined
+                              }
+                              onChange={(e) => {
+                                setManualName(e.target.value);
+                                if (manualFieldError === "name" && e.target.value.trim()) {
+                                  setManualFieldError(null);
+                                  setManualErrorText("");
+                                  toast.clearErrors();
+                                }
+                              }}
                               maxLength={40}
                               placeholder={
-                                lang === "fr" ? "Username" : "Username"
+                                lang === "fr" ? "Pseudo" : "Username"
                               }
-                              className="admin-input h-9 text-xs sm:col-span-5"
+                              className={`admin-input h-9 text-xs sm:col-span-5 ${
+                                manualFieldError === "name"
+                                  ? "app-field-shake"
+                                  : ""
+                              }`}
                             />
                             <div className="sm:col-span-4">
                               <AppSelect
@@ -1044,22 +1258,39 @@ export function AdminDashboardClient() {
                               />
                             </div>
                             <input
+                              ref={manualScoreRef}
                               type="number"
                               min={0}
                               max={1000000}
                               value={manualScore}
-                              onChange={(e) => setManualScore(e.target.value)}
+                              aria-invalid={
+                                manualFieldError === "score" || undefined
+                              }
+                              aria-describedby={
+                                manualFieldError === "score"
+                                  ? "manual-score-error"
+                                  : undefined
+                              }
+                              onChange={(e) => {
+                                setManualScore(e.target.value);
+                                if (manualFieldError === "score" && e.target.value.trim()) {
+                                  setManualFieldError(null);
+                                  setManualErrorText("");
+                                  toast.clearErrors();
+                                }
+                              }}
                               placeholder={lang === "fr" ? "Points" : "Score"}
-                              className="admin-input h-9 text-xs font-mono sm:col-span-3"
+                              className={`admin-input h-9 text-xs font-mono sm:col-span-3 ${
+                                manualFieldError === "score"
+                                  ? "app-field-shake"
+                                  : ""
+                              }`}
                             />
                           </div>
                           <button
                             type="submit"
-                            disabled={
-                              savingManual ||
-                              !manualName.trim() ||
-                              !manualScore.trim()
-                            }
+                            disabled={savingManual}
+                            aria-busy={savingManual || undefined}
                             className="admin-btn admin-btn-primary h-8 px-3 text-xs self-end"
                           >
                             <AppIcon name="add" size={13} />
@@ -1067,12 +1298,12 @@ export function AdminDashboardClient() {
                               ? "..."
                               : lang === "fr"
                                 ? "Enregistrer"
-                                : "Save Score"}
+                                : "Save"}
                           </button>
                         </form>
 
                         <div className="flex flex-col gap-2">
-                          <div className="font-mono text-xs uppercase text-[var(--text-muted)]">
+                          <div className="font-mono text-xs text-[var(--text-muted)]">
                             {lang === "fr"
                               ? `Scores (${selectedScores.length}) | Session #${selectedSession.sessionCode}`
                               : `Scores (${selectedScores.length}) | Session #${selectedSession.sessionCode}`}
@@ -1115,13 +1346,14 @@ export function AdminDashboardClient() {
                                   <button
                                     type="button"
                                     onClick={() =>
-                                      void deletePlayerScore(
+                                      requestDeleteScore(
                                         selectedSession.id,
-                                        entry.uid,
+                                        entry,
                                       )
                                     }
                                     className="text-[var(--text-muted)] hover:text-[var(--color-red)]"
                                     title="Remove score"
+                                    aria-label={lang === "fr" ? "Supprimer" : "Delete"}
                                   >
                                     <AppIcon name="trash" size={13} />
                                   </button>
@@ -1169,13 +1401,19 @@ export function AdminDashboardClient() {
                           onClick={() =>
                             void handleToggleGameEnabled(game.slug)
                           }
-                          className={`font-mono text-xs font-bold px-2.5 py-1 rounded-full border ${
+                          className={`font-mono text-xs font-semibold px-2.5 py-1 rounded-full border ${
                             isEnabled
                               ? "bg-[var(--color-green-bg)] border-[var(--color-green)] text-[var(--color-green)]"
                               : "bg-[var(--bg-tertiary)] border-[var(--border-color)] text-[var(--text-muted)]"
                           }`}
                         >
-                          {isEnabled ? "ON" : "OFF"}
+                          {isEnabled
+                            ? lang === "fr"
+                              ? "Actif"
+                              : "Active"
+                            : lang === "fr"
+                              ? "Inactif"
+                              : "Off"}
                         </button>
                       </div>
 
@@ -1194,7 +1432,7 @@ export function AdminDashboardClient() {
                           className="admin-btn admin-btn-primary h-9 px-3 text-xs flex-1"
                         >
                           <AppIcon name="add" size={14} />
-                          {lang === "fr" ? "Nouvelle session" : "New Session"}
+                          {lang === "fr" ? "Créer" : "New"}
                         </button>
                         <button
                           type="button"
@@ -1214,6 +1452,54 @@ export function AdminDashboardClient() {
             )}
           </div>
       </main>
+
+      {pendingDelete ? (
+        <div
+          className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/65"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="confirm-delete-title"
+          onClick={() => {
+            if (!confirmingDelete) setPendingDelete(null);
+          }}
+        >
+          <div
+            className="admin-surface w-full max-w-md p-6 flex flex-col gap-4"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <h2 id="confirm-delete-title" className="text-lg font-semibold">
+              {pendingDelete.title}
+            </h2>
+            <p className="text-sm text-[var(--text-secondary)] leading-relaxed">
+              {pendingDelete.description}
+            </p>
+            <div className="flex justify-end gap-2 pt-2">
+              <button
+                type="button"
+                disabled={confirmingDelete}
+                onClick={() => setPendingDelete(null)}
+                className="admin-btn h-10 px-4 text-sm"
+              >
+                {lang === "fr" ? "Annuler" : "Cancel"}
+              </button>
+              <button
+                type="button"
+                disabled={confirmingDelete}
+                aria-busy={confirmingDelete || undefined}
+                onClick={() => void confirmPendingDelete()}
+                className="admin-btn h-10 px-4 text-sm bg-[var(--color-red)] border-[var(--color-red)] text-white"
+              >
+                <AppIcon name="trash" size={15} />
+                {confirmingDelete
+                  ? "..."
+                  : lang === "fr"
+                    ? "Supprimer"
+                    : "Delete"}
+              </button>
+            </div>
+          </div>
+        </div>
+      ) : null}
     </div>
   );
 }

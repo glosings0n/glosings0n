@@ -130,7 +130,7 @@ export const PORTFOLIO_TRANSLATIONS: Record<PortfolioLang, PortfolioCopy> = {
     block4Videos: "Vidéos",
     block4Codelabs: "Codelabs",
     block4Arcade: "Arcade",
-    blockLinkMore: "En savoir plus",
+    blockLinkMore: "Voir plus",
     contactTitle: "Restons en contact",
     contactSubtitle:
       "Démarrons un projet ou discutons d'une intervention lors de votre prochain événement tech.",
