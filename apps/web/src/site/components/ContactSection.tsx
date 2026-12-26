@@ -1,6 +1,5 @@
 "use client";
 
-import { useSpaceUrls } from "@/lib/urls";
 import { AppIcon, MusanTekWordmark } from "@repo/ui";
 import { AppConfig } from "@/site/data/config";
 import type { PortfolioCopy } from "@/site/data/translations";
@@ -12,8 +11,6 @@ interface ContactSectionProps {
 }
 
 export function ContactSection({ copy, currentYear }: ContactSectionProps) {
-  const { codelab: codelabsHref, game: arcadeHref } = useSpaceUrls();
-
   return (
     <section className="contact-section" id="contact">
       <div className="contact-container">
@@ -92,12 +89,6 @@ export function ContactSection({ copy, currentYear }: ContactSectionProps) {
           </p>
 
           <nav className="footer-links" aria-label={copy.footerEcosystemLabel}>
-            <a href={codelabsHref} className="footer-link">
-              Codelabs
-            </a>
-            <a href={arcadeHref} className="footer-link">
-              Arcade
-            </a>
             <a
               href={AppConfig.links.musanTek}
               target="_blank"
