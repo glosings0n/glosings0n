@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   title: "glosings0n Codelabs | Hands-On Engineering Guides by Georges Byona",
   description:
     "Interactive, bilingual (EN/FR) production-grade engineering codelabs by Georges Byona (@glosings0n / @losingson), Founder of MusanTek & Founder of FlutterFire Summer Camp. Deep-dive guides on On-Device AI, Flutter, Google Gemma, LiteRT-LM, Genkit Dart, Firebase AI Logic, and Agentic Coding with MCP.",
-  authors: [{ name: "Georges Byona", url: "https://glosings0n.dev" }],
+  authors: [{ name: "Georges Byona", url: "https://www.glosings0n.dev" }],
   robots: {
     index: true,
     follow: true,

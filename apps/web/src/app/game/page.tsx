@@ -1,15 +1,22 @@
 import { ARCADE_GAMES } from "@repo/arcade";
 import { ArcadeHubClient } from "@/game/components/ArcadeHubClient";
+import type { Metadata } from "next";
+
+export const metadata: Metadata = {
+  alternates: {
+    canonical: "https://game.glosings0n.dev",
+  },
+};
 
 const arcadeJsonLd = {
   "@context": "https://schema.org",
   "@graph": [
     {
       "@type": "Person",
-      "@id": "https://glosings0n.dev/#person",
+      "@id": "https://www.glosings0n.dev/#person",
       name: "Georges Byona",
       alternateName: ["glosings0n", "@glosings0n"],
-      url: "https://glosings0n.dev",
+      url: "https://www.glosings0n.dev",
       sameAs: [
         "https://github.com/glosings0n",
         "https://linkedin.com/in/glosings0n",
@@ -29,21 +36,21 @@ const arcadeJsonLd = {
       url: "https://game.glosings0n.dev",
       name: "glosings0n Arcade",
       inLanguage: ["en", "fr"],
-      publisher: { "@id": "https://glosings0n.dev/#person" },
-      isPartOf: { "@id": "https://glosings0n.dev/#website" },
+      publisher: { "@id": "https://www.glosings0n.dev/#person" },
+      isPartOf: { "@id": "https://www.glosings0n.dev/#website" },
     },
     {
       "@type": "CollectionPage",
       "@id": "https://game.glosings0n.dev/#collection",
       url: "https://game.glosings0n.dev",
       name: "glosings0n Arcade | Interactive Tech Session Warm-Up Games",
-      author: { "@id": "https://glosings0n.dev/#person" },
+      author: { "@id": "https://www.glosings0n.dev/#person" },
       hasPart: ARCADE_GAMES.map((g) => ({
         "@type": "VideoGame",
         name: g.titleEn,
         description: g.taglineEn,
         url: `https://game.glosings0n.dev/${g.slug}/solo`,
-        author: { "@id": "https://glosings0n.dev/#person" },
+        author: { "@id": "https://www.glosings0n.dev/#person" },
       })),
     },
   ],

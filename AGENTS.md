@@ -45,7 +45,7 @@ These rules are mandatory across all web, codelab, slide, documentation, and app
   - **FlutterFire Summer Camp Brand Wordmark:** In HTML, always write `<span class="ffsc-brand"><span class="brand-bold">FlutterFire Summer</span> <span class="brand-regular">Camp</span></span>` (`FlutterFire Summer` in bold `700`, `Camp` in regular `400`).
 - **Single-Project Vercel Architecture & Domain Routing (`apps/web`):**
   - The entire platform runs as a **single Next.js app in `apps/web`** deployed as **one Vercel project** (Root Directory: `apps/web`) with all domains attached:
-    - `glosings0n.dev` (and `www.glosings0n.dev`) -> `src/app/site` (Portfolio; local: `http://localhost:3000`)
+    - `www.glosings0n.dev` (canonical; apex `glosings0n.dev` redirects 308 to `www.glosings0n.dev`) -> `src/app/site` (Portfolio; local: `http://localhost:3000`)
     - `codelab.glosings0n.dev` -> `src/app/codelab` (Codelabs hub at `/` and `/<session-slug>`, never `/codelabs/`; local: `http://codelab.localhost:3000`)
     - `game.glosings0n.dev` -> `src/app/game` (Arcade hub and game sessions; local: `http://game.localhost:3000`)
     - `gh.glosings0n.dev` -> `src/app/admin` (Private Studio Admin Console, non-indexable with `disallow: /` and `X-Robots-Tag: noindex, nofollow`; local: `http://gh.localhost:3000`)

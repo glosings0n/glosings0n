@@ -166,9 +166,9 @@ export const CODELAB_CATALOG: CodelabSummary[] = [
       "Web App Dashboard",
     ],
     titleEn:
-      "Automation with Google Apps Script Workshop | GDG - Google Workspace Training",
+      "Automation with Google Apps Script Workshop - GDG Google Workspace Training",
     titleFr:
-      "Workshop automatisation avec Google Apps Script | GDG - Formation Google Workspace",
+      "Workshop automatisation avec Google Apps Script - GDG Formation Google Workspace",
     summaryEn:
       "Conceived for Day 5 of the intensive Google Workspace masterclass delivered across GDG Afrique Francophone, GDG Pointe-Noire, and GDG on Campus CUEA. Build 8 interconnected automations across Gmail, Forms, Sheets, People API CRM, Slides vector e-certificates, Calendar API v3 Google Meet office hours, Docs, and XSS-safe Web Apps.",
     summaryFr:
@@ -190,6 +190,11 @@ export const CODELAB_CATALOG: CodelabSummary[] = [
     copyrightYear: 2026,
   },
 ];
+
+export const LATEST_CODELAB_MODIFIED = CODELAB_CATALOG.reduce(
+  (latest, item) => (item.dateModified > latest ? item.dateModified : latest),
+  "2026-10-28",
+);
 
 export function getCodelabBySlug(slug: string): CodelabSummary | undefined {
   return CODELAB_CATALOG.find((item) => item.slug === slug);

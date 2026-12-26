@@ -5,7 +5,7 @@ import { spaceOf, type Space } from "@/proxy";
 const ROBOTS_BY_SPACE: Record<Space, MetadataRoute.Robots> = {
   site: {
     rules: { userAgent: "*", allow: "/" },
-    sitemap: "https://glosings0n.dev/sitemap.xml",
+    sitemap: "https://www.glosings0n.dev/sitemap.xml",
   },
   codelab: {
     rules: { userAgent: "*", allow: "/" },

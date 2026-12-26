@@ -1,7 +1,7 @@
 export const AppConfig = {
   email: "glosings0n.dev@gmail.com",
   links: {
-    portfolio: "https://glosings0n.dev",
+    portfolio: "https://www.glosings0n.dev",
     codelabs: "https://codelab.glosings0n.dev",
     arcade: "https://game.glosings0n.dev",
     musanTek: "https://www.musantek.com",

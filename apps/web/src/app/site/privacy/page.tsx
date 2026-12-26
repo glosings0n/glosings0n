@@ -7,7 +7,7 @@ export const metadata: Metadata = {
   description:
     "Official Privacy Policy for glosings0n.dev, codelab.glosings0n.dev, and game.glosings0n.dev, detailing Google Sign-In usage, Firebase data handling, retention, and user privacy rights.",
   alternates: {
-    canonical: "https://glosings0n.dev/privacy",
+    canonical: "https://www.glosings0n.dev/privacy",
   },
   robots: {
     index: true,
@@ -47,7 +47,7 @@ export default function PrivacyPolicyPage() {
               (&quot;we&quot;, &quot;our&quot;, or &quot;us&quot;) collects,
               uses, stores, and protects information when you visit{" "}
               <Link href="/">
-                <code>https://glosings0n.dev</code>
+                <code>https://www.glosings0n.dev</code>
               </Link>
               , browse interactive developer guides on{" "}
               <a
@@ -263,7 +263,7 @@ export default function PrivacyPolicyPage() {
               </a>
               <br />
               Website:{" "}
-              <Link href="/">https://glosings0n.dev</Link>
+              <Link href="/">https://www.glosings0n.dev</Link>
             </p>
             <p>
               We may update this policy periodically to reflect technical or

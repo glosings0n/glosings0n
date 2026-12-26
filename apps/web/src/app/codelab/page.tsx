@@ -1,5 +1,8 @@
 import { CodelabHubClient } from "@/codelab/components/CodelabHubClient";
-import { CODELAB_CATALOG } from "@/codelab/data/catalog";
+import {
+  CODELAB_CATALOG,
+  LATEST_CODELAB_MODIFIED,
+} from "@/codelab/data/catalog";
 import type { Metadata } from "next";
 
 export const metadata: Metadata = {
@@ -57,7 +60,7 @@ export const metadata: Metadata = {
     siteName: "glosings0n Codelabs",
     images: [
       {
-        url: "https://glosings0n.dev/assets/hero.png",
+        url: "https://www.glosings0n.dev/assets/hero.png",
         width: 1200,
         height: 630,
         alt: "Georges Byona | glosings0n Codelabs",
@@ -71,10 +74,10 @@ export const metadata: Metadata = {
     title: "glosings0n Codelabs | Hands-On Engineering Guides by Georges Byona",
     description:
       "Interactive engineering codelabs on On-Device AI, Flutter, Google Gemma, Genkit Dart, Firebase AI Logic, and Agentic Coding by Georges Byona (@glosings0n), Founder @ MusanTek & Founder @ FlutterFire Summer Camp.",
-    images: ["https://glosings0n.dev/assets/hero.png"],
+    images: ["https://www.glosings0n.dev/assets/hero.png"],
   },
   other: {
-    "article:modified_time": "2026-12-03",
+    "article:modified_time": LATEST_CODELAB_MODIFIED,
   },
 };
 
@@ -83,7 +86,7 @@ const hubJsonLd = {
   "@graph": [
     {
       "@type": "Person",
-      "@id": "https://glosings0n.dev/#person",
+      "@id": "https://www.glosings0n.dev/#person",
       name: "Georges Byona",
       additionalName: "Georges Losingson",
       alternateName: [
@@ -99,8 +102,8 @@ const hubJsonLd = {
         "g-losingson",
         "MusanTek",
       ],
-      url: "https://glosings0n.dev",
-      image: "https://glosings0n.dev/assets/hero.png",
+      url: "https://www.glosings0n.dev",
+      image: "https://www.glosings0n.dev/assets/hero.png",
       jobTitle: "Software Engineer & Edge-AI Researcher",
       sameAs: [
         "https://github.com/glosings0n",
@@ -139,7 +142,7 @@ const hubJsonLd = {
       name: "glosings0n Codelabs",
       inLanguage: ["en", "fr"],
       publisher: {
-        "@id": "https://glosings0n.dev/#person",
+        "@id": "https://www.glosings0n.dev/#person",
       },
     },
     {
@@ -147,10 +150,10 @@ const hubJsonLd = {
       "@id": "https://codelab.glosings0n.dev/#collection",
       url: "https://codelab.glosings0n.dev",
       name: "glosings0n Codelabs | Hands-On Engineering Guides by Georges Byona",
-      dateModified: "2026-12-03",
+      dateModified: LATEST_CODELAB_MODIFIED,
       inLanguage: ["en", "fr"],
       author: {
-        "@id": "https://glosings0n.dev/#person",
+        "@id": "https://www.glosings0n.dev/#person",
       },
       hasPart: CODELAB_CATALOG.map((item) => ({
         "@type": "TechArticle",
@@ -159,7 +162,7 @@ const hubJsonLd = {
         datePublished: item.datePublished,
         dateModified: item.dateModified,
         author: {
-          "@id": "https://glosings0n.dev/#person",
+          "@id": "https://www.glosings0n.dev/#person",
         },
       })),
     },

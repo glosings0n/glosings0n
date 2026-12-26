@@ -10,7 +10,7 @@ export interface SpaceUrls {
 }
 
 export const PROD_SPACE_URLS: SpaceUrls = {
-  portfolio: "https://glosings0n.dev",
+  portfolio: "https://www.glosings0n.dev",
   codelab: "https://codelab.glosings0n.dev",
   game: "https://game.glosings0n.dev",
   admin: "https://gh.glosings0n.dev",

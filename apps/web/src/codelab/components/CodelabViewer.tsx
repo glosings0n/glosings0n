@@ -160,7 +160,7 @@ export function CodelabViewer({ summary }: CodelabViewerProps) {
                 />
               </strong>{" "}
               <a
-                href="https://glosings0n.dev"
+                href="https://www.glosings0n.dev"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hub-inline-link"
@@ -182,7 +182,7 @@ export function CodelabViewer({ summary }: CodelabViewerProps) {
                 <Bilingual en="Need help:" fr="Un souci :" />
               </strong>{" "}
               <a
-                href="https://glosings0n.dev/#contact"
+                href="https://www.glosings0n.dev/#contact"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="hub-inline-link"
@@ -193,7 +193,7 @@ export function CodelabViewer({ summary }: CodelabViewerProps) {
             <div className="sidebar-copyright">
               &copy; {summary.copyrightYear}{" "}
               <a
-                href="https://glosings0n.dev"
+                href="https://www.glosings0n.dev"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="font-mono hub-footer-link"
@@ -266,7 +266,7 @@ export function CodelabViewer({ summary }: CodelabViewerProps) {
                         API or setup step changed. If you run into an issue or
                         spot a breaking change, feel free to{" "}
                         <a
-                          href="https://glosings0n.dev/#contact"
+                          href="https://www.glosings0n.dev/#contact"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="codelab-url-link"
@@ -292,7 +292,7 @@ export function CodelabViewer({ summary }: CodelabViewerProps) {
                         blocage ou un changement d&apos;API, vous pouvez
                         toujours{" "}
                         <a
-                          href="https://glosings0n.dev/#contact"
+                          href="https://www.glosings0n.dev/#contact"
                           target="_blank"
                           rel="noopener noreferrer"
                           className="codelab-url-link"

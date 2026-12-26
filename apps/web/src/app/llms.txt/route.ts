@@ -9,7 +9,7 @@ Official portfolio of Georges Byona (@glosings0n / @losingson).
 Founder & Software Engineer @ MusanTek | Edge-AI Researcher @ SautiLM, small language models for African languages | Founder @ FlutterFire Summer Camp, 1,000+ participants across French-speaking Africa | Former GDG on Campus UCB Bukavu Lead, 500+ students trained | Offline-first Flutter and on-device AI | Speaker at droidcon, flutterCon, DevFest and Google I/O Extended.
 
 ## Links
-- Portfolio: https://glosings0n.dev
+- Portfolio: https://www.glosings0n.dev
 - Codelabs: https://codelab.glosings0n.dev
 - Arcade: https://game.glosings0n.dev
 - MusanTek: https://www.musantek.com
@@ -17,7 +17,7 @@ Founder & Software Engineer @ MusanTek | Edge-AI Researcher @ SautiLM, small lan
 - FlutterFire Summer Camp: https://flutterfirecamp.dev
 - Hoplavox: https://hoplavox.com
 - Bibuiz: https://bibuiz.com
-- Privacy Policy: https://glosings0n.dev/privacy
+- Privacy Policy: https://www.glosings0n.dev/privacy
 - GitHub: https://github.com/glosings0n
 - LinkedIn: https://linkedin.com/in/glosings0n
 - X / Twitter: https://x.com/glosings0n
@@ -37,12 +37,12 @@ Interactive, bilingual (EN/FR) production-grade engineering codelabs by Georges 
 - https://codelab.glosings0n.dev/apps-script-workspace-automation | Automation with Google Apps Script Workshop | GDG - Google Workspace Training
 
 ## Author & Ecosystem
-- Portfolio: https://glosings0n.dev
+- Portfolio: https://www.glosings0n.dev
 - Arcade: https://game.glosings0n.dev
 - MusanTek: https://www.musantek.com
 - SautiLM: https://sautilm.com
 - FlutterFire Summer Camp: https://flutterfirecamp.dev
-- Privacy Policy: https://glosings0n.dev/privacy
+- Privacy Policy: https://www.glosings0n.dev/privacy
 - GitHub: https://github.com/glosings0n
 `,
   game: `# glosings0n Arcade | Tech Session Warm-Up Games
@@ -62,12 +62,12 @@ Interactive 5s to 15s mobile-first mini-games designed by Georges Byona (@glosin
 - https://game.glosings0n.dev/true-or-glitch/solo | True or Glitch (15s tech quiz)
 
 ## Author & Ecosystem
-- Portfolio: https://glosings0n.dev
+- Portfolio: https://www.glosings0n.dev
 - Codelabs: https://codelab.glosings0n.dev
 - MusanTek: https://www.musantek.com
 - SautiLM: https://sautilm.com
 - FlutterFire Summer Camp: https://flutterfirecamp.dev
-- Privacy Policy: https://glosings0n.dev/privacy
+- Privacy Policy: https://www.glosings0n.dev/privacy
 - GitHub: https://github.com/glosings0n
 `,
 };

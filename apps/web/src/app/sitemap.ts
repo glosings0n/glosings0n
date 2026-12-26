@@ -1,4 +1,7 @@
-import { CODELAB_CATALOG } from "@/codelab/data/catalog";
+import {
+  CODELAB_CATALOG,
+  LATEST_CODELAB_MODIFIED,
+} from "@/codelab/data/catalog";
 import { spaceOf } from "@/proxy";
 import { ARCADE_GAMES } from "@repo/arcade";
 import type { MetadataRoute } from "next";
@@ -14,10 +17,10 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (space === "codelab") {
     return [
       {
-        url: "https://codelab.glosings0n.dev/",
-        lastModified: "2026-12-23",
+        url: "https://codelab.glosings0n.dev",
+        lastModified: LATEST_CODELAB_MODIFIED,
         changeFrequency: "weekly",
-        priority: 0.9,
+        priority: 1.0,
       },
       ...CODELAB_CATALOG.map((item) => ({
         url: `https://codelab.glosings0n.dev/${item.slug}`,
@@ -31,14 +34,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   if (space === "game") {
     return [
       {
-        url: "https://game.glosings0n.dev/",
-        lastModified: "2026-11-22",
+        url: "https://game.glosings0n.dev",
+        lastModified: "2026-12-26",
         changeFrequency: "weekly",
         priority: 1.0,
       },
       ...ARCADE_GAMES.map((g) => ({
         url: `https://game.glosings0n.dev/${g.slug}/solo`,
-        lastModified: "2026-11-22",
+        lastModified: "2026-12-26",
         changeFrequency: "monthly" as const,
         priority: 0.8,
       })),
@@ -47,14 +50,14 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
 
   return [
     {
-      url: "https://glosings0n.dev/",
-      lastModified: "2026-11-30",
+      url: "https://www.glosings0n.dev",
+      lastModified: "2026-12-26",
       changeFrequency: "monthly",
       priority: 1.0,
     },
     {
-      url: "https://glosings0n.dev/privacy",
-      lastModified: "2026-11-30",
+      url: "https://www.glosings0n.dev/privacy",
+      lastModified: "2026-11-22",
       changeFrequency: "yearly",
       priority: 0.3,
     },

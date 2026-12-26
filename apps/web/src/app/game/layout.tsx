@@ -11,13 +11,13 @@ export const metadata: Metadata = {
   title: "glosings0n Arcade | Interactive Tech Session Warm-Up Games",
   description:
     "10 fast, mobile-first warm-up games (5s to 15s) with live event leaderboards by Georges Byona (@glosings0n) for tech talks, Flutter sessions, student workshops, and DevFests.",
-  authors: [{ name: "Georges Byona", url: "https://glosings0n.dev" }],
-  alternates: {
-    canonical: "https://game.glosings0n.dev",
-  },
+  authors: [{ name: "Georges Byona", url: "https://www.glosings0n.dev" }],
   robots: {
     index: true,
     follow: true,
+    "max-image-preview": "large",
+    "max-snippet": -1,
+    "max-video-preview": -1,
   },
   openGraph: {
     title: "glosings0n Arcade | Interactive Tech Session Warm-Up Games",
@@ -28,7 +28,7 @@ export const metadata: Metadata = {
     siteName: "glosings0n Arcade",
     images: [
       {
-        url: "https://glosings0n.dev/assets/hero.png",
+        url: "https://www.glosings0n.dev/assets/hero.png",
         width: 1200,
         height: 630,
         alt: "glosings0n Arcade | Tech Session Warm-Up Games",
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     title: "glosings0n Arcade | Interactive Tech Session Warm-Up Games",
     description:
       "10 fast, mobile-first warm-up games (5s to 15s) with live event leaderboards by Georges Byona (@glosings0n).",
-    images: ["https://glosings0n.dev/assets/hero.png"],
+    images: ["https://www.glosings0n.dev/assets/hero.png"],
   },
   icons: {
     icon: [

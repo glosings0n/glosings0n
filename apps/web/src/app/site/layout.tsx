@@ -6,7 +6,7 @@ import type { ReactNode } from "react";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  metadataBase: new URL("https://glosings0n.dev"),
+  metadataBase: new URL("https://www.glosings0n.dev"),
   title: "Georges Byona (glosings0n) | Founder @ MusanTek, Edge-AI Researcher @ SautiLM",
   description:
     "Official portfolio of Georges Byona (@glosings0n / @losingson): Founder & Software Engineer at MusanTek, Edge-AI Researcher at SautiLM, Founder of the FlutterFire Summer Camp (1,000+ participants), former GDG Lead (500+ students trained) and speaker at droidcon, flutterCon and DevFest.",
@@ -51,24 +51,24 @@ export const metadata: Metadata = {
     "Unsloth",
     "On-Device AI",
   ],
-  authors: [{ name: "Georges Byona", url: "https://glosings0n.dev" }],
+  authors: [{ name: "Georges Byona", url: "https://www.glosings0n.dev" }],
   robots: {
     index: true,
     follow: true,
-  },
-  alternates: {
-    canonical: "https://glosings0n.dev",
+    "max-image-preview": "large",
+    "max-snippet": -1,
+    "max-video-preview": -1,
   },
   openGraph: {
     title: "Georges Byona (glosings0n) | Founder @ MusanTek, Edge-AI Researcher @ SautiLM",
     description:
       "Official portfolio of Georges Byona (@glosings0n / @losingson): Founder & Software Engineer at MusanTek, Edge-AI Researcher at SautiLM, Founder of the FlutterFire Summer Camp (1,000+ participants), former GDG Lead (500+ students trained) and speaker at droidcon, flutterCon and DevFest.",
     type: "profile",
-    url: "https://glosings0n.dev",
+    url: "https://www.glosings0n.dev",
     siteName: "glosings0n Portfolio",
     images: [
       {
-        url: "https://glosings0n.dev/assets/hero.png",
+        url: "https://www.glosings0n.dev/assets/hero.png",
         width: 1200,
         height: 630,
         alt: "Georges Byona - glosings0n",
@@ -82,7 +82,7 @@ export const metadata: Metadata = {
     title: "Georges Byona (glosings0n) | Founder @ MusanTek, Edge-AI Researcher @ SautiLM",
     description:
       "Official portfolio of Georges Byona (@glosings0n / @losingson): Founder & Software Engineer at MusanTek, Edge-AI Researcher at SautiLM, Founder of the FlutterFire Summer Camp (1,000+ participants), former GDG Lead (500+ students trained) and speaker at droidcon, flutterCon and DevFest.",
-    images: ["https://glosings0n.dev/assets/hero.png"],
+    images: ["https://www.glosings0n.dev/assets/hero.png"],
   },
   icons: {
     icon: [
@@ -99,7 +99,7 @@ const jsonLd = {
   "@graph": [
     {
       "@type": "Person",
-      "@id": "https://glosings0n.dev/#person",
+      "@id": "https://www.glosings0n.dev/#person",
       name: "Georges Byona",
       additionalName: "Georges Losingson",
       description:
@@ -125,8 +125,8 @@ const jsonLd = {
         "MusanTek",
         "Musan Tek",
       ],
-      url: "https://glosings0n.dev",
-      image: "https://glosings0n.dev/assets/hero.png",
+      url: "https://www.glosings0n.dev",
+      image: "https://www.glosings0n.dev/assets/hero.png",
       jobTitle: "Founder & Software Engineer, Edge-AI Researcher",
       knowsAbout: [
         "Software Engineering",
@@ -196,11 +196,11 @@ const jsonLd = {
     },
     {
       "@type": "WebSite",
-      "@id": "https://glosings0n.dev/#website",
-      url: "https://glosings0n.dev",
+      "@id": "https://www.glosings0n.dev/#website",
+      url: "https://www.glosings0n.dev",
       name: "glosings0n | Portfolio",
       publisher: {
-        "@id": "https://glosings0n.dev/#person",
+        "@id": "https://www.glosings0n.dev/#person",
       },
       hasPart: [
         {
@@ -224,7 +224,7 @@ const jsonLd = {
       url: "https://hoplavox.com",
       applicationCategory: "EducationalApplication",
       author: {
-        "@id": "https://glosings0n.dev/#person",
+        "@id": "https://www.glosings0n.dev/#person",
       },
       publisher: {
         "@id": "https://www.musantek.com/#organization",
@@ -237,7 +237,7 @@ const jsonLd = {
       url: "https://bibuiz.com",
       applicationCategory: "GameApplication",
       author: {
-        "@id": "https://glosings0n.dev/#person",
+        "@id": "https://www.glosings0n.dev/#person",
       },
       publisher: {
         "@id": "https://www.musantek.com/#organization",
@@ -245,11 +245,11 @@ const jsonLd = {
     },
     {
       "@type": "ProfilePage",
-      "@id": "https://glosings0n.dev/#profile",
-      url: "https://glosings0n.dev",
+      "@id": "https://www.glosings0n.dev/#profile",
+      url: "https://www.glosings0n.dev",
       name: "Georges Byona (glosings0n) Official Profile Page",
       about: {
-        "@id": "https://glosings0n.dev/#person",
+        "@id": "https://www.glosings0n.dev/#person",
       },
     },
   ],

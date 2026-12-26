@@ -24,7 +24,18 @@ export function spaceOf(host: string | null): Space {
 
 /** Single Vercel project, four domains: URL stays clean while Next.js serves the space folder. */
 export function proxy(request: NextRequest) {
-  const space = spaceOf(request.headers.get("host"));
+  const rawHost = (request.headers.get("host") ?? "").toLowerCase().split(":")[0] ?? "";
+
+  // Canonicalize apex glosings0n.dev -> https://www.glosings0n.dev so search engines never index duplicates.
+  if (rawHost === "glosings0n.dev") {
+    const target = new URL(
+      request.nextUrl.pathname + request.nextUrl.search,
+      "https://www.glosings0n.dev",
+    );
+    return NextResponse.redirect(target, 308);
+  }
+
+  const space = spaceOf(rawHost);
   if (space === "site") {
     const cleanPath = request.nextUrl.pathname.replace(/\/+$/, "") || "/";
     const target = SITE_REDIRECTS[cleanPath];
