@@ -578,17 +578,6 @@ h4 {
   gap: 16px;
 }
 
-.privacy-badge {
-  font-family: var(--font-mono);
-  font-size: 0.78rem;
-  font-weight: 600;
-  color: var(--color-cyan);
-  background-color: var(--bg-tertiary);
-  border: 1px solid var(--border-color);
-  padding: 6px 12px;
-  border-radius: 999px;
-}
-
 .privacy-main {
   max-width: 900px;
   margin: 0 auto;

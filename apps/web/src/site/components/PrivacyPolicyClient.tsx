@@ -7,8 +7,6 @@ export function PrivacyPolicyClient() {
   return (
     <LegalPageShell
       active="privacy"
-      badgeEn="Legal & Privacy"
-      badgeFr="Légal et confidentialité"
       titleEn="Privacy Policy"
       titleFr="Politique de confidentialité"
       updatedIso="2026-12-27"

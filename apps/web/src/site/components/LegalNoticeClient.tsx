@@ -8,8 +8,6 @@ export function LegalNoticeClient() {
   return (
     <LegalPageShell
       active="legal"
-      badgeEn="Legal Notice"
-      badgeFr="Mentions légales"
       titleEn="Legal Notice"
       titleFr="Mentions légales"
       updatedIso="2026-12-27"

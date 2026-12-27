@@ -323,22 +323,10 @@ export function ArcadeHubClient() {
               FlutterFire Camp
             </a>
             <a
-              href={`${portfolioHref}/legal`}
-              className="text-[var(--text-secondary)] hover:text-[var(--color-cyan)] transition-colors"
-            >
-              {lang === "fr" ? "Mentions légales" : "Legal"}
-            </a>
-            <a
               href={`${portfolioHref}/privacy`}
               className="text-[var(--text-secondary)] hover:text-[var(--color-cyan)] transition-colors"
             >
               {lang === "fr" ? "Confidentialité" : "Privacy"}
-            </a>
-            <a
-              href={`${portfolioHref}/terms`}
-              className="text-[var(--text-secondary)] hover:text-[var(--color-cyan)] transition-colors"
-            >
-              {lang === "fr" ? "CGU" : "Terms"}
             </a>
           </nav>
         </div>

@@ -159,14 +159,8 @@ export function CodelabHubClient() {
             >
               FlutterFire Camp
             </a>
-            <a href={`${portfolioHref}/legal`} className="hub-footer-link">
-              <Bilingual en="Legal" fr="Mentions légales" />
-            </a>
             <a href={`${portfolioHref}/privacy`} className="hub-footer-link">
               <Bilingual en="Privacy" fr="Confidentialité" />
-            </a>
-            <a href={`${portfolioHref}/terms`} className="hub-footer-link">
-              <Bilingual en="Terms" fr="CGU" />
             </a>
           </nav>
         </div>

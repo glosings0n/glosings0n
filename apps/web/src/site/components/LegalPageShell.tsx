@@ -9,8 +9,6 @@ export type LegalDocKey = "privacy" | "legal" | "terms";
 
 interface LegalPageShellProps {
   active: LegalDocKey;
-  badgeEn: string;
-  badgeFr: string;
   titleEn: string;
   titleFr: string;
   updatedIso: string;
@@ -32,8 +30,6 @@ const NAV_ITEMS: Array<{
 
 export function LegalPageShell({
   active,
-  badgeEn,
-  badgeFr,
   titleEn,
   titleFr,
   updatedIso,
@@ -106,9 +102,6 @@ export function LegalPageShell({
       <main id="main-content" className="privacy-main">
         <article className="privacy-container">
           <div className="privacy-hero">
-            <span className="privacy-badge self-start">
-              {isFr ? badgeFr : badgeEn}
-            </span>
             <h1 className="privacy-title">{isFr ? titleFr : titleEn}</h1>
             <p className="privacy-meta">
               {isFr ? "Dernière mise à jour : " : "Last updated: "}

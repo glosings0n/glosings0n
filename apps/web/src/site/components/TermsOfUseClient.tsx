@@ -7,8 +7,6 @@ export function TermsOfUseClient() {
   return (
     <LegalPageShell
       active="terms"
-      badgeEn="Terms of Use"
-      badgeFr="Conditions générales d'utilisation"
       titleEn="Terms of Use"
       titleFr="Conditions générales d'utilisation"
       updatedIso="2026-12-27"

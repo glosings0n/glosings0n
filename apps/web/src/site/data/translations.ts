@@ -32,9 +32,7 @@ export interface PortfolioCopy {
   blockLinkMore: string;
   contactTitle: string;
   contactSubtitle: string;
-  footerLegal: string;
   footerPrivacy: string;
-  footerTerms: string;
   footerEcosystemLabel: string;
 }
 
@@ -86,9 +84,7 @@ export const PORTFOLIO_TRANSLATIONS: Record<PortfolioLang, PortfolioCopy> = {
     contactTitle: "Let's Keep in Touch",
     contactSubtitle:
       "Let's start a project or discuss a speaking engagement at your next tech event.",
-    footerLegal: "Legal",
     footerPrivacy: "Privacy",
-    footerTerms: "Terms",
     footerEcosystemLabel: "Ecosystem & Projects",
   },
   fr: {
@@ -138,9 +134,7 @@ export const PORTFOLIO_TRANSLATIONS: Record<PortfolioLang, PortfolioCopy> = {
     contactTitle: "Restons en contact",
     contactSubtitle:
       "Démarrons un projet ou discutons d'une intervention lors de votre prochain événement tech.",
-    footerLegal: "Mentions légales",
     footerPrivacy: "Confidentialité",
-    footerTerms: "CGU",
     footerEcosystemLabel: "Écosystème & Projets",
   },
 };

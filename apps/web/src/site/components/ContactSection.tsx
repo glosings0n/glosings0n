@@ -129,14 +129,8 @@ export function ContactSection({ copy, currentYear }: ContactSectionProps) {
             >
               Bibuiz
             </a>
-            <Link href="/legal" className="footer-link">
-              {copy.footerLegal}
-            </Link>
             <Link href="/privacy" className="footer-link">
               {copy.footerPrivacy}
-            </Link>
-            <Link href="/terms" className="footer-link">
-              {copy.footerTerms}
             </Link>
           </nav>
         </div>
