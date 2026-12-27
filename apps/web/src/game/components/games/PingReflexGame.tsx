@@ -16,6 +16,7 @@ export function PingReflexGame({ lang, onFinish }: MiniGameProps) {
 
   const readyAtRef = useRef<number>(0);
   const timerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const stepTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const onFinishRef = useRef(onFinish);
 
   useEffect(() => {
@@ -40,6 +41,7 @@ export function PingReflexGame({ lang, onFinish }: MiniGameProps) {
     }, delay);
     return () => {
       if (timerRef.current) clearTimeout(timerRef.current);
+      if (stepTimerRef.current) clearTimeout(stepTimerRef.current);
     };
   }, []);
 
@@ -61,7 +63,7 @@ export function PingReflexGame({ lang, onFinish }: MiniGameProps) {
 
     if (nextRound) {
       setPhase("result");
-      setTimeout(() => {
+      stepTimerRef.current = setTimeout(() => {
         setRoundIdx((r) => r + 1);
         scheduleRound();
       }, 650);
@@ -72,7 +74,7 @@ export function PingReflexGame({ lang, onFinish }: MiniGameProps) {
     if (phase === "waiting") {
       if (timerRef.current) clearTimeout(timerRef.current);
       setPhase("early");
-      setTimeout(() => {
+      stepTimerRef.current = setTimeout(() => {
         recordRound(500, true);
       }, 500);
       return;
@@ -115,13 +117,21 @@ export function PingReflexGame({ lang, onFinish }: MiniGameProps) {
           e.preventDefault();
           handleTap();
         }}
+        onKeyDown={(e) => {
+          if (e.code === "Space" || e.code === "Enter") {
+            e.preventDefault();
+            handleTap();
+          }
+        }}
         className={`tap-zone touch-none w-full h-[clamp(220px,42dvh,300px)] rounded-2xl border-2 flex flex-col items-center justify-center gap-3 transition-colors ${panelClass}`}
       >
         <AppIcon name="target" size={38} strokeWidth={1.8} />
         <div className="font-mono text-2xl sm:text-3xl font-extrabold">
-          {phase === "waiting" && "WAITING..."}
-          {phase === "ready" && "200 OK | TAP NOW!"}
-          {phase === "early" && "400 BAD REQUEST (+500ms)"}
+          {phase === "waiting" &&
+            (lang === "fr" ? "En attente..." : "Waiting...")}
+          {phase === "ready" &&
+            (lang === "fr" ? "200 OK | Tape !" : "200 OK | Tap now!")}
+          {phase === "early" && "400 Bad Request (+500 ms)"}
           {phase === "result" && `${lastMs} ms`}
         </div>
         <span className="text-sm text-[var(--text-secondary)]">
@@ -131,8 +141,8 @@ export function PingReflexGame({ lang, onFinish }: MiniGameProps) {
               : "Hold on until it turns green..."
             : phase === "ready"
               ? lang === "fr"
-                ? "MAINTENANT !"
-                : "TAP NOW!"
+                ? "Maintenant !"
+                : "Tap now!"
               : ""}
         </span>
       </button>

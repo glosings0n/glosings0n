@@ -3,10 +3,10 @@
 @font-face {
   font-family: 'JetBrainsMonoDigits';
   font-style: normal;
-  font-weight: 300 900;
+  font-weight: 300 800;
   font-display: swap;
   src: local('JetBrains Mono'), local('JetBrainsMono-Regular'),
-       url('https://fonts.gstatic.com/s/jetbrainsmono/v24/tDbY2o-flEEny0FZhsfKu5WU4zr3E_BX0PnT8RD8yKxjPQ.ttf') format('truetype');
+       url('/fonts/jetbrains-mono-digits.woff2') format('woff2');
   unicode-range: U+0030-0039, U+002B;
 }
 
@@ -166,6 +166,32 @@ label[for] {
 button:disabled,
 [aria-disabled="true"] {
   cursor: default;
+}
+
+/* Visible keyboard focus ring (WCAG 2.1 AA) */
+:focus-visible {
+  outline: 2px solid var(--color-cyan);
+  outline-offset: 2px;
+}
+
+/* Skip-to-content link */
+.skip-link {
+  position: fixed;
+  top: -100px;
+  left: 16px;
+  z-index: 10000;
+  padding: 10px 16px;
+  border-radius: 10px;
+  background-color: var(--color-cyan);
+  color: var(--text-on-accent);
+  font-family: var(--font-family);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.skip-link:focus-visible {
+  top: 16px;
 }
 
 /* Single-line button labels on every viewport */

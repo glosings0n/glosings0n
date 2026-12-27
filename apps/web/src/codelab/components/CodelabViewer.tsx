@@ -139,13 +139,19 @@ export function CodelabViewer({ summary }: CodelabViewerProps) {
                   key={item.index}
                   className={`step-nav-item${isActive ? " active" : ""}${isCompleted ? " completed" : ""}`}
                   data-step={item.index}
-                  onClick={() => goToStep(item.index)}
                 >
-                  <span className="step-num">{item.index + 1}</span>
-                  <span className="step-nav-title">
-                    <Bilingual en={item.titleEn} fr={item.titleFr} />
-                  </span>
-                  <span className="step-nav-time">{item.time}</span>
+                  <button
+                    type="button"
+                    className="step-nav-btn"
+                    aria-current={isActive ? "step" : undefined}
+                    onClick={() => goToStep(item.index)}
+                  >
+                    <span className="step-num">{item.index + 1}</span>
+                    <span className="step-nav-title">
+                      <Bilingual en={item.titleEn} fr={item.titleFr} />
+                    </span>
+                    <span className="step-nav-time">{item.time}</span>
+                  </button>
                 </li>
               );
             })}
@@ -204,12 +210,13 @@ export function CodelabViewer({ summary }: CodelabViewerProps) {
           </div>
         </aside>
 
-        <main className="codelab-main" ref={mainRef}>
+        <main id="main-content" className="codelab-main" ref={mainRef}>
           <div className="codelab-content-wrapper">
             {steps.map((step) => {
               const StepBody = step.render;
               const isActive = step.index === currentStepIndex;
               const isLast = step.index === stepCount - 1;
+              const StepHeadingTag = isActive ? "h1" : "h2";
               return (
                 <article
                   key={step.index}
@@ -218,9 +225,9 @@ export function CodelabViewer({ summary }: CodelabViewerProps) {
                   data-duration={step.duration}
                 >
                   <div className="step-header">
-                    <h1 className="step-title">
+                    <StepHeadingTag className="step-title">
                       <Bilingual en={step.titleEn} fr={step.titleFr} />
-                    </h1>
+                    </StepHeadingTag>
                     <div className="step-meta">
                       <span>
                         <Bilingual en={step.stepMetaEn} fr={step.stepMetaFr} />

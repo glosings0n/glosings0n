@@ -14,6 +14,7 @@ export function ExactTimerGame({ lang, onFinish }: MiniGameProps) {
 
   const startRef = useRef<number | null>(null);
   const stoppedRef = useRef(false);
+  const finishTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
   const onFinishRef = useRef(onFinish);
   useEffect(() => {
     onFinishRef.current = onFinish;
@@ -27,7 +28,7 @@ export function ExactTimerGame({ lang, onFinish }: MiniGameProps) {
 
     const delta = Math.round(Math.abs(finalMs - TARGET_MS));
     const secStr = (finalMs / 1000).toFixed(3);
-    setTimeout(() => {
+    finishTimerRef.current = setTimeout(() => {
       onFinishRef.current({
         score: delta,
         meta: { deltaMs: delta },
@@ -48,7 +49,10 @@ export function ExactTimerGame({ lang, onFinish }: MiniGameProps) {
         finalize(AUTO_TIMEOUT_MS);
       }
     }, 20);
-    return () => clearInterval(interval);
+    return () => {
+      clearInterval(interval);
+      if (finishTimerRef.current) clearTimeout(finishTimerRef.current);
+    };
   }, []);
 
   const handleStop = () => {
@@ -89,11 +93,17 @@ export function ExactTimerGame({ lang, onFinish }: MiniGameProps) {
           e.preventDefault();
           handleStop();
         }}
+        onKeyDown={(e) => {
+          if (e.code === "Space" || e.code === "Enter") {
+            e.preventDefault();
+            handleStop();
+          }
+        }}
         className="tap-zone touch-none w-full h-[clamp(140px,28dvh,200px)] rounded-2xl border-2 border-[var(--color-cyan)] bg-[var(--color-cyan-tint)] flex flex-col items-center justify-center gap-2 text-[var(--color-cyan)] active:scale-[0.98] transition-transform"
       >
         <AppIcon name="stop" size={36} strokeWidth={2} />
         <span className="font-mono text-2xl font-extrabold">
-          {lang === "fr" ? "STOP À 5.000s" : "STOP AT 5.000s"}
+          {lang === "fr" ? "Stop à 5.000s" : "Stop at 5.000s"}
         </span>
       </button>
     </div>

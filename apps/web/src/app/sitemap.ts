@@ -35,13 +35,13 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     return [
       {
         url: "https://game.glosings0n.dev",
-        lastModified: "2026-12-26",
+        lastModified: "2026-12-27",
         changeFrequency: "weekly",
         priority: 1.0,
       },
       ...ARCADE_GAMES.map((g) => ({
         url: `https://game.glosings0n.dev/${g.slug}/solo`,
-        lastModified: "2026-12-26",
+        lastModified: "2026-12-27",
         changeFrequency: "monthly" as const,
         priority: 0.8,
       })),
@@ -51,13 +51,25 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   return [
     {
       url: "https://www.glosings0n.dev",
-      lastModified: "2026-12-26",
+      lastModified: "2026-12-27",
       changeFrequency: "monthly",
       priority: 1.0,
     },
     {
+      url: "https://www.glosings0n.dev/legal",
+      lastModified: "2026-12-27",
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
+    {
       url: "https://www.glosings0n.dev/privacy",
-      lastModified: "2026-11-22",
+      lastModified: "2026-12-27",
+      changeFrequency: "yearly",
+      priority: 0.3,
+    },
+    {
+      url: "https://www.glosings0n.dev/terms",
+      lastModified: "2026-12-27",
       changeFrequency: "yearly",
       priority: 0.3,
     },

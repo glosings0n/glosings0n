@@ -117,6 +117,12 @@ export function BugSquashGame({ lang, onFinish }: MiniGameProps) {
               e.preventDefault();
               handleCellTap(idx);
             }}
+            onKeyDown={(e) => {
+              if (e.code === "Space" || e.code === "Enter") {
+                e.preventDefault();
+                handleCellTap(idx);
+              }
+            }}
             className={`tap-zone h-20 sm:h-26 rounded-xl border-2 flex flex-col items-center justify-center gap-1.5 transition-colors active:scale-95 ${
               cell.kind === "bug"
                 ? "border-[var(--color-red)] bg-[var(--color-red-bg)] text-[var(--color-red)]"
@@ -128,15 +134,15 @@ export function BugSquashGame({ lang, onFinish }: MiniGameProps) {
             {cell.kind === "bug" ? (
               <>
                 <AppIcon name="bug" size={24} strokeWidth={2} />
-                <span className="font-mono text-xs font-bold">BUG +100</span>
+                <span className="font-mono text-xs font-bold">Bug +100</span>
               </>
             ) : cell.kind === "prod" ? (
               <>
                 <AppIcon name="shield" size={24} strokeWidth={2} />
-                <span className="font-mono text-xs font-bold">PROD OK</span>
+                <span className="font-mono text-xs font-bold">Prod OK</span>
               </>
             ) : (
-              <span className="font-mono text-xs opacity-40">NODE {idx + 1}</span>
+              <span className="font-mono text-xs opacity-40">Node {idx + 1}</span>
             )}
           </button>
         ))}
@@ -144,8 +150,8 @@ export function BugSquashGame({ lang, onFinish }: MiniGameProps) {
 
       <p className="text-xs text-[var(--text-muted)] text-center">
         {lang === "fr"
-          ? "Écrase les BUG rouges (+100). Ne touche jamais PROD OK (-120)."
-          : "Squash red BUG nodes (+100). Never tap green PROD OK (-120)."}
+          ? "Écrase les Bug rouges (+100). Ne touche jamais Prod OK (-120)."
+          : "Squash red Bug nodes (+100). Never tap green Prod OK (-120)."}
       </p>
     </div>
   );

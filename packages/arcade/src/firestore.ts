@@ -1,8 +1,10 @@
 import {
   collection,
   deleteDoc,
+  deleteField,
   doc,
   getDocs,
+  limit,
   onSnapshot,
   orderBy,
   query,
@@ -10,6 +12,8 @@ import {
   serverTimestamp,
   setDoc,
   updateDoc,
+  where,
+  writeBatch,
   type Timestamp,
 } from "firebase/firestore";
 import { getFirestoreDb } from "./firebase";
@@ -26,7 +30,6 @@ export interface ArcadeSession {
   status: SessionStatus;
   sortOrder: GameSortOrder;
   maxAttemptsPerPlayer: number;
-  createdByEmail: string;
   createdAt?: Timestamp | null;
   updatedAt?: Timestamp | null;
 }
@@ -47,6 +50,7 @@ export interface PlayerScoreEntry {
   metricLabel: string;
   attempts: number;
   meta?: ScoreMeta;
+  createdAt?: Timestamp | null;
   updatedAt?: Timestamp | null;
 }
 
@@ -55,12 +59,57 @@ export interface ArcadeConfigDoc {
   featuredSessionId: string | null;
 }
 
+export function getScoreBounds(gameSlug: string): { min: number; max: number } {
+  switch (gameSlug) {
+    case "tap-blitz":
+      return { min: 0, max: 250 };
+    case "ping-reflex":
+      return { min: 50, max: 5000 };
+    case "exact-timer":
+      return { min: 0, max: 10000 };
+    case "dash-climb":
+      return { min: 0, max: 3000 };
+    default:
+      return { min: 0, max: 25000 };
+  }
+}
+
+function sanitizeTextField(raw: string, maxLen: number, fallback: string): string {
+  const clean = raw
+    .replace(/[\r\n\t]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, maxLen);
+  return clean || fallback;
+}
+
+function sanitizeMeta(meta?: ScoreMeta): ScoreMeta {
+  if (!meta) return {};
+  const clean: ScoreMeta = {};
+  if (typeof meta.accuracy === "number" && Number.isFinite(meta.accuracy)) {
+    clean.accuracy = Math.max(0, Math.min(100, Math.round(meta.accuracy)));
+  }
+  if (typeof meta.streak === "number" && Number.isFinite(meta.streak)) {
+    clean.streak = Math.max(0, Math.min(1000, Math.round(meta.streak)));
+  }
+  if (typeof meta.deltaMs === "number" && Number.isFinite(meta.deltaMs)) {
+    clean.deltaMs = Math.max(0, Math.min(20000, Math.round(meta.deltaMs)));
+  }
+  if (typeof meta.tapsPerSec === "number" && Number.isFinite(meta.tapsPerSec)) {
+    clean.tapsPerSec = Math.max(
+      0,
+      Math.min(100, Number(meta.tapsPerSec.toFixed(1))),
+    );
+  }
+  return clean;
+}
+
 export function normalizeSessionCode(raw: string): string {
   return raw
     .trim()
     .toLowerCase()
     .replace(/[^a-z0-9-_]+/g, "-")
-    .replace(/^-+|-+$/g, "")
+    .replace(/^[^a-z0-9]+|-+$/g, "")
     .slice(0, 60);
 }
 
@@ -88,16 +137,41 @@ export function subscribeSession(
   );
 }
 
+export function subscribePlayerScore(
+  gameSlug: string,
+  sessionCode: string,
+  uid: string,
+  callback: (entry: PlayerScoreEntry | null, error?: Error) => void,
+): () => void {
+  const db = getFirestoreDb();
+  const id = buildSessionId(gameSlug, sessionCode);
+  return onSnapshot(
+    doc(db, "sessions", id, "scores", uid),
+    (snap) => {
+      if (!snap.exists()) {
+        callback(null);
+        return;
+      }
+      callback({
+        uid: snap.id,
+        ...(snap.data() as Omit<PlayerScoreEntry, "uid">),
+      });
+    },
+    (err) => callback(null, err),
+  );
+}
+
 export function subscribeSessionLeaderboard(
   gameSlug: string,
   sessionCode: string,
   sortOrder: GameSortOrder,
   callback: (entries: PlayerScoreEntry[], error?: Error) => void,
+  maxEntries = 100,
 ): () => void {
   const db = getFirestoreDb();
   const id = buildSessionId(gameSlug, sessionCode);
   const scoresRef = collection(db, "sessions", id, "scores");
-  const q = query(scoresRef, orderBy("score", sortOrder));
+  const q = query(scoresRef, orderBy("score", sortOrder), limit(maxEntries));
 
   return onSnapshot(
     q,
@@ -114,9 +188,14 @@ export function subscribeSessionLeaderboard(
 
 export function subscribeAllSessions(
   callback: (sessions: ArcadeSession[], error?: Error) => void,
+  maxSessions = 200,
 ): () => void {
   const db = getFirestoreDb();
-  const q = query(collection(db, "sessions"), orderBy("createdAt", "desc"));
+  const q = query(
+    collection(db, "sessions"),
+    orderBy("createdAt", "desc"),
+    limit(maxSessions),
+  );
   return onSnapshot(
     q,
     (snap) => {
@@ -131,7 +210,7 @@ export function subscribeAllSessions(
 }
 
 export function subscribeArcadeConfig(
-  callback: (config: ArcadeConfigDoc | null) => void,
+  callback: (config: ArcadeConfigDoc | null, error?: Error) => void,
 ): () => void {
   const db = getFirestoreDb();
   return onSnapshot(
@@ -143,17 +222,23 @@ export function subscribeArcadeConfig(
       }
       callback(snap.data() as ArcadeConfigDoc);
     },
-    () => callback(null),
+    (err) => callback(null, err),
   );
 }
 
 export async function getNextSequentialCode(gameSlug: string): Promise<string> {
   const db = getFirestoreDb();
-  const snap = await getDocs(collection(db, "sessions"));
+  const snap = await getDocs(
+    query(
+      collection(db, "sessions"),
+      where("gameSlug", "==", gameSlug),
+      limit(200),
+    ),
+  );
   let maxNum = 0;
   for (const d of snap.docs) {
     const data = d.data() as Partial<ArcadeSession>;
-    if (data.gameSlug === gameSlug && data.sessionCode && /^\d+$/.test(data.sessionCode)) {
+    if (data.sessionCode && /^\d+$/.test(data.sessionCode)) {
       const val = parseInt(data.sessionCode, 10);
       if (val > maxNum) maxNum = val;
     }
@@ -166,7 +251,6 @@ export async function createArcadeSession(input: {
   sessionCode: string;
   eventName: string;
   maxAttemptsPerPlayer: number;
-  createdByEmail?: string;
 }): Promise<ArcadeSession> {
   const game = getArcadeGame(input.gameSlug);
   if (!game) {
@@ -180,22 +264,44 @@ export async function createArcadeSession(input: {
 
   const id = buildSessionId(game.slug, normalizedCode);
   const db = getFirestoreDb();
+  const sessionRef = doc(db, "sessions", id);
+  const cleanEventName = sanitizeTextField(
+    input.eventName,
+    100,
+    `Session ${normalizedCode}`,
+  );
+  const maxAttempts = Math.min(
+    10,
+    Math.max(1, Math.round(input.maxAttemptsPerPlayer)),
+  );
+
   const payload = {
     gameSlug: game.slug,
     sessionCode: normalizedCode,
-    eventName: input.eventName.trim().slice(0, 100) || `Session ${normalizedCode}`,
+    eventName: cleanEventName,
     status: "active" as SessionStatus,
     sortOrder: game.sortOrder,
-    maxAttemptsPerPlayer: Math.min(10, Math.max(1, Math.round(input.maxAttemptsPerPlayer))),
-    createdByEmail: (input.createdByEmail || "").trim().toLowerCase(),
+    maxAttemptsPerPlayer: maxAttempts,
     createdAt: serverTimestamp(),
     updatedAt: serverTimestamp(),
   };
 
-  await setDoc(doc(db, "sessions", id), payload);
+  await runTransaction(db, async (tx) => {
+    const existing = await tx.get(sessionRef);
+    if (existing.exists()) {
+      throw new Error("SESSION_ALREADY_EXISTS");
+    }
+    tx.set(sessionRef, payload);
+  });
+
   return {
     id,
-    ...payload,
+    gameSlug: game.slug,
+    sessionCode: normalizedCode,
+    eventName: cleanEventName,
+    status: "active",
+    sortOrder: game.sortOrder,
+    maxAttemptsPerPlayer: maxAttempts,
     createdAt: null,
     updatedAt: null,
   };
@@ -203,19 +309,38 @@ export async function createArcadeSession(input: {
 
 export async function updateArcadeSession(
   sessionId: string,
-  patch: Partial<Pick<ArcadeSession, "status" | "eventName" | "maxAttemptsPerPlayer">>,
+  patch: Partial<
+    Pick<ArcadeSession, "status" | "eventName" | "maxAttemptsPerPlayer">
+  >,
 ): Promise<void> {
   const db = getFirestoreDb();
-  await updateDoc(doc(db, "sessions", sessionId), {
+  const nextPatch: Record<string, unknown> = {
     ...patch,
+    createdByEmail: deleteField(),
     updatedAt: serverTimestamp(),
-  });
+  };
+  if (typeof patch.eventName === "string") {
+    nextPatch.eventName = sanitizeTextField(patch.eventName, 100, "Session");
+  }
+  await updateDoc(doc(db, "sessions", sessionId), nextPatch);
 }
 
 export async function deleteArcadeSession(sessionId: string): Promise<void> {
   const db = getFirestoreDb();
-  const scoresSnap = await getDocs(collection(db, "sessions", sessionId, "scores"));
-  await Promise.all(scoresSnap.docs.map((d) => deleteDoc(d.ref)));
+  const scoresRef = collection(db, "sessions", sessionId, "scores");
+
+  // Delete scores in bounded batches of 450 to respect Firestore's 500-op batch limit.
+  while (true) {
+    const snap = await getDocs(query(scoresRef, limit(450)));
+    if (snap.empty) break;
+    const batch = writeBatch(db);
+    for (const d of snap.docs) {
+      batch.delete(d.ref);
+    }
+    await batch.commit();
+    if (snap.size < 450) break;
+  }
+
   await deleteDoc(doc(db, "sessions", sessionId));
 }
 
@@ -247,7 +372,6 @@ export async function submitPlayerScore(input: {
   uid: string;
   displayName: string;
   mascot?: string | null;
-  photoURL: string | null;
   score: number;
   meta?: ScoreMeta;
 }): Promise<{ savedScore: number; attempts: number; improved: boolean }> {
@@ -260,9 +384,14 @@ export async function submitPlayerScore(input: {
   const sessionId = buildSessionId(input.gameSlug, input.sessionCode);
   const sessionRef = doc(db, "sessions", sessionId);
   const scoreRef = doc(db, "sessions", sessionId, "scores", input.uid);
-  const cleanName = input.displayName.trim().slice(0, 40) || "Player";
+  const cleanName = sanitizeTextField(input.displayName, 40, "Player");
   const mascot = normalizeMascotId(input.mascot);
-  const clampedScore = Math.max(0, Math.min(1000000, Math.round(input.score)));
+  const bounds = getScoreBounds(game.slug);
+  const clampedScore = Math.max(
+    bounds.min,
+    Math.min(bounds.max, Math.round(input.score)),
+  );
+  const cleanMeta = sanitizeMeta(input.meta);
 
   return runTransaction(db, async (tx) => {
     const sessionSnap = await tx.get(sessionRef);
@@ -281,11 +410,12 @@ export async function submitPlayerScore(input: {
         uid: input.uid,
         displayName: cleanName,
         mascot,
-        photoURL: input.photoURL,
+        photoURL: null,
         score: clampedScore,
         metricLabel,
         attempts: 1,
-        meta: input.meta ?? {},
+        meta: cleanMeta,
+        createdAt: serverTimestamp(),
         updatedAt: serverTimestamp(),
       });
       return { savedScore: clampedScore, attempts: 1, improved: true };
@@ -308,11 +438,11 @@ export async function submitPlayerScore(input: {
     tx.update(scoreRef, {
       displayName: cleanName,
       mascot,
-      photoURL: input.photoURL,
+      photoURL: null,
       score: bestScore,
       metricLabel,
       attempts: nextAttempts,
-      meta: isBetter ? (input.meta ?? {}) : (existing.meta ?? {}),
+      meta: isBetter ? cleanMeta : sanitizeMeta(existing.meta),
       updatedAt: serverTimestamp(),
     });
 
@@ -330,14 +460,19 @@ export async function adminRecordPlayerScore(input: {
   if (!game) {
     throw new Error(`Unknown game slug: ${input.session.gameSlug}`);
   }
-  const cleanName = input.displayName.trim().slice(0, 40) || "Player";
+  const cleanName = sanitizeTextField(input.displayName, 40, "Player");
   const mascot = normalizeMascotId(input.mascot);
-  const clampedScore = Math.max(0, Math.min(1000000, Math.round(input.score)));
-  const slugPart = cleanName
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/^-+|-+$/g, "")
-    .slice(0, 24) || "player";
+  const bounds = getScoreBounds(game.slug);
+  const clampedScore = Math.max(
+    bounds.min,
+    Math.min(bounds.max, Math.round(input.score)),
+  );
+  const slugPart =
+    cleanName
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-+|-+$/g, "")
+      .slice(0, 24) || "player";
   const entryId = `manual_${slugPart}_${Date.now().toString(36)}`;
   const db = getFirestoreDb();
 

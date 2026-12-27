@@ -74,13 +74,11 @@ export function ArcadeTopbar({
               onClick={() => void signOutFirebase()}
               className="arcade-btn h-9 px-3 text-xs font-mono"
               title={
-                lang === "fr"
-                  ? `Déconnecter (${user.displayName || user.email || "Google"})`
-                  : `Sign out (${user.displayName || user.email || "Google"})`
+                lang === "fr" ? "Déconnecter le compte" : "Sign out"
               }
             >
               <span className="hidden sm:inline max-w-[120px] truncate">
-                {user.displayName || user.email}
+                {user.displayName || (lang === "fr" ? "Compte" : "Account")}
               </span>
               <AppIcon name="logout" size={15} strokeWidth={2} />
             </button>

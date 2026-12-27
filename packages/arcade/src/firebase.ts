@@ -1,5 +1,10 @@
 import { getApp, getApps, initializeApp, type FirebaseApp } from "firebase/app";
 import {
+  initializeAppCheck,
+  ReCaptchaV3Provider,
+  type AppCheck,
+} from "firebase/app-check";
+import {
   getAuth,
   GoogleAuthProvider,
   onAuthStateChanged,
@@ -31,8 +36,22 @@ const firebaseConfig = {
     "1:1042780748428:web:c56eb129b93b92d4f299a9",
 };
 
+let appCheckInstance: AppCheck | null = null;
+
+function ensureAppCheck(app: FirebaseApp): void {
+  if (appCheckInstance || typeof window === "undefined") return;
+  const siteKey = process.env.NEXT_PUBLIC_FIREBASE_APPCHECK_SITE_KEY?.trim();
+  if (!siteKey) return;
+  appCheckInstance = initializeAppCheck(app, {
+    provider: new ReCaptchaV3Provider(siteKey),
+    isTokenAutoRefreshEnabled: true,
+  });
+}
+
 export function getFirebaseApp(): FirebaseApp {
-  return getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
+  const app = getApps().length > 0 ? getApp() : initializeApp(firebaseConfig);
+  ensureAppCheck(app);
+  return app;
 }
 
 export function getFirebaseAuth(): Auth {

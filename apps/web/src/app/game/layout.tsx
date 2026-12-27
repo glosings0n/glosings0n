@@ -22,13 +22,13 @@ export const metadata: Metadata = {
   openGraph: {
     title: "glosings0n Arcade | Interactive Tech Session Warm-Up Games",
     description:
-      "Scan, sign in with Google in one tap, play 5s to 15s reflex & focus games, and climb the live session leaderboard.",
+      "Scan an event QR code, pick a username and mascot, play 5s to 15s warm-up games, and climb the live session leaderboard.",
     type: "website",
     url: "https://game.glosings0n.dev",
     siteName: "glosings0n Arcade",
     images: [
       {
-        url: "https://www.glosings0n.dev/assets/hero.png",
+        url: "https://www.glosings0n.dev/assets/og-image.jpg",
         width: 1200,
         height: 630,
         alt: "glosings0n Arcade | Tech Session Warm-Up Games",
@@ -42,7 +42,7 @@ export const metadata: Metadata = {
     title: "glosings0n Arcade | Interactive Tech Session Warm-Up Games",
     description:
       "10 fast, mobile-first warm-up games (5s to 15s) with live event leaderboards by Georges Byona (@glosings0n).",
-    images: ["https://www.glosings0n.dev/assets/hero.png"],
+    images: ["https://www.glosings0n.dev/assets/og-image.jpg"],
   },
   icons: {
     icon: [
@@ -68,6 +68,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: initPrefsScript }} />
       </head>
       <body suppressHydrationWarning>
+        <a href="#main-content" className="skip-link">
+          Skip to content
+        </a>
         <ArcadeSettingsProvider>{children}</ArcadeSettingsProvider>
         <Toaster />
         <Analytics />

@@ -9,7 +9,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.glosings0n.dev"),
   title: "Georges Byona (glosings0n) | Founder @ MusanTek, Edge-AI Researcher @ SautiLM",
   description:
-    "Official portfolio of Georges Byona (@glosings0n / @losingson): Founder & Software Engineer at MusanTek, Edge-AI Researcher at SautiLM, Founder of the FlutterFire Summer Camp (1,000+ participants), former GDG Lead (500+ students trained) and speaker at droidcon, flutterCon and DevFest.",
+    "Portfolio of Georges Byona (@glosings0n): Founder & Software Engineer at MusanTek, Edge-AI Researcher at SautiLM, Founder of FlutterFire Summer Camp.",
   keywords: [
     "Georges Byona",
     "Georges Losingson",
@@ -62,13 +62,13 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Georges Byona (glosings0n) | Founder @ MusanTek, Edge-AI Researcher @ SautiLM",
     description:
-      "Official portfolio of Georges Byona (@glosings0n / @losingson): Founder & Software Engineer at MusanTek, Edge-AI Researcher at SautiLM, Founder of the FlutterFire Summer Camp (1,000+ participants), former GDG Lead (500+ students trained) and speaker at droidcon, flutterCon and DevFest.",
+      "Portfolio of Georges Byona (@glosings0n): Founder & Software Engineer at MusanTek, Edge-AI Researcher at SautiLM, Founder of FlutterFire Summer Camp.",
     type: "profile",
     url: "https://www.glosings0n.dev",
     siteName: "glosings0n Portfolio",
     images: [
       {
-        url: "https://www.glosings0n.dev/assets/hero.png",
+        url: "https://www.glosings0n.dev/assets/og-image.jpg",
         width: 1200,
         height: 630,
         alt: "Georges Byona - glosings0n",
@@ -81,8 +81,8 @@ export const metadata: Metadata = {
     creator: "@glosings0n",
     title: "Georges Byona (glosings0n) | Founder @ MusanTek, Edge-AI Researcher @ SautiLM",
     description:
-      "Official portfolio of Georges Byona (@glosings0n / @losingson): Founder & Software Engineer at MusanTek, Edge-AI Researcher at SautiLM, Founder of the FlutterFire Summer Camp (1,000+ participants), former GDG Lead (500+ students trained) and speaker at droidcon, flutterCon and DevFest.",
-    images: ["https://www.glosings0n.dev/assets/hero.png"],
+      "Portfolio of Georges Byona (@glosings0n): Founder & Software Engineer at MusanTek, Edge-AI Researcher at SautiLM, Founder of FlutterFire Summer Camp.",
+    images: ["https://www.glosings0n.dev/assets/og-image.jpg"],
   },
   icons: {
     icon: [
@@ -122,11 +122,9 @@ const jsonLd = {
         "losing",
         "losingson",
         "Losing",
-        "MusanTek",
-        "Musan Tek",
       ],
       url: "https://www.glosings0n.dev",
-      image: "https://www.glosings0n.dev/assets/hero.png",
+      image: "https://www.glosings0n.dev/assets/hero.jpg",
       jobTitle: "Founder & Software Engineer, Edge-AI Researcher",
       knowsAbout: [
         "Software Engineering",
@@ -255,6 +253,8 @@ const jsonLd = {
   ],
 };
 
+const initSiteLangScript = `(function(){try{var l=localStorage.getItem('glosings0n_lang');if(l!=='en'&&l!=='fr'){l=(navigator.language||'en').toLowerCase().indexOf('fr')===0?'fr':'en';}document.documentElement.setAttribute('lang',l);}catch(e){}})();`;
+
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html
@@ -263,7 +263,13 @@ export default function RootLayout({ children }: { children: ReactNode }) {
       className={fontVariables}
       suppressHydrationWarning
     >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: initSiteLangScript }} />
+      </head>
       <body suppressHydrationWarning>
+        <a href="#main-content" className="skip-link">
+          Skip to content
+        </a>
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}

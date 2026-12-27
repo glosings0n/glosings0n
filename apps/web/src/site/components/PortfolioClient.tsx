@@ -97,7 +97,7 @@ export function PortfolioClient() {
         onNavigateHash={navigateHash}
         onNavigateHome={navigateHome}
       />
-      <main>
+      <main id="main-content">
         <HeroSection copy={copy} onNavigateHash={navigateHash} />
         <AchievementsSection copy={copy} />
         <ContactSection copy={copy} currentYear={currentYear} />

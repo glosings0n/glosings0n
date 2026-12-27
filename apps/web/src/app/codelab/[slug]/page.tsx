@@ -33,7 +33,7 @@ export async function generateMetadata(context: {
       authors: ["https://www.glosings0n.dev"],
       images: [
         {
-          url: "https://www.glosings0n.dev/assets/hero.png",
+          url: "https://www.glosings0n.dev/assets/og-image.jpg",
           width: 1200,
           height: 630,
           alt: `${item.headerTitleEn} | Georges Byona (@glosings0n)`,
@@ -46,7 +46,7 @@ export async function generateMetadata(context: {
       creator: "@glosings0n",
       title: item.headerTitleEn,
       description: item.summaryEn,
-      images: ["https://www.glosings0n.dev/assets/hero.png"],
+      images: ["https://www.glosings0n.dev/assets/og-image.jpg"],
     },
   };
 }
@@ -80,10 +80,9 @@ export default async function CodelabDetailPage(context: {
           "Losings0n",
           "@losingson",
           "g-losingson",
-          "MusanTek",
         ],
         url: "https://www.glosings0n.dev",
-        image: "https://www.glosings0n.dev/assets/hero.png",
+        image: "https://www.glosings0n.dev/assets/hero.jpg",
         jobTitle: "Software Engineer & Edge-AI Researcher",
         sameAs: [
           "https://github.com/glosings0n",
@@ -122,16 +121,16 @@ export default async function CodelabDetailPage(context: {
         name: item.titleEn,
         description: item.summaryEn,
         url,
-        image: "https://www.glosings0n.dev/assets/hero.png",
+        image: "https://www.glosings0n.dev/assets/og-image.jpg",
         datePublished: item.datePublished,
         dateModified: item.dateModified,
-        inLanguage: "en",
+        inLanguage: ["en", "fr"],
         learningResourceType: "Codelab",
         author: {
           "@id": "https://www.glosings0n.dev/#person",
         },
         publisher: {
-          "@id": "https://www.musantek.com/#organization",
+          "@id": "https://www.glosings0n.dev/#person",
         },
         isPartOf: {
           "@id": "https://codelab.glosings0n.dev/#website",

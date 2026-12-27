@@ -11,9 +11,12 @@ export default function SiteNotFound() {
   return (
     <NotFoundView
       spaceLabel="glosings0n.dev"
-      heading="Page not found"
-      message="This address does not exist on glosings0n.dev."
-      actionLabel="Home"
+      headingEn="Page not found"
+      headingFr="Page introuvable"
+      messageEn="This address does not exist on glosings0n.dev."
+      messageFr="Cette adresse n'existe pas sur glosings0n.dev."
+      actionLabelEn="Home"
+      actionLabelFr="Accueil"
     />
   );
 }

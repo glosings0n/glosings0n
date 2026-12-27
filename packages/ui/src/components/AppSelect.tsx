@@ -95,7 +95,7 @@ export function AppSelect<T extends string = string>({
         onClick={() => {
           if (!disabled) setOpen((prev) => !prev);
         }}
-        className={`w-full h-11 px-3.5 rounded-[10px] border bg-[var(--bg-primary)] text-[var(--text-primary)] flex items-center justify-between gap-2.5 text-left transition-colors focus:outline-none ${
+        className={`w-full h-11 px-3.5 rounded-[10px] border bg-[var(--bg-primary)] text-[var(--text-primary)] flex items-center justify-between gap-2.5 text-left transition-colors ${
           open
             ? "border-[var(--color-cyan)]"
             : "border-[var(--border-color)] hover:border-[var(--color-cyan)]"

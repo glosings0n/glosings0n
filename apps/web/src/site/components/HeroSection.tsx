@@ -12,7 +12,15 @@ interface HeroSectionProps {
 export function HeroSection({ copy, onNavigateHash }: HeroSectionProps) {
   return (
     <section className="hero-section" id="home">
-      <img src={heroImg.src} alt="Glosingson" className="hero-bg-img" />
+      <img
+        src={heroImg.src}
+        alt="Georges Byona"
+        width={1024}
+        height={1024}
+        fetchPriority="high"
+        decoding="async"
+        className="hero-bg-img"
+      />
       <div className="hero-overlay" />
 
       <div className="hero-container">

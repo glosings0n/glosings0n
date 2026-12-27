@@ -125,6 +125,12 @@ export function SyntaxSpotterGame({ lang, onFinish }: MiniGameProps) {
               e.preventDefault();
               handlePick(idx);
             }}
+            onKeyDown={(e) => {
+              if (e.code === "Space" || e.code === "Enter") {
+                e.preventDefault();
+                handlePick(idx);
+              }
+            }}
             className="tap-zone h-16 sm:h-20 rounded-xl border border-[var(--border-color)] bg-[var(--bg-tertiary)] hover:border-[var(--color-cyan)] font-mono text-sm sm:text-base font-semibold text-[var(--text-primary)] active:scale-95 transition-transform"
           >
             {token}

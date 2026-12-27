@@ -60,7 +60,7 @@ export const metadata: Metadata = {
     siteName: "glosings0n Codelabs",
     images: [
       {
-        url: "https://www.glosings0n.dev/assets/hero.png",
+        url: "https://www.glosings0n.dev/assets/og-image.jpg",
         width: 1200,
         height: 630,
         alt: "Georges Byona | glosings0n Codelabs",
@@ -73,8 +73,8 @@ export const metadata: Metadata = {
     creator: "@glosings0n",
     title: "glosings0n Codelabs | Hands-On Engineering Guides by Georges Byona",
     description:
-      "Interactive engineering codelabs on On-Device AI, Flutter, Google Gemma, Genkit Dart, Firebase AI Logic, and Agentic Coding by Georges Byona (@glosings0n), Founder @ MusanTek & Founder @ FlutterFire Summer Camp.",
-    images: ["https://www.glosings0n.dev/assets/hero.png"],
+      "Interactive engineering codelabs on On-Device AI, Flutter, Google Gemma, Genkit Dart, Firebase AI Logic, and Agentic Coding by Georges Byona (@glosings0n).",
+    images: ["https://www.glosings0n.dev/assets/og-image.jpg"],
   },
   other: {
     "article:modified_time": LATEST_CODELAB_MODIFIED,
@@ -100,10 +100,9 @@ const hubJsonLd = {
         "Losings0n",
         "@losingson",
         "g-losingson",
-        "MusanTek",
       ],
       url: "https://www.glosings0n.dev",
-      image: "https://www.glosings0n.dev/assets/hero.png",
+      image: "https://www.glosings0n.dev/assets/hero.jpg",
       jobTitle: "Software Engineer & Edge-AI Researcher",
       sameAs: [
         "https://github.com/glosings0n",

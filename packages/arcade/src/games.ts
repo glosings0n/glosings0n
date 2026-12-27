@@ -58,9 +58,9 @@ export const ARCADE_GAMES: ArcadeGameMeta[] = [
     taglineEn: "Color vs word vs background. Read the rule fast.",
     taglineFr: "Couleur vs mot vs fond. Lis bien la consigne.",
     instructionsEn:
-      "Read the prompt carefully each round: tap the card matching the WORD, TEXT COLOR, or BACKGROUND.",
+      "Read the prompt carefully each round: tap the card matching the word, text color, or background.",
     instructionsFr:
-      "Lis bien la consigne à chaque tour : choisis la carte selon le MOT, la COULEUR DU TEXTE ou le FOND.",
+      "Lis bien la consigne à chaque tour : choisis la carte selon le mot, la couleur du texte ou le fond.",
     category: "focus",
     categoryLabelEn: "Focus",
     categoryLabelFr: "Concentration",
@@ -100,9 +100,9 @@ export const ARCADE_GAMES: ArcadeGameMeta[] = [
     taglineEn: "Wait for 200 OK and react in milliseconds.",
     taglineFr: "Attends le 200 OK et réagis en millisecondes.",
     instructionsEn:
-      "Wait on amber WAITING... and tap the instant it turns green 200 OK. Lower average ms wins.",
+      "Wait on amber Waiting... and tap the instant it turns green 200 OK. Lower average ms wins.",
     instructionsFr:
-      "Attends sur WAITING... puis tape dès que le panneau passe au vert 200 OK. La plus petite moyenne (ms) gagne.",
+      "Attends sur En attente... puis tape dès que le panneau passe au vert 200 OK. La plus petite moyenne (ms) gagne.",
     category: "reflex",
     categoryLabelEn: "Reflex",
     categoryLabelFr: "Réflexes",
@@ -118,12 +118,12 @@ export const ARCADE_GAMES: ArcadeGameMeta[] = [
     slug: "bug-squash",
     titleEn: "Bug Squash",
     titleFr: "Chasse aux Bugs",
-    taglineEn: "Squash red bugs in the 3x3 grid. Spare PROD OK.",
-    taglineFr: "Écrase les bugs dans la grille 3x3. Épargne PROD OK.",
+    taglineEn: "Squash red bugs in the 3x3 grid. Spare Prod OK.",
+    taglineFr: "Écrase les bugs dans la grille 3x3. Épargne Prod OK.",
     instructionsEn:
-      "Tap red BUG tiles (+100 pts) before they vanish. Never hit green PROD OK badges (-120 pts).",
+      "Tap red Bug tiles (+100 pts) before they vanish. Never hit green Prod OK badges (-120 pts).",
     instructionsFr:
-      "Tape les cases BUG rouges (+100 pts) avant qu'elles disparaissent. Ne touche jamais PROD OK (-120 pts).",
+      "Tape les cases Bug rouges (+100 pts) avant qu'elles disparaissent. Ne touche jamais Prod OK (-120 pts).",
     category: "reflex",
     categoryLabelEn: "Reflex",
     categoryLabelFr: "Réflexes",
@@ -163,9 +163,9 @@ export const ARCADE_GAMES: ArcadeGameMeta[] = [
     taglineEn: "The clock hides at 1.5s. Stop it right on 5.000s.",
     taglineFr: "Le chrono se cache à 1.5s. Arrête-le à 5.000s pile.",
     instructionsEn:
-      "Start the timer, count silently once the digits hide, and hit STOP as close to 5.000s as possible.",
+      "Start the timer, count silently once the digits hide, and hit Stop as close to 5.000s as possible.",
     instructionsFr:
-      "Lance le chrono, compte dans ta tête quand les chiffres disparaissent et appuie sur STOP au plus près de 5.000s.",
+      "Lance le chrono, compte dans ta tête quand les chiffres disparaissent et appuie sur Stop au plus près de 5.000s.",
     category: "focus",
     categoryLabelEn: "Precision",
     categoryLabelFr: "Précision",
@@ -205,9 +205,9 @@ export const ARCADE_GAMES: ArcadeGameMeta[] = [
     taglineEn: "Cyan = swipe with the arrow. Red = swipe the opposite.",
     taglineFr: "Cyan = swipe dans le sens. Rouge = sens opposé.",
     instructionsEn:
-      "Swipe (or use arrow keys / D-pad) in the arrow direction when CYAN, and the OPPOSITE direction when RED.",
+      "Swipe (or use arrow keys / D-pad) in the arrow direction when cyan, and the opposite direction when red.",
     instructionsFr:
-      "Glisse le doigt (ou flèches / pavé) dans le sens de la flèche CYAN, et dans le sens OPPOSÉ quand elle est ROUGE.",
+      "Glisse le doigt (ou flèches / pavé) dans le sens de la flèche cyan, et dans le sens opposé quand elle est rouge.",
     category: "mobility",
     categoryLabelEn: "Mobility",
     categoryLabelFr: "Mobilité",
@@ -223,12 +223,12 @@ export const ARCADE_GAMES: ArcadeGameMeta[] = [
     slug: "true-or-glitch",
     titleEn: "True or Glitch",
     titleFr: "Vrai ou Glitch",
-    taglineEn: "Rapid-fire tech facts: TRUE or GLITCH in 15s.",
-    taglineFr: "Quiz tech éclair : VRAI ou GLITCH en 15s.",
+    taglineEn: "Rapid-fire tech facts: True or Glitch in 15s.",
+    taglineFr: "Quiz tech éclair : Vrai ou Glitch en 15s.",
     instructionsEn:
-      "Decide fast if each statement about Flutter, AI, Git, Web, or Linux is TRUE or a GLITCH.",
+      "Decide fast if each statement about Flutter, AI, Git, Web, or Linux is true or a glitch.",
     instructionsFr:
-      "Décide vite si chaque affirmation sur Flutter, l'IA, Git, le Web ou Linux est VRAIE ou un GLITCH.",
+      "Décide vite si chaque affirmation sur Flutter, l'IA, Git, le Web ou Linux est vraie ou un glitch.",
     category: "logic",
     categoryLabelEn: "Knowledge",
     categoryLabelFr: "Culture Tech",

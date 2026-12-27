@@ -11,9 +11,12 @@ export default function GameNotFound() {
   return (
     <NotFoundView
       spaceLabel="game.glosings0n.dev"
-      heading="Game not found"
-      message="This game or session route does not exist on glosings0n Arcade."
-      actionLabel="Arcade"
+      headingEn="Game not found"
+      headingFr="Jeu introuvable"
+      messageEn="This game or session route does not exist on glosings0n Arcade."
+      messageFr="Ce jeu ou cette session n'existe pas sur glosings0n Arcade."
+      actionLabelEn="Arcade"
+      actionLabelFr="Arcade"
     />
   );
 }

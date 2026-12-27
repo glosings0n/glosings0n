@@ -26,12 +26,14 @@ export function spaceOf(host: string | null): Space {
 export function proxy(request: NextRequest) {
   const rawHost = (request.headers.get("host") ?? "").toLowerCase().split(":")[0] ?? "";
 
-  // Canonicalize apex glosings0n.dev -> https://www.glosings0n.dev so search engines never index duplicates.
+  // Canonicalize apex glosings0n.dev -> https://www.glosings0n.dev without open-redirect risk.
   if (rawHost === "glosings0n.dev") {
-    const target = new URL(
-      request.nextUrl.pathname + request.nextUrl.search,
-      "https://www.glosings0n.dev",
-    );
+    const safePath = `/${request.nextUrl.pathname.replace(/^[\\/]+/, "")}`;
+    const target = request.nextUrl.clone();
+    target.protocol = "https:";
+    target.hostname = "www.glosings0n.dev";
+    target.port = "";
+    target.pathname = safePath;
     return NextResponse.redirect(target, 308);
   }
 
@@ -51,6 +53,6 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   matcher: [
-    "/((?!_next/|_vercel/|api/|__/auth/|assets/|.*\\.(?:css|gif|ico|jpe?g|js|json|mp4|png|svg|ttf|txt|webm|webmanifest|webp|xml)$).*)",
+    "/((?!_next/|_vercel/|api/|__/auth/|assets/|fonts/|.*\\.(?:css|gif|ico|jpe?g|js|json|mp4|png|svg|ttf|txt|webm|webmanifest|webp|woff2|xml)$).*)",
   ],
 };

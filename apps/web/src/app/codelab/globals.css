@@ -368,18 +368,29 @@ body.codelab-page {
 }
 
 .step-nav-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 8px 10px;
   border-radius: 10px;
-  cursor: pointer;
   color: var(--text-secondary);
   font-size: 0.86rem;
   font-weight: 500;
   border: 1px solid transparent;
   transition: var(--transition-smooth);
   user-select: none;
+}
+
+.step-nav-btn {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 10px;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  white-space: normal;
+  cursor: pointer;
 }
 
 .step-nav-item:hover {
@@ -467,7 +478,7 @@ body.codelab-page {
   overscroll-behavior-y: contain;
   -webkit-overflow-scrolling: touch;
   margin-left: var(--sidebar-width);
-  padding: 32px 24px;
+  padding: 36px 24px;
   display: flex;
   justify-content: center;
   align-items: flex-start;
@@ -1123,7 +1134,7 @@ body.codelab-page {
 
   .codelab-main {
     margin-left: 0;
-    padding: 16px 14px;
+    padding: 20px 14px;
   }
 
   .codelab-step {

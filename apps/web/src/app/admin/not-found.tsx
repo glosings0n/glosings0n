@@ -4,16 +4,19 @@ import type { Metadata } from "next";
 export const metadata: Metadata = {
   title: "Page not found | glosings0n Studio",
   description: "The requested studio page does not exist.",
-  robots: { index: false, follow: false },
+  robots: { index: false, follow: false, noarchive: true, nosnippet: true },
 };
 
 export default function AdminNotFound() {
   return (
     <NotFoundView
       spaceLabel="gh.glosings0n.dev"
-      heading="Page not found"
-      message="This route does not exist in glosings0n Studio."
-      actionLabel="Studio"
+      headingEn="Page not found"
+      headingFr="Page introuvable"
+      messageEn="This route does not exist in glosings0n Studio."
+      messageFr="Cette adresse n'existe pas dans glosings0n Studio."
+      actionLabelEn="Studio"
+      actionLabelFr="Studio"
     />
   );
 }

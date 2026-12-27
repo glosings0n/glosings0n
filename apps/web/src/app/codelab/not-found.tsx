@@ -11,9 +11,12 @@ export default function CodelabNotFound() {
   return (
     <NotFoundView
       spaceLabel="codelab.glosings0n.dev"
-      heading="Codelab not found"
-      message="This codelab address does not exist or has moved."
-      actionLabel="Codelabs"
+      headingEn="Codelab not found"
+      headingFr="Codelab introuvable"
+      messageEn="This codelab address does not exist or has moved."
+      messageFr="Ce codelab n'existe pas ou a été déplacé."
+      actionLabelEn="Codelabs"
+      actionLabelFr="Codelabs"
     />
   );
 }

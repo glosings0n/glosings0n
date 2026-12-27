@@ -9,10 +9,10 @@ service cloud.firestore {
     //
     // Collection: sessions
     // Document ID: {sessionId}
-    // Fields:
-    //   - gameSlug: string (required, 1..50 chars)
-    //   - sessionCode: string (required, 1..60 chars)
-    //   - eventName: string (required, 1..100 chars)
+    // Fields (strict allowlist; no PII such as emails allowed):
+    //   - gameSlug: string (required, one of the 10 arcade game slugs)
+    //   - sessionCode: string (required, 1..60 chars, ^[a-z0-9][a-z0-9_-]{0,59}$)
+    //   - eventName: string (required, 1..100 chars, no CR/LF/TAB)
     //   - status: string (required, 'active' | 'paused' | 'ended')
     //   - sortOrder: string (required, 'asc' | 'desc')
     //   - maxAttemptsPerPlayer: int (required, 1..10)
@@ -20,22 +20,25 @@ service cloud.firestore {
     //   - updatedAt: timestamp (optional)
     //
     // Subcollection: sessions/{sessionId}/scores
-    // Document ID: {playerUid} (matches Firebase Auth UID)
-    // Fields:
-    //   - uid: string (required, immutable, equals request.auth.uid)
-    //   - displayName: string (required, 1..40 chars)
-    //   - score: number (required, 0..1000000)
-    //   - metricLabel: string (required, 1..32 chars)
+    // Document ID: {playerUid} (matches Firebase Auth UID for players, or manual_* for admin)
+    // Fields (strict allowlist):
+    //   - uid: string (required, immutable, equals request.auth.uid for players)
+    //   - displayName: string (required, 1..40 chars, no CR/LF/TAB)
+    //   - score: number (required, per-game bounds for players; 0..1000000 for admin)
+    //   - metricLabel: string (required, 1..32 chars, no CR/LF/TAB)
     //   - attempts: int (required, 1..session.maxAttemptsPerPlayer; 1 on create, +1 on update)
-    //   - photoURL: string | null (optional, max 512 chars, http/https URL if string)
-    //   - mascot: string | null (optional, 1..24 chars)
-    //   - meta: map (optional, max 8 entries for compact game stats)
-    //   - createdAt: timestamp (optional, immutable if set)
-    //   - updatedAt: timestamp (optional)
+    //   - photoURL: null (optional, must be omitted or null; no user photos or URLs)
+    //   - mascot: string | null (optional, null or one of the 10 tech mascot IDs)
+    //   - meta: map (optional, keys restricted to accuracy, streak, deltaMs, tapsPerSec)
+    //   - createdAt: timestamp (required == request.time on player create; immutable on update)
+    //   - updatedAt: timestamp (required == request.time on player create and update)
     //
     // Collection: arcadeConfig
     // Document ID: {docId}
-    // Fields: admin-managed configuration documents
+    // Fields (strict allowlist):
+    //   - enabledGames: list (optional, 1..20 entries)
+    //   - featuredSessionId: string | null (optional, 1..120 chars if string)
+    //   - updatedAt: timestamp (optional)
     //
     // Collection: admins
     // Document ID: {adminEmail} (lowercase verified email)
@@ -80,25 +83,76 @@ service cloud.firestore {
         value.size() <= maxLen;
     }
 
-    function isValidOptionalUrlOrNull(data, field, maxLen) {
-      return !(field in data) ||
-        data[field] == null ||
-        (data[field] is string &&
-          data[field].size() <= maxLen &&
-          (data[field].matches('^https://.*') || data[field].matches('^http://.*')));
+    // Rejects CR, LF, and TAB anywhere in the string (even across multiple newlines).
+    function hasNoControlWhitespace(value) {
+      return value is string && value.matches('^[^\\r\\n\\t]+$');
     }
 
     function isValidOptionalTimestamp(data, field) {
       return !(field in data) || data[field] is timestamp;
     }
 
+    function isValidBoundedNumber(value, minVal, maxVal) {
+      return value is number && value >= minVal && value <= maxVal;
+    }
+
+    function isValidOptionalBoundedNumber(mapData, field, minVal, maxVal) {
+      return !(field in mapData) || isValidBoundedNumber(mapData[field], minVal, maxVal);
+    }
+
     function sessionDocPath(sessionId) {
       return /databases/$(database)/documents/sessions/$(sessionId);
     }
 
-    function isSessionActive(sessionId) {
-      return exists(sessionDocPath(sessionId)) &&
-        get(sessionDocPath(sessionId)).data.status == 'active';
+    function isValidGameSlug(slug) {
+      return slug is string && slug in [
+        'tap-blitz',
+        'stroop-trap',
+        'dash-climb',
+        'ping-reflex',
+        'bug-squash',
+        'syntax-spotter',
+        'exact-timer',
+        'bit-snap',
+        'swipe-storm',
+        'true-or-glitch'
+      ];
+    }
+
+    function isValidMascot(mascot) {
+      return mascot is string && mascot in [
+        'dash',
+        'droid',
+        'sparky',
+        'gopher',
+        'octo',
+        'crab',
+        'penguin',
+        'dino',
+        'whale',
+        'spark'
+      ];
+    }
+
+    function isValidScoreForGame(gameSlug, score) {
+      return score is number && (
+        gameSlug == 'tap-blitz' ? (score >= 0 && score <= 250) :
+        gameSlug == 'ping-reflex' ? (score >= 50 && score <= 5000) :
+        gameSlug == 'exact-timer' ? (score >= 0 && score <= 10000) :
+        gameSlug == 'dash-climb' ? (score >= 0 && score <= 3000) :
+        (score >= 0 && score <= 25000)
+      );
+    }
+
+    function isValidScoreMeta(data) {
+      return !('meta' in data) || (
+        data.meta is map &&
+        data.meta.keys().hasOnly(['accuracy', 'streak', 'deltaMs', 'tapsPerSec']) &&
+        isValidOptionalBoundedNumber(data.meta, 'accuracy', 0, 100) &&
+        isValidOptionalBoundedNumber(data.meta, 'streak', 0, 1000) &&
+        isValidOptionalBoundedNumber(data.meta, 'deltaMs', 0, 20000) &&
+        isValidOptionalBoundedNumber(data.meta, 'tapsPerSec', 0, 100)
+      );
     }
 
     // ===============================================================
@@ -106,7 +160,17 @@ service cloud.firestore {
     // ===============================================================
 
     function isValidSession(data) {
-      return hasRequiredFields(data, [
+      return hasOnlyAllowedFields(data, [
+          'gameSlug',
+          'sessionCode',
+          'eventName',
+          'status',
+          'sortOrder',
+          'maxAttemptsPerPlayer',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        hasRequiredFields(data, [
           'gameSlug',
           'sessionCode',
           'eventName',
@@ -114,10 +178,14 @@ service cloud.firestore {
           'sortOrder',
           'maxAttemptsPerPlayer'
         ]) &&
-        validStringLength(data.gameSlug, 1, 50) &&
+        isValidGameSlug(data.gameSlug) &&
         validStringLength(data.sessionCode, 1, 60) &&
+        data.sessionCode.matches('^[a-z0-9][a-z0-9_-]{0,59}$') &&
         validStringLength(data.eventName, 1, 100) &&
+        hasNoControlWhitespace(data.eventName) &&
+        data.status is string &&
         data.status in ['active', 'paused', 'ended'] &&
+        data.sortOrder is string &&
         data.sortOrder in ['asc', 'desc'] &&
         data.maxAttemptsPerPlayer is int &&
         data.maxAttemptsPerPlayer >= 1 &&
@@ -126,9 +194,17 @@ service cloud.firestore {
         isValidOptionalTimestamp(data, 'updatedAt');
     }
 
+    // Fetches the parent session document once (1 get() call) to verify active status,
+    // per-game score bounds, and maxAttemptsPerPlayer.
     function isValidPlayerScore(data, sessionId) {
-      let maxAttempts = get(sessionDocPath(sessionId)).data.maxAttemptsPerPlayer;
-      return hasRequiredFields(data, [
+      let session = get(sessionDocPath(sessionId)).data;
+      return 'status' in session &&
+        session.status == 'active' &&
+        'gameSlug' in session &&
+        session.gameSlug is string &&
+        'maxAttemptsPerPlayer' in session &&
+        session.maxAttemptsPerPlayer is int &&
+        hasRequiredFields(data, [
           'uid',
           'displayName',
           'score',
@@ -150,26 +226,92 @@ service cloud.firestore {
         data.uid is string &&
         data.uid == request.auth.uid &&
         validStringLength(data.displayName, 1, 40) &&
-        data.score is number &&
-        data.score >= 0 &&
-        data.score <= 1000000 &&
+        hasNoControlWhitespace(data.displayName) &&
         validStringLength(data.metricLabel, 1, 32) &&
-        maxAttempts is int &&
+        hasNoControlWhitespace(data.metricLabel) &&
+        isValidScoreForGame(session.gameSlug, data.score) &&
+        (!('photoURL' in data) || data.photoURL == null) &&
+        (!('mascot' in data) || data.mascot == null || isValidMascot(data.mascot)) &&
+        isValidScoreMeta(data) &&
         data.attempts is int &&
         data.attempts >= 1 &&
-        data.attempts <= maxAttempts &&
-        isValidOptionalUrlOrNull(data, 'photoURL', 512) &&
-        (!('mascot' in data) || data.mascot == null || validStringLength(data.mascot, 1, 24)) &&
-        (!('meta' in data) || (data.meta is map && data.meta.size() <= 8)) &&
+        data.attempts <= session.maxAttemptsPerPlayer &&
         isValidOptionalTimestamp(data, 'createdAt') &&
         isValidOptionalTimestamp(data, 'updatedAt');
     }
 
-    function isImmutableScoreFieldsPreserved() {
-      return request.resource.data.uid == resource.data.uid &&
-        (!('createdAt' in resource.data) ||
-          ('createdAt' in request.resource.data &&
-            request.resource.data.createdAt == resource.data.createdAt));
+    function isValidAdminScore(data, playerUid) {
+      return hasRequiredFields(data, [
+          'uid',
+          'displayName',
+          'score',
+          'metricLabel',
+          'attempts'
+        ]) &&
+        hasOnlyAllowedFields(data, [
+          'uid',
+          'displayName',
+          'score',
+          'metricLabel',
+          'attempts',
+          'photoURL',
+          'mascot',
+          'meta',
+          'createdAt',
+          'updatedAt'
+        ]) &&
+        data.uid is string &&
+        data.uid == playerUid &&
+        validStringLength(data.uid, 1, 128) &&
+        validStringLength(data.displayName, 1, 40) &&
+        hasNoControlWhitespace(data.displayName) &&
+        validStringLength(data.metricLabel, 1, 32) &&
+        hasNoControlWhitespace(data.metricLabel) &&
+        isValidBoundedNumber(data.score, 0, 1000000) &&
+        (!('photoURL' in data) || data.photoURL == null) &&
+        (!('mascot' in data) || data.mascot == null || isValidMascot(data.mascot)) &&
+        isValidScoreMeta(data) &&
+        data.attempts is int &&
+        data.attempts >= 1 &&
+        data.attempts <= 10 &&
+        isValidOptionalTimestamp(data, 'createdAt') &&
+        isValidOptionalTimestamp(data, 'updatedAt');
+    }
+
+    function isValidPlayerScoreCreateTimestamps() {
+      return 'createdAt' in request.resource.data &&
+        request.resource.data.createdAt == request.time &&
+        'updatedAt' in request.resource.data &&
+        request.resource.data.updatedAt == request.time;
+    }
+
+    function isValidPlayerScoreUpdateTimestamps() {
+      return 'updatedAt' in request.resource.data &&
+        request.resource.data.updatedAt == request.time &&
+        (
+          ('createdAt' in resource.data)
+            ? ('createdAt' in request.resource.data &&
+               request.resource.data.createdAt == resource.data.createdAt)
+            : (!('createdAt' in request.resource.data) ||
+               request.resource.data.createdAt == request.time)
+        );
+    }
+
+    function isValidArcadeConfig(data) {
+      return hasOnlyAllowedFields(data, [
+          'enabledGames',
+          'featuredSessionId',
+          'updatedAt'
+        ]) &&
+        (!('enabledGames' in data) || (
+          data.enabledGames is list &&
+          data.enabledGames.size() >= 1 &&
+          data.enabledGames.size() <= 20
+        )) &&
+        (!('featuredSessionId' in data) ||
+          data.featuredSessionId == null ||
+          validStringLength(data.featuredSessionId, 1, 120)) &&
+        isValidOptionalTimestamp(data, 'updatedAt');
     }
 
     // ===============================================================
@@ -188,30 +330,41 @@ service cloud.firestore {
       match /scores/{playerUid} {
         allow read: if true;
 
-        allow create: if isAdmin() || (
+        allow create: if (
+          isAdmin() &&
+          exists(sessionDocPath(sessionId)) &&
+          isValidAdminScore(request.resource.data, playerUid)
+        ) || (
           isOwner(playerUid) &&
-          isSessionActive(sessionId) &&
+          exists(sessionDocPath(sessionId)) &&
           isValidPlayerScore(request.resource.data, sessionId) &&
-          request.resource.data.attempts == 1
+          request.resource.data.attempts == 1 &&
+          isValidPlayerScoreCreateTimestamps()
         );
 
-        allow update: if isAdmin() || (
+        allow update: if (
+          isAdmin() &&
+          exists(sessionDocPath(sessionId)) &&
+          isValidAdminScore(request.resource.data, playerUid)
+        ) || (
           isOwner(playerUid) &&
-          isSessionActive(sessionId) &&
+          exists(sessionDocPath(sessionId)) &&
           isValidPlayerScore(request.resource.data, sessionId) &&
-          isImmutableScoreFieldsPreserved() &&
+          request.resource.data.uid == resource.data.uid &&
           resource.data.attempts is int &&
-          request.resource.data.attempts == resource.data.attempts + 1
+          request.resource.data.attempts == resource.data.attempts + 1 &&
+          isValidPlayerScoreUpdateTimestamps()
         );
 
         allow delete: if isAdmin();
       }
     }
 
-    // Public read for arcade configuration; admin-only writes.
+    // Public read for arcade configuration; admin-only schema-validated writes.
     match /arcadeConfig/{docId} {
       allow read: if true;
-      allow write: if isAdmin();
+      allow create, update: if isAdmin() && isValidArcadeConfig(request.resource.data);
+      allow delete: if isAdmin();
     }
 
     // Locked admin allowlist (managed via Firebase Console / Admin SDK only).

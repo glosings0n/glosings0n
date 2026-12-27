@@ -21,32 +21,32 @@ interface ColorSpec {
 const COLORS: ColorSpec[] = [
   {
     key: "blue",
-    labelEn: "BLUE",
-    labelFr: "BLEU",
+    labelEn: "Blue",
+    labelFr: "Bleu",
     bgHex: "#172554",
     borderHex: "#38bdf8",
     inkHex: "#38bdf8",
   },
   {
     key: "green",
-    labelEn: "GREEN",
-    labelFr: "VERT",
+    labelEn: "Green",
+    labelFr: "Vert",
     bgHex: "#064e3b",
     borderHex: "#4ade80",
     inkHex: "#4ade80",
   },
   {
     key: "amber",
-    labelEn: "AMBER",
-    labelFr: "JAUNE",
+    labelEn: "Amber",
+    labelFr: "Jaune",
     bgHex: "#78350f",
     borderHex: "#fbbf24",
     inkHex: "#fbbf24",
   },
   {
     key: "red",
-    labelEn: "RED",
-    labelFr: "ROUGE",
+    labelEn: "Red",
+    labelFr: "Rouge",
     bgHex: "#7f1d1d",
     borderHex: "#f87171",
     inkHex: "#f87171",
@@ -174,28 +174,28 @@ export function StroopTrapGame({ lang, onFinish }: MiniGameProps) {
   const promptText =
     lang === "fr"
       ? round.rule === "word"
-        ? `Carte dont le MOT écrit est ${targetName}`
+        ? `Carte dont le mot écrit est ${targetName}`
         : round.rule === "text"
-          ? `Carte dont la COULEUR DU TEXTE est ${targetName}`
-          : `Carte dont la COULEUR DE FOND est ${targetName}`
+          ? `Carte dont la couleur du texte est ${targetName}`
+          : `Carte dont la couleur de fond est ${targetName}`
       : round.rule === "word"
-        ? `Card whose WRITTEN WORD says ${targetName}`
+        ? `Card whose written word says ${targetName}`
         : round.rule === "text"
-          ? `Card whose TEXT COLOR is ${targetName}`
-          : `Card whose BACKGROUND is ${targetName}`;
+          ? `Card whose text color is ${targetName}`
+          : `Card whose background is ${targetName}`;
 
   const ruleTag =
     lang === "fr"
       ? round.rule === "word"
-        ? "MOT"
+        ? "Mot"
         : round.rule === "text"
-          ? "COULEUR TEXTE"
-          : "COULEUR FOND"
+          ? "Couleur texte"
+          : "Couleur fond"
       : round.rule === "word"
-        ? "WORD"
+        ? "Word"
         : round.rule === "text"
-          ? "TEXT INK"
-          : "BACKGROUND";
+          ? "Text color"
+          : "Background";
 
   return (
     <div className="flex flex-col gap-4 w-full">
@@ -241,6 +241,12 @@ export function StroopTrapGame({ lang, onFinish }: MiniGameProps) {
             onPointerDown={(e) => {
               e.preventDefault();
               handleSelect(card);
+            }}
+            onKeyDown={(e) => {
+              if (e.code === "Space" || e.code === "Enter") {
+                e.preventDefault();
+                handleSelect(card);
+              }
             }}
             style={{
               backgroundColor: card.bgColor.bgHex,

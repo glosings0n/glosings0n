@@ -93,16 +93,11 @@ export function ArcadeHubClient() {
     <div className="min-h-screen flex flex-col">
       <ArcadeTopbar user={user} />
 
-      <main className="flex-1 w-full max-w-[1200px] mx-auto px-6 py-12 flex flex-col gap-9">
+      <main
+        id="main-content"
+        className="flex-1 w-full max-w-[1200px] mx-auto px-6 py-12 flex flex-col gap-9"
+      >
         <section className="text-center max-w-[680px] mx-auto flex flex-col gap-3">
-          <div className="inline-flex items-center gap-2 self-center px-3 py-1 rounded-full bg-[var(--bg-tertiary)] border border-[var(--border-color)] font-mono text-[0.78rem] font-semibold text-[var(--color-cyan)]">
-            <AppIcon name="game" size={15} strokeWidth={2} />
-            <span>
-              {lang === "fr"
-                ? "10 mini-jeux échauffement | 5 s à 15 s"
-                : "10 warm-up mini-games | 5s to 15s"}
-            </span>
-          </div>
           <h1 className="text-[clamp(1.8rem,3.2vw,2.3rem)] font-semibold tracking-[-0.5px] leading-[1.2]">
             {lang === "fr"
               ? "Réveille la salle avant la session"
@@ -110,8 +105,8 @@ export function ArcadeHubClient() {
           </h1>
           <p className="text-[1.04rem] text-[var(--text-secondary)] leading-[1.65]">
             {lang === "fr"
-              ? "Scannez le QR code d'événement, choisissez un pseudo et grimpez sur le classement projeté en temps réel."
-              : "Scan an event QR code, pick a username, and climb the live projected leaderboard."}
+              ? "10 mini-jeux rapides (5 s à 15 s) : scanne le QR code, choisis un pseudo et grimpe sur le classement projeté en temps réel."
+              : "10 fast warm-up mini-games (5s to 15s): scan an event QR code, pick a username, and climb the live projected leaderboard."}
           </p>
         </section>
 
@@ -201,7 +196,25 @@ export function ArcadeHubClient() {
 
         {/* Games Grid (aligned to Home 1200px container, 3-column centered rows) */}
         <section className="flex flex-wrap justify-center gap-5">
-          {visibleGames.map((game) => (
+          {visibleGames.length === 0 ? (
+            <div className="arcade-surface p-8 max-w-md w-full text-center flex flex-col items-center gap-3">
+              <p className="text-sm text-[var(--text-secondary)]">
+                {lang === "fr"
+                  ? "Aucun jeu disponible dans cette catégorie."
+                  : "No games available in this category."}
+              </p>
+              {selectedCategory !== "all" ? (
+                <button
+                  type="button"
+                  onClick={() => setSelectedCategory("all")}
+                  className="arcade-btn arcade-btn-primary h-10 px-4 text-sm"
+                >
+                  {lang === "fr" ? "Effacer" : "Clear"}
+                </button>
+              ) : null}
+            </div>
+          ) : (
+            visibleGames.map((game) => (
             <article
               key={game.slug}
               className="w-full sm:w-[calc(50%-10px)] lg:w-[calc((100%-40px)/3)] max-w-[372px] arcade-surface p-6 flex flex-col gap-3.5 hover:border-[var(--color-cyan)] transition-colors"
@@ -253,7 +266,8 @@ export function ArcadeHubClient() {
                 </Link>
               </div>
             </article>
-          ))}
+          ))
+          )}
         </section>
       </main>
 
@@ -309,10 +323,22 @@ export function ArcadeHubClient() {
               FlutterFire Camp
             </a>
             <a
+              href={`${portfolioHref}/legal`}
+              className="text-[var(--text-secondary)] hover:text-[var(--color-cyan)] transition-colors"
+            >
+              {lang === "fr" ? "Mentions légales" : "Legal"}
+            </a>
+            <a
               href={`${portfolioHref}/privacy`}
               className="text-[var(--text-secondary)] hover:text-[var(--color-cyan)] transition-colors"
             >
               {lang === "fr" ? "Confidentialité" : "Privacy"}
+            </a>
+            <a
+              href={`${portfolioHref}/terms`}
+              className="text-[var(--text-secondary)] hover:text-[var(--color-cyan)] transition-colors"
+            >
+              {lang === "fr" ? "CGU" : "Terms"}
             </a>
           </nav>
         </div>

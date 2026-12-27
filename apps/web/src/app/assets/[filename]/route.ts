@@ -17,10 +17,14 @@ export async function GET(
     return new NextResponse("Not found", { status: 404 });
   }
 
-  return new NextResponse(new Uint8Array(asset.data), {
-    headers: {
-      "Content-Type": asset.contentType,
-      "Cache-Control": "public, max-age=31536000, immutable",
-    },
-  });
+  const headers: Record<string, string> = {
+    "Content-Type": asset.contentType,
+    "Cache-Control": "public, max-age=31536000, immutable",
+    "X-Content-Type-Options": "nosniff",
+  };
+  if (asset.contentType === "image/svg+xml") {
+    headers["Content-Security-Policy"] = "sandbox";
+  }
+
+  return new NextResponse(new Uint8Array(asset.data), { headers });
 }

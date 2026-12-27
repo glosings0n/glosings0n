@@ -164,10 +164,16 @@ export function TrueOrGlitchGame({ lang, onFinish }: MiniGameProps) {
             e.preventDefault();
             answer(true);
           }}
+          onKeyDown={(e) => {
+            if (e.code === "Space" || e.code === "Enter") {
+              e.preventDefault();
+              answer(true);
+            }
+          }}
           className="tap-zone h-20 rounded-xl border-2 border-[var(--color-green)] bg-[var(--color-green-bg)] text-[var(--color-green)] font-mono text-lg font-extrabold flex items-center justify-center gap-2 active:scale-95 transition-transform"
         >
           <AppIcon name="success" size={20} strokeWidth={2} />
-          {lang === "fr" ? "VRAI" : "TRUE"}
+          {lang === "fr" ? "Vrai" : "True"}
         </button>
         <button
           type="button"
@@ -175,10 +181,16 @@ export function TrueOrGlitchGame({ lang, onFinish }: MiniGameProps) {
             e.preventDefault();
             answer(false);
           }}
+          onKeyDown={(e) => {
+            if (e.code === "Space" || e.code === "Enter") {
+              e.preventDefault();
+              answer(false);
+            }
+          }}
           className="tap-zone h-20 rounded-xl border-2 border-[var(--color-red)] bg-[var(--color-red-bg)] text-[var(--color-red)] font-mono text-lg font-extrabold flex items-center justify-center gap-2 active:scale-95 transition-transform"
         >
           <AppIcon name="danger" size={20} strokeWidth={2} />
-          GLITCH
+          Glitch
         </button>
       </div>
     </div>

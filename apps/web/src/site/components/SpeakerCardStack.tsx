@@ -2,16 +2,33 @@
 
 import { speaker1Img, speaker2Img, speaker3Img } from "@repo/assets";
 import { AppIcon } from "@repo/ui";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useRef, useState } from "react";
 
 const SPEAKER_CARDS = [
-  { id: 0, src: speaker1Img.src, alt: "Georges Byona speaking on stage" },
-  { id: 1, src: speaker2Img.src, alt: "Georges Byona technical conference talk" },
-  { id: 2, src: speaker3Img.src, alt: "Georges Byona community session" },
+  {
+    id: 0,
+    src: speaker1Img.src,
+    width: 1280,
+    height: 853,
+    alt: "Georges Byona speaking on stage",
+  },
+  {
+    id: 1,
+    src: speaker2Img.src,
+    width: 1280,
+    height: 853,
+    alt: "Georges Byona technical conference talk",
+  },
+  {
+    id: 2,
+    src: speaker3Img.src,
+    width: 1040,
+    height: 694,
+    alt: "Georges Byona community session",
+  },
 ] as const;
 
 const SWIPE_THRESHOLD = 52;
-const AUTO_ADVANCE_MS = 2500;
 
 interface DragOffset {
   x: number;
@@ -25,13 +42,26 @@ export function SpeakerCardStack() {
   const [throwing, setThrowing] = useState<{ x: number; y: number } | null>(
     null,
   );
-  const [hovered, setHovered] = useState(false);
   const startRef = useRef<{ x: number; y: number } | null>(null);
   const lockRef = useRef(false);
 
   const cycleTopCard = useCallback((vx: number, vy: number) => {
     if (lockRef.current) return;
     lockRef.current = true;
+    const reduced =
+      typeof window !== "undefined" &&
+      window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (reduced) {
+      setOrder((prev) => {
+        const [first, ...rest] = prev;
+        return first !== undefined ? [...rest, first] : prev;
+      });
+      setDrag({ x: 0, y: 0, active: false });
+      lockRef.current = false;
+      return;
+    }
+
     const mag = Math.hypot(vx, vy) || 1;
     const tx = (vx / mag) * 280;
     const ty = (vy / mag) * 280;
@@ -48,13 +78,13 @@ export function SpeakerCardStack() {
     }, 185);
   }, []);
 
-  useEffect(() => {
-    if (hovered || drag.active || throwing !== null) return;
-    const timer = window.setTimeout(() => {
-      cycleTopCard(220, -30);
-    }, AUTO_ADVANCE_MS);
-    return () => window.clearTimeout(timer);
-  }, [order, hovered, drag.active, throwing, cycleTopCard]);
+  const showPreviousCard = useCallback(() => {
+    if (lockRef.current) return;
+    setOrder((prev) => {
+      const last = prev[prev.length - 1];
+      return last !== undefined ? [last, ...prev.slice(0, -1)] : prev;
+    });
+  }, []);
 
   const handlePointerDown = (e: React.PointerEvent<HTMLDivElement>) => {
     if (lockRef.current) return;
@@ -94,11 +124,7 @@ export function SpeakerCardStack() {
   const activeCardId = order[0] ?? 0;
 
   return (
-    <div
-      className="speaker-stack-root"
-      onMouseEnter={() => setHovered(true)}
-      onMouseLeave={() => setHovered(false)}
-    >
+    <div className="speaker-stack-root">
       <div
         className="speaker-stack-deck"
         role="region"
@@ -110,7 +136,8 @@ export function SpeakerCardStack() {
           const isTop = stackPos === 0;
           const isSecond = stackPos === 1;
 
-          let transform = "translate3d(-10px, 6px, 0) rotate(-3.5deg) scale(0.94)";
+          let transform =
+            "translate3d(-10px, 6px, 0) rotate(-3.5deg) scale(0.94)";
           let zIndex = 10;
           let opacity = 0.85;
 
@@ -156,6 +183,10 @@ export function SpeakerCardStack() {
               <img
                 src={card.src}
                 alt={card.alt}
+                width={card.width}
+                height={card.height}
+                loading="lazy"
+                decoding="async"
                 draggable={false}
                 className="speaker-stack-img"
               />
@@ -165,6 +196,14 @@ export function SpeakerCardStack() {
       </div>
 
       <div className="speaker-stack-controls">
+        <button
+          type="button"
+          onClick={showPreviousCard}
+          className="speaker-stack-next"
+          aria-label="Previous speaker photo"
+        >
+          <AppIcon name="arrowLeft" size={16} strokeWidth={2} />
+        </button>
         <div className="speaker-stack-dots" aria-hidden="true">
           {SPEAKER_CARDS.map((card) => (
             <span

@@ -41,6 +41,10 @@ export function AchievementsSection({ copy }: AchievementsSectionProps) {
               <img
                 src={musantekMarkSvg.src}
                 alt="MusanTek M logomark"
+                width={400}
+                height={400}
+                loading="lazy"
+                decoding="async"
                 className="block-img"
               />
             </a>
@@ -99,6 +103,10 @@ export function AchievementsSection({ copy }: AchievementsSectionProps) {
               <img
                 src={sautilmSvg.src}
                 alt="SautiLM Edge-AI Research Initiative"
+                width={400}
+                height={400}
+                loading="lazy"
+                decoding="async"
                 className="block-img"
               />
             </a>
@@ -136,6 +144,10 @@ export function AchievementsSection({ copy }: AchievementsSectionProps) {
               <img
                 src={ffscImg.src}
                 alt="FlutterFire Summer Camp Illustration"
+                width={1000}
+                height={1000}
+                loading="lazy"
+                decoding="async"
                 className="block-img"
               />
             </a>
@@ -176,6 +188,10 @@ export function AchievementsSection({ copy }: AchievementsSectionProps) {
               <img
                 src={communityImg.src}
                 alt="GDG Leadership Community"
+                width={1400}
+                height={934}
+                loading="lazy"
+                decoding="async"
                 className="block-img"
               />
             </a>

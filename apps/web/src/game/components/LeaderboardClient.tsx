@@ -46,18 +46,36 @@ export function LeaderboardClient({
 
   useEffect(() => {
     if (!game) return;
-    const unsubSession = subscribeSession(game.slug, sessionCode, setSession);
+    const unsubSession = subscribeSession(game.slug, sessionCode, (doc, err) => {
+      if (err) {
+        console.error("Leaderboard session error:", err);
+        toast.error(
+          lang === "fr"
+            ? "Connexion perdue avec la session."
+            : "Lost connection to the session.",
+        );
+        return;
+      }
+      setSession(doc);
+    });
     const unsubBoard = subscribeSessionLeaderboard(
       game.slug,
       sessionCode,
       game.sortOrder,
-      setEntries,
+      (list, err) => {
+        if (err) {
+          console.error("Leaderboard scores error:", err);
+          return;
+        }
+        setEntries(list);
+      },
+      100,
     );
     return () => {
       unsubSession();
       unsubBoard();
     };
-  }, [game, sessionCode]);
+  }, [game, lang, sessionCode]);
 
   useEffect(() => {
     if (!game) return;
@@ -125,7 +143,10 @@ export function LeaderboardClient({
         backHref={`/${game.slug}/${sessionCode}`}
       />
 
-      <main className="flex-1 max-w-[1200px] mx-auto w-full px-6 py-8 flex flex-col gap-6">
+      <main
+        id="main-content"
+        className="flex-1 max-w-[1200px] mx-auto w-full px-6 py-8 flex flex-col gap-6"
+      >
         {/* Projector Header */}
         <section className="arcade-surface p-5 sm:p-6 flex flex-col md:flex-row md:items-center justify-between gap-4">
           <div className="flex items-center gap-4">

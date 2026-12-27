@@ -43,6 +43,9 @@ export default function RootLayout({ children }: { children: ReactNode }) {
         <script dangerouslySetInnerHTML={{ __html: initPreferencesScript }} />
       </head>
       <body suppressHydrationWarning>
+        <a href="#main-content" className="skip-link">
+          Skip to content
+        </a>
         <CodelabSettingsProvider>{children}</CodelabSettingsProvider>
         <Toaster />
         <Analytics />

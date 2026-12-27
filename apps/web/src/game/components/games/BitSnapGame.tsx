@@ -169,6 +169,12 @@ export function BitSnapGame({ lang, onFinish }: MiniGameProps) {
               e.preventDefault();
               handleAnswer(opt);
             }}
+            onKeyDown={(e) => {
+              if (e.code === "Space" || e.code === "Enter") {
+                e.preventDefault();
+                handleAnswer(opt);
+              }
+            }}
             className="tap-zone h-20 rounded-xl border border-[var(--border-color)] bg-[var(--bg-tertiary)] hover:border-[var(--color-cyan)] font-mono text-2xl font-bold text-[var(--text-primary)] active:scale-95 transition-transform"
           >
             {opt}

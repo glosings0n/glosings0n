@@ -9,6 +9,7 @@ import {
   normalizeSessionCode,
   submitPlayerScore,
   subscribeAuthState,
+  subscribePlayerScore,
   subscribeSession,
   subscribeSessionLeaderboard,
   TECH_MASCOTS,
@@ -57,6 +58,9 @@ export function SessionPlayerClient({
   const [session, setSession] = useState<ArcadeSession | null>(null);
   const [loadedSessionKey, setLoadedSessionKey] = useState<string | null>(null);
   const [leaderboard, setLeaderboard] = useState<PlayerScoreEntry[]>([]);
+  const [ownScoreEntry, setOwnScoreEntry] = useState<PlayerScoreEntry | null>(
+    null,
+  );
 
   const [draftName, setDraftName] = useState<string | null>(null);
   const [draftMascot, setDraftMascot] = useState<TechMascotId | null>(null);
@@ -129,7 +133,15 @@ export function SessionPlayerClient({
     }
 
     const activeKey = `${game.slug}:${sessionCode}`;
-    const unsubSession = subscribeSession(game.slug, sessionCode, (doc) => {
+    const unsubSession = subscribeSession(game.slug, sessionCode, (doc, err) => {
+      if (err) {
+        console.error("Session listener error:", err);
+        toast.error(
+          lang === "fr"
+            ? "Impossible de charger la session : vérifie ta connexion."
+            : "Could not load session: check your connection.",
+        );
+      }
       setSession(doc);
       setLoadedSessionKey(activeKey);
     });
@@ -137,15 +149,27 @@ export function SessionPlayerClient({
       game.slug,
       sessionCode,
       game.sortOrder,
-      (entries) => {
+      (entries, err) => {
+        if (err) {
+          console.error("Leaderboard listener error:", err);
+          return;
+        }
         setLeaderboard(entries);
       },
+      25,
     );
     return () => {
       unsubSession();
       unsubBoard();
     };
-  }, [game, isSolo, sessionCode]);
+  }, [game, isSolo, lang, sessionCode]);
+
+  useEffect(() => {
+    if (!game || isSolo || !user) return;
+    return subscribePlayerScore(game.slug, sessionCode, user.uid, (entry) => {
+      setOwnScoreEntry(entry);
+    });
+  }, [game, isSolo, sessionCode, user]);
 
   useEffect(() => {
     if (stage !== "countdown") return;
@@ -179,7 +203,11 @@ export function SessionPlayerClient({
   }
 
   const GameComponent = GAME_COMPONENTS[game.slug]!;
-  const myEntry = user ? leaderboard.find((e) => e.uid === user.uid) : undefined;
+  const myEntry = user
+    ? ownScoreEntry?.uid === user.uid
+      ? ownScoreEntry
+      : leaderboard.find((e) => e.uid === user.uid)
+    : undefined;
   const myRank =
     user && myEntry
       ? leaderboard.findIndex((e) => e.uid === user.uid) + 1
@@ -283,7 +311,6 @@ export function SessionPlayerClient({
         uid: authUser.uid,
         displayName: activeName.trim() || "Player",
         mascot: activeMascot,
-        photoURL: authUser.photoURL,
         score: result.score,
         meta: result.meta,
       });
@@ -330,6 +357,7 @@ export function SessionPlayerClient({
       />
 
       <main
+        id="main-content"
         className={
           isActivePlay
             ? "flex-1 min-h-0 max-w-[900px] mx-auto w-full px-4 sm:px-6 py-3 sm:py-4 flex flex-col justify-center overflow-hidden"
@@ -601,7 +629,8 @@ export function SessionPlayerClient({
                         </strong>
                       </span>
                       <span className="font-mono text-xs text-[var(--text-muted)]">
-                        Rank #{myRank} / {leaderboard.length}
+                        {lang === "fr" ? `Rang #${myRank}` : `Rank #${myRank}`} /{" "}
+                        {leaderboard.length}
                       </span>
                     </div>
                   ) : null}

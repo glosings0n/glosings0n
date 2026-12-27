@@ -49,9 +49,10 @@ interface PendingDelete {
   onConfirm: () => Promise<void>;
 }
 
-/** Neutralizes leading spreadsheet formula triggers (=, +, -, @, tab, CR) in CSV cells. */
+/** Neutralizes leading spreadsheet formula triggers (including after whitespace/newlines) in CSV cells. */
 function csvCell(raw: string): string {
-  const safe = /^[=+\-@\t\r]/.test(raw) ? `'${raw}` : raw;
+  const flat = raw.replace(/[\r\n\t]+/g, " ");
+  const safe = /^\s*[=+\-@]/.test(flat) ? `'${flat}` : flat;
   return `"${safe.replace(/"/g, '""')}"`;
 }
 
@@ -179,8 +180,23 @@ export function AdminDashboardClient() {
 
   useEffect(() => {
     if (!authorized) return;
-    const unsubSessions = subscribeAllSessions((list) => setSessions(list));
-    const unsubCfg = subscribeArcadeConfig((cfg) => {
+    const unsubSessions = subscribeAllSessions((list, err) => {
+      if (err) {
+        console.error("Sessions listener error:", err);
+        toast.error(
+          langRef.current === "fr"
+            ? "Connexion Firestore interrompue pour les sessions."
+            : "Firestore connection error while loading sessions.",
+        );
+        return;
+      }
+      setSessions(list);
+    });
+    const unsubCfg = subscribeArcadeConfig((cfg, err) => {
+      if (err) {
+        console.error("Config listener error:", err);
+        return;
+      }
       if (cfg && Array.isArray(cfg.enabledGames) && cfg.enabledGames.length > 0) {
         setEnabledGames(cfg.enabledGames);
       }
@@ -203,9 +219,30 @@ export function AdminDashboardClient() {
       selectedSession.gameSlug,
       selectedSession.sessionCode,
       selectedSession.sortOrder,
-      setSelectedScores,
+      (entries, err) => {
+        if (err) {
+          console.error("Leaderboard listener error:", err);
+          toast.error(
+            langRef.current === "fr"
+              ? "Impossible de charger le classement de la session."
+              : "Could not load the session leaderboard.",
+          );
+          return;
+        }
+        setSelectedScores(entries);
+      },
+      100,
     );
   }, [authorized, gameBaseUrl, selectedSession]);
+
+  useEffect(() => {
+    if (!pendingDelete || confirmingDelete) return;
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setPendingDelete(null);
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [pendingDelete, confirmingDelete]);
 
   const handleGoogleLogin = async () => {
     toast.clearErrors();
@@ -314,7 +351,6 @@ export function AdminDashboardClient() {
         sessionCode: code,
         eventName: newEventName || `Session #${code}`,
         maxAttemptsPerPlayer: newMaxAttempts,
-        createdByEmail: user?.email || "",
       });
       setSelectedSession(created);
       setNewEventName("");
@@ -327,10 +363,16 @@ export function AdminDashboardClient() {
       );
     } catch (err) {
       console.error("Create session error:", err);
+      const isDuplicate =
+        err instanceof Error && err.message === "SESSION_ALREADY_EXISTS";
       toast.error(
-        lang === "fr"
-          ? "Impossible de créer la session."
-          : "Could not create the session.",
+        isDuplicate
+          ? lang === "fr"
+            ? "Ce code de session existe déjà pour ce jeu."
+            : "This session code already exists for this game."
+          : lang === "fr"
+            ? "Impossible de créer la session."
+            : "Could not create the session.",
       );
     } finally {
       setCreating(false);
@@ -628,10 +670,12 @@ export function AdminDashboardClient() {
         </header>
 
         {/* Full-Viewport Hero Login Section */}
-        <section className="admin-hero-section">
+        <section id="main-content" className="admin-hero-section">
           <img
             src={heroImg.src}
             alt="Georges Byona"
+            width={1024}
+            height={1024}
             className="admin-hero-bg-img"
           />
 
@@ -761,7 +805,7 @@ export function AdminDashboardClient() {
       </header>
 
       {/* Main Content */}
-      <main className="flex-1 w-full px-5 sm:px-8 py-6">
+      <main id="main-content" className="flex-1 w-full px-5 sm:px-8 py-6">
         <div className="flex flex-col gap-6">
             {/* Navigation Tabs */}
             <div className="flex items-center justify-between flex-wrap gap-3">
@@ -821,10 +865,14 @@ export function AdminDashboardClient() {
                     className="grid grid-cols-1 md:grid-cols-12 gap-3 items-end"
                   >
                     <div className="md:col-span-3 flex flex-col gap-1">
-                      <label className="font-mono text-xs text-[var(--text-muted)]">
+                      <label
+                        htmlFor="admin-new-game"
+                        className="font-mono text-xs text-[var(--text-muted)]"
+                      >
                         {lang === "fr" ? "Jeu" : "Game"}
                       </label>
                       <AppSelect
+                        id="admin-new-game"
                         value={newGameSlug}
                         options={gameOptions}
                         onChange={(val) => {
@@ -835,10 +883,14 @@ export function AdminDashboardClient() {
                     </div>
 
                     <div className="md:col-span-4 flex flex-col gap-1">
-                      <label className="font-mono text-xs text-[var(--text-muted)]">
+                      <label
+                        htmlFor="admin-new-event"
+                        className="font-mono text-xs text-[var(--text-muted)]"
+                      >
                         {lang === "fr" ? "Nom de l'événement" : "Event name"}
                       </label>
                       <input
+                        id="admin-new-event"
                         type="text"
                         value={newEventName}
                         onChange={(e) => setNewEventName(e.target.value)}
@@ -848,11 +900,15 @@ export function AdminDashboardClient() {
                     </div>
 
                     <div className="md:col-span-3 flex flex-col gap-1">
-                      <label className="font-mono text-xs text-[var(--text-muted)]">
+                      <label
+                        htmlFor="admin-new-code"
+                        className="font-mono text-xs text-[var(--text-muted)]"
+                      >
                         {lang === "fr" ? "Code / Slug URL" : "Session code"}
                       </label>
                       <div className="flex gap-1.5">
                         <input
+                          id="admin-new-code"
                           type="text"
                           value={newCode}
                           onChange={(e) => setNewCode(e.target.value)}
@@ -863,18 +919,26 @@ export function AdminDashboardClient() {
                           type="button"
                           onClick={() => void handleSuggestNextCode()}
                           className="admin-btn h-11 px-3 text-xs font-mono shrink-0"
-                          title="Auto next sequential code"
+                          title={
+                            lang === "fr"
+                              ? "Prochain code séquentiel"
+                              : "Auto next sequential code"
+                          }
                         >
-                          Auto
+                          {lang === "fr" ? "Suivant" : "Auto"}
                         </button>
                       </div>
                     </div>
 
                     <div className="md:col-span-2 flex flex-col gap-1">
-                      <label className="font-mono text-xs text-[var(--text-muted)]">
+                      <label
+                        htmlFor="admin-new-attempts"
+                        className="font-mono text-xs text-[var(--text-muted)]"
+                      >
                         {lang === "fr" ? "Essais max" : "Max runs"}
                       </label>
                       <AppSelect
+                        id="admin-new-attempts"
                         value={String(newMaxAttempts)}
                         options={maxAttemptsOptions}
                         onChange={(val) => setNewMaxAttempts(Number(val))}
@@ -1026,8 +1090,12 @@ export function AdminDashboardClient() {
                                     size={13}
                                   />
                                   {copiedId === `join-${s.id}`
-                                    ? "Copied"
-                                    : "Join URL"}
+                                    ? lang === "fr"
+                                      ? "Copié"
+                                      : "Copied"
+                                    : lang === "fr"
+                                      ? "Lien jeu"
+                                      : "Join URL"}
                                 </button>
                                 <button
                                   type="button"
@@ -1049,7 +1117,7 @@ export function AdminDashboardClient() {
                                       ? "Copié"
                                       : "Copied"
                                     : lang === "fr"
-                                      ? "Classement"
+                                      ? "Lien top"
                                       : "Board URL"}
                                 </button>
                                 <a
@@ -1059,7 +1127,7 @@ export function AdminDashboardClient() {
                                   className="admin-btn h-8 px-2.5"
                                 >
                                   <AppIcon name="external" size={13} />
-                                  Leaderboard
+                                  {lang === "fr" ? "Classement" : "Leaderboard"}
                                 </a>
                                 {s.status !== "active" ? (
                                   <button
@@ -1157,7 +1225,7 @@ export function AdminDashboardClient() {
                                 className="admin-btn h-8 px-3 text-xs font-mono"
                               >
                                 <AppIcon name="download" size={13} />
-                                QR PNG
+                                {lang === "fr" ? "Télécharger QR" : "QR PNG"}
                               </a>
                               <a
                                 href={`${gameBaseUrl}/${selectedSession.gameSlug}/${selectedSession.sessionCode}/leaderboard`}
@@ -1166,7 +1234,7 @@ export function AdminDashboardClient() {
                                 className="admin-btn admin-btn-primary h-8 px-3 text-xs font-mono"
                               >
                                 <AppIcon name="fullscreen" size={13} />
-                                Projector
+                                {lang === "fr" ? "Projecteur" : "Projector"}
                               </a>
                             </div>
                           </div>
@@ -1219,73 +1287,104 @@ export function AdminDashboardClient() {
                             {manualErrorText}
                           </span>
                           <div className="grid grid-cols-1 sm:grid-cols-12 gap-2">
-                            <input
-                              ref={manualNameRef}
-                              type="text"
-                              value={manualName}
-                              aria-invalid={
-                                manualFieldError === "name" || undefined
-                              }
-                              aria-describedby={
-                                manualFieldError === "name"
-                                  ? "manual-score-error"
-                                  : undefined
-                              }
-                              onChange={(e) => {
-                                setManualName(e.target.value);
-                                if (manualFieldError === "name" && e.target.value.trim()) {
-                                  setManualFieldError(null);
-                                  setManualErrorText("");
-                                  toast.clearErrors();
+                            <div className="flex flex-col gap-1 sm:col-span-5">
+                              <label
+                                htmlFor="admin-manual-name"
+                                className="font-mono text-[10px] text-[var(--text-muted)]"
+                              >
+                                {lang === "fr" ? "Pseudo" : "Username"}
+                              </label>
+                              <input
+                                id="admin-manual-name"
+                                ref={manualNameRef}
+                                type="text"
+                                value={manualName}
+                                aria-invalid={
+                                  manualFieldError === "name" || undefined
                                 }
-                              }}
-                              maxLength={40}
-                              placeholder={
-                                lang === "fr" ? "Pseudo" : "Username"
-                              }
-                              className={`admin-input h-9 text-xs sm:col-span-5 ${
-                                manualFieldError === "name"
-                                  ? "app-field-shake"
-                                  : ""
-                              }`}
-                            />
-                            <div className="sm:col-span-4">
+                                aria-describedby={
+                                  manualFieldError === "name"
+                                    ? "manual-score-error"
+                                    : undefined
+                                }
+                                onChange={(e) => {
+                                  setManualName(e.target.value);
+                                  if (
+                                    manualFieldError === "name" &&
+                                    e.target.value.trim()
+                                  ) {
+                                    setManualFieldError(null);
+                                    setManualErrorText("");
+                                    toast.clearErrors();
+                                  }
+                                }}
+                                maxLength={40}
+                                placeholder={
+                                  lang === "fr" ? "Ex : alice" : "e.g. alice"
+                                }
+                                className={`admin-input h-9 text-xs ${
+                                  manualFieldError === "name"
+                                    ? "app-field-shake"
+                                    : ""
+                                }`}
+                              />
+                            </div>
+                            <div className="flex flex-col gap-1 sm:col-span-4">
+                              <label
+                                htmlFor="admin-manual-mascot"
+                                className="font-mono text-[10px] text-[var(--text-muted)]"
+                              >
+                                {lang === "fr" ? "Mascotte" : "Mascot"}
+                              </label>
                               <AppSelect
+                                id="admin-manual-mascot"
                                 value={manualMascot}
                                 options={mascotOptions}
                                 onChange={setManualMascot}
                                 triggerClassName="h-9 text-xs"
                               />
                             </div>
-                            <input
-                              ref={manualScoreRef}
-                              type="number"
-                              min={0}
-                              max={1000000}
-                              value={manualScore}
-                              aria-invalid={
-                                manualFieldError === "score" || undefined
-                              }
-                              aria-describedby={
-                                manualFieldError === "score"
-                                  ? "manual-score-error"
-                                  : undefined
-                              }
-                              onChange={(e) => {
-                                setManualScore(e.target.value);
-                                if (manualFieldError === "score" && e.target.value.trim()) {
-                                  setManualFieldError(null);
-                                  setManualErrorText("");
-                                  toast.clearErrors();
+                            <div className="flex flex-col gap-1 sm:col-span-3">
+                              <label
+                                htmlFor="admin-manual-score"
+                                className="font-mono text-[10px] text-[var(--text-muted)]"
+                              >
+                                {lang === "fr" ? "Points" : "Score"}
+                              </label>
+                              <input
+                                id="admin-manual-score"
+                                ref={manualScoreRef}
+                                type="number"
+                                min={0}
+                                max={1000000}
+                                value={manualScore}
+                                aria-invalid={
+                                  manualFieldError === "score" || undefined
                                 }
-                              }}
-                              placeholder={lang === "fr" ? "Points" : "Score"}
-                              className={`admin-input h-9 text-xs font-mono sm:col-span-3 ${
-                                manualFieldError === "score"
-                                  ? "app-field-shake"
-                                  : ""
-                              }`}
-                            />
+                                aria-describedby={
+                                  manualFieldError === "score"
+                                    ? "manual-score-error"
+                                    : undefined
+                                }
+                                onChange={(e) => {
+                                  setManualScore(e.target.value);
+                                  if (
+                                    manualFieldError === "score" &&
+                                    e.target.value.trim()
+                                  ) {
+                                    setManualFieldError(null);
+                                    setManualErrorText("");
+                                    toast.clearErrors();
+                                  }
+                                }}
+                                placeholder="0"
+                                className={`admin-input h-9 text-xs font-mono ${
+                                  manualFieldError === "score"
+                                    ? "app-field-shake"
+                                    : ""
+                                }`}
+                              />
+                            </div>
                           </div>
                           <button
                             type="submit"
