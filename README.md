@@ -18,7 +18,7 @@ Software Engineer and Edge-AI Researcher based in the Democratic Republic of the
 * **Founder @ MusanTek**: Architecting resilient software architectures and digital experiences for web and mobile.
 * **Edge AI Researcher @ SautiLM**: Pioneering offline-first Edge-AI and quantized Small Language Models (SLMs) for mother-tongue literacy in nomadic pastoralist and displaced communities across East Africa ([sautilm.com](https://sautilm.com)).
 * **Founder of FlutterFire Summer Camp**: Leading developer training initiatives across Africa on Flutter and Firebase ([flutterfirecamp.dev](https://flutterfirecamp.dev)).
-* **Former GDG on Campus UCB Lead**: Mentoring 500+ student engineers in mobile development, cloud computing, and AI.
+* **Former GDG on Campus UCB Lead**: Mentoring 600+ student engineers in mobile development, cloud computing, and AI.
 * **Tech Speaker**: Presenting on mobile architectures, on-device AI, and cloud ecosystems at **droidCon**, **flutterCon**, **Build with AI**, **Google I/O Extended**, and **DevFest**.
 * **Author & Educator**: Publishing hands-on engineering codelabs ([codelab.glosings0n.dev](https://codelab.glosings0n.dev)) and technical articles on Medium.
 

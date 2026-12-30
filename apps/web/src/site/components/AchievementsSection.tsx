@@ -206,7 +206,7 @@ export function AchievementsSection({ copy }: AchievementsSectionProps) {
               {copy.block3TextSuffix}
             </p>
             <div className="stat-badge" id="badge-students-count">
-              <span className="stat-number">500+</span>
+              <span className="stat-number">600+</span>
               <span className="stat-label">{copy.block3Stat}</span>
             </div>
             <a

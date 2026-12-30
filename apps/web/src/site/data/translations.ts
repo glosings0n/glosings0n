@@ -67,7 +67,7 @@ export const PORTFOLIO_TRANSLATIONS: Record<PortfolioLang, PortfolioCopy> = {
     block3TextPrefix:
       "As GDG on Campus Lead at the Université Catholique de Bukavu, I organized and hosted developer workshops and tech conferences. Together we trained and introduced more than ",
     block3TextHighlight:
-      "500 students",
+      "600 students",
     block3TextSuffix:
       " to digital technologies, boosting the tech ecosystem in Eastern DRC.",
     block3Stat: "Students trained",
@@ -117,7 +117,7 @@ export const PORTFOLIO_TRANSLATIONS: Record<PortfolioLang, PortfolioCopy> = {
     block3TextPrefix:
       "En tant que Lead du GDG on Campus de l'Université Catholique de Bukavu, j'ai organisé et animé des ateliers et des conférences tech. Ensemble, nous avons initié et formé plus de ",
     block3TextHighlight:
-      "500 étudiants",
+      "600 étudiants",
     block3TextSuffix:
       " aux technologies du numérique, dynamisant l'écosystème tech de l'Est de la RDC.",
     block3Stat: "Étudiants formés",
