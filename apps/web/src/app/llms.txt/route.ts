@@ -18,8 +18,8 @@ Founder & Software Engineer @ MusanTek | Edge-AI Researcher @ SautiLM, small lan
 - MusanTek: https://www.musantek.com
 - SautiLM: https://sautilm.com
 - FlutterFire Summer Camp: https://flutterfirecamp.dev
-- Hoplavox: https://hoplavox.com
-- Bibuiz: https://bibuiz.com
+- Hoplavox: https://www.hoplavox.com
+- Bibuiz: https://www.bibuiz.com
 - Legal Notice: https://www.glosings0n.dev/legal
 - Privacy Policy: https://www.glosings0n.dev/privacy
 - Terms of Use: https://www.glosings0n.dev/terms

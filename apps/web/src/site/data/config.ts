@@ -7,8 +7,8 @@ export const AppConfig = {
     musanTek: "https://www.musantek.com",
     sautiLM: "https://sautilm.com",
     flutterFireSummer: "https://flutterfirecamp.dev",
-    hoplavox: "https://hoplavox.com",
-    bibuiz: "https://bibuiz.com",
+    hoplavox: "https://www.hoplavox.com",
+    bibuiz: "https://www.bibuiz.com",
     gdgCampus:
       "https://gdg.community.dev/gdg-on-campus-universite-catholique-de-bukavu-bukavu-democratic-republic-of-the-congo/",
     linkedin: "https://linkedin.com/in/glosings0n",

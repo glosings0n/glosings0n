@@ -217,9 +217,9 @@ const jsonLd = {
     },
     {
       "@type": "MobileApplication",
-      "@id": "https://hoplavox.com/#app",
+      "@id": "https://www.hoplavox.com/#app",
       name: "Hoplavox",
-      url: "https://hoplavox.com",
+      url: "https://www.hoplavox.com",
       applicationCategory: "EducationalApplication",
       author: {
         "@id": "https://www.glosings0n.dev/#person",
@@ -230,9 +230,9 @@ const jsonLd = {
     },
     {
       "@type": "SoftwareApplication",
-      "@id": "https://bibuiz.com/#app",
+      "@id": "https://www.bibuiz.com/#app",
       name: "Bibuiz",
-      url: "https://bibuiz.com",
+      url: "https://www.bibuiz.com",
       applicationCategory: "GameApplication",
       author: {
         "@id": "https://www.glosings0n.dev/#person",
