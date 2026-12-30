@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect } from "react";
+import { reportClientError } from "@/lib/monitor-client";
 
 export default function GlobalError({
   error,
@@ -11,6 +12,7 @@ export default function GlobalError({
 }) {
   useEffect(() => {
     console.error("Unhandled application error:", error);
+    reportClientError(error, { digest: error.digest, level: "fatal" });
   }, [error]);
 
   return (
